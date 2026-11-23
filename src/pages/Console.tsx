@@ -23,6 +23,8 @@ import {
   type HardwareAgentItem,
 } from '../data/agents';
 import OverviewDashboard from '../components/OverviewDashboard';
+import AssetTreeFilter from '../components/AssetTreeFilter';
+import { buildAssetFilterTree } from '../lib/assetFilterTree';
 import AgentKnowledgeModal, { AgentKnowledgeBase } from '../components/AgentKnowledgeModal';
 import AgentDebugModal from '../components/AgentDebugModal';
 import AgentDesignModal, {
@@ -1158,8 +1160,6 @@ export default function Console() {
   const [terminalStatusFilter, setTerminalStatusFilter] = useState<'all' | 'online' | 'offline'>('all');
   const [terminalSchoolFilter, setTerminalSchoolFilter] = useState('全部学校');
   const [selectedAssetFilterNames, setSelectedAssetFilterNames] = useState<string[]>([]); // 按照资产多选检索
-  const [assetFilterDropdownOpen, setAssetFilterDropdownOpen] = useState(false);
-  const [assetFilterKeyword, setAssetFilterKeyword] = useState('');
   const [activeMoreDropdownId, setActiveMoreDropdownId] = useState<number | null>(null); // 操作列点击更多后下拉展示
   const [activeActionModal, setActiveActionModal] = useState<{ type: string; terminal: TerminalItem } | null>(null);
   
@@ -1535,20 +1535,12 @@ export default function Console() {
   const isPlatformScope = activeTab.startsWith('platform_');
   const currentCategoryName = isPlatformScope ? '平台运营' : '系统管理';
 
-  // 终端管理可用于筛选的资产集合 (包含已有资产名称与未关联资产)
-  const allAvailableAssetNames = React.useMemo(() => {
-    const counts: Record<string, number> = {};
-    terminals.forEach((t) => {
-      const label = t.assetName || '未关联资产';
-      counts[label] = (counts[label] || 0) + 1;
-    });
-    assets.forEach((a) => {
-      if (!counts[a.name]) counts[a.name] = 0;
-    });
-    return Object.keys(counts)
-      .sort((a, b) => (counts[b] || 0) - (counts[a] || 0))
-      .map((name) => ({ name, count: counts[name] || 0 }));
-  }, [terminals, assets]);
+  // 资产筛选沿用台账层级，终端数量与当前学校范围保持一致。
+  const terminalAssetFilterTree = React.useMemo(() => buildAssetFilterTree(
+    assets,
+    terminals,
+    !isPlatformScope ? DEFAULT_LOCAL_SCHOOL : terminalSchoolFilter === '全部学校' ? undefined : terminalSchoolFilter
+  ), [terminals, assets, isPlatformScope, terminalSchoolFilter]);
 
   // ================= 终端数据筛选 =================
   const displayedTerminals = terminals.filter((item) => {
@@ -3274,136 +3266,11 @@ export default function Console() {
                   </div>
 
                   {/* 用户要求: 终端管理支持按照资产来检索，多选资产 */}
-                  <div className="relative">
-                    <button
-                      type="button"
-                      onClick={() => setAssetFilterDropdownOpen(!assetFilterDropdownOpen)}
-                      className={cn(
-                        "flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition-all shadow-2xs whitespace-nowrap",
-                        selectedAssetFilterNames.length > 0
-                          ? "bg-amber-50 text-amber-900 border-amber-300 ring-2 ring-amber-200"
-                          : "bg-slate-50 hover:bg-white text-slate-700 border-slate-200"
-                      )}
-                    >
-                      <Building className={cn("w-3.5 h-3.5", selectedAssetFilterNames.length > 0 ? "text-amber-600" : "text-slate-400")} />
-                      <span>
-                        {selectedAssetFilterNames.length === 0
-                          ? '按资产筛选 (全部)'
-                          : `已选 ${selectedAssetFilterNames.length} 个资产`}
-                      </span>
-                      {selectedAssetFilterNames.length > 0 && (
-                        <span className="w-4 h-4 rounded-full bg-amber-200 text-amber-900 text-[10px] font-bold flex items-center justify-center font-mono">
-                          {selectedAssetFilterNames.length}
-                        </span>
-                      )}
-                      <ChevronDown className={cn("w-3.5 h-3.5 text-slate-400 transition-transform duration-200", assetFilterDropdownOpen ? "rotate-180" : "")} />
-                    </button>
-
-                    {/* 资产多选下拉浮层 */}
-                    {assetFilterDropdownOpen && (
-                      <div className="absolute left-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 p-3 z-40 space-y-2.5 animate-in fade-in zoom-in-95">
-                        <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                          <span className="font-extrabold text-slate-800 text-xs flex items-center gap-1.5">
-                            <Building className="w-3.5 h-3.5 text-amber-600" />
-                            <span>按照资产检索 (多选)</span>
-                          </span>
-                          <div className="flex items-center gap-2 text-[11px]">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setSelectedAssetFilterNames(allAvailableAssetNames.map(a => a.name));
-                              }}
-                              className="text-blue-600 hover:text-blue-800 font-semibold"
-                            >
-                              全选
-                            </button>
-                            <span className="text-slate-300">|</span>
-                            <button
-                              type="button"
-                              onClick={() => setSelectedAssetFilterNames([])}
-                              className="text-slate-500 hover:text-slate-800"
-                            >
-                              清空
-                            </button>
-                          </div>
-                        </div>
-
-                        {/* 搜索资产名称 */}
-                        <div className="relative">
-                          <Search className="w-3 h-3 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-                          <input
-                            type="text"
-                            value={assetFilterKeyword}
-                            onChange={(e) => setAssetFilterKeyword(e.target.value)}
-                            placeholder="输入关键词过滤资产..."
-                            className="w-full pl-7 pr-6 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:bg-white text-slate-800"
-                          />
-                          {assetFilterKeyword && (
-                            <button
-                              type="button"
-                              onClick={() => setAssetFilterKeyword('')}
-                              className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                            >
-                              <X className="w-3 h-3" />
-                            </button>
-                          )}
-                        </div>
-
-                        {/* 资产多选列表 */}
-                        <div className="max-h-56 overflow-y-auto space-y-1 pr-1">
-                          {allAvailableAssetNames
-                            .filter(a => !assetFilterKeyword.trim() || a.name.toLowerCase().includes(assetFilterKeyword.trim().toLowerCase()))
-                            .map((asset) => {
-                              const isChecked = selectedAssetFilterNames.includes(asset.name);
-                              return (
-                                <label
-                                  key={asset.name}
-                                  className={cn(
-                                    "flex items-center justify-between p-2 rounded-xl text-xs cursor-pointer transition-colors",
-                                    isChecked
-                                      ? "bg-amber-50 text-amber-950 font-bold border border-amber-200"
-                                      : "hover:bg-slate-50 text-slate-700 border border-transparent"
-                                  )}
-                                >
-                                  <div className="flex items-center gap-2 min-w-0 pr-2">
-                                    <input
-                                      type="checkbox"
-                                      checked={isChecked}
-                                      onChange={() => {
-                                        if (isChecked) {
-                                          setSelectedAssetFilterNames(prev => prev.filter(n => n !== asset.name));
-                                        } else {
-                                          setSelectedAssetFilterNames(prev => [...prev, asset.name]);
-                                        }
-                                      }}
-                                      className="rounded text-amber-600 focus:ring-amber-500 cursor-pointer"
-                                    />
-                                    <span className="truncate" title={asset.name}>{asset.name}</span>
-                                  </div>
-                                  <span className="text-[10px] px-1.5 py-0.2 rounded-full font-mono shrink-0 bg-slate-100 text-slate-500">
-                                    {asset.count}
-                                  </span>
-                                </label>
-                              );
-                            })}
-                        </div>
-
-                        {/* 底部确认栏 */}
-                        <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px]">
-                          <span className="text-slate-500">
-                            已勾选 <b className="text-amber-700 font-mono font-bold">{selectedAssetFilterNames.length}</b> 项资产
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => setAssetFilterDropdownOpen(false)}
-                            className="px-3.5 py-1 bg-slate-800 text-white rounded-lg font-semibold hover:bg-slate-900 transition-colors"
-                          >
-                            确定筛选
-                          </button>
-                        </div>
-                      </div>
-                    )}
-                  </div>
+                  <AssetTreeFilter
+                    nodes={terminalAssetFilterTree}
+                    selectedNames={selectedAssetFilterNames}
+                    onChange={setSelectedAssetFilterNames}
+                  />
 
                   {/* 状态筛选 */}
                   <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
@@ -4406,13 +4273,7 @@ export default function Console() {
                   <h3 className="font-extrabold text-slate-900 text-base flex items-center gap-2">
                     <ArrowUpCircle className="w-4 h-4 text-indigo-600" />
                     <span>平台运营 · 固件管理</span>
-                    <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold border bg-indigo-50 text-indigo-700 border-indigo-200">
-                      全网终端 OTA 固件包分发中心
-                    </span>
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1">
-                    集中管理全网实训接入终端、边缘网关与工控控制器的固件上传、版本发布、下架归档与历史清理
-                  </p>
                 </div>
 
                 {/* 固件状态统计指标 */}
@@ -4462,7 +4323,7 @@ export default function Console() {
                     className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
                   >
                     <Plus className="w-3.5 h-3.5" />
-                    <span>上传新增固件</span>
+                    <span>上传固件</span>
                   </button>
                 </div>
               </div>
@@ -4539,7 +4400,7 @@ export default function Console() {
                     type="text"
                     value={firmwareSearchQuery}
                     onChange={(e) => setFirmwareSearchQuery(e.target.value)}
-                    placeholder="按固件名称 / 版本 / 备注 / 文件名搜索..."
+                    placeholder="搜索固件名称、版本、备注或文件名"
                     className="w-full pl-9 pr-8 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-indigo-400 transition-all text-slate-800"
                   />
                   {firmwareSearchQuery && (
@@ -4562,7 +4423,7 @@ export default function Console() {
                         <th className="py-3 px-4">固件名称与安装包</th>
                         <th className="py-3 px-4">版本号</th>
                         <th className="py-3 px-4">适配硬件型号</th>
-                        <th className="py-3 px-4">更新备注说明</th>
+                        <th className="py-3 px-4">更新说明</th>
                         <th className="py-3 px-4">上传时间</th>
                         <th className="py-3 px-4 text-center">发布状态</th>
                         <th className="py-3 px-4 text-right">操作</th>
@@ -4574,7 +4435,7 @@ export default function Console() {
                           <td colSpan={7} className="py-12 text-center text-slate-400">
                             <div className="flex flex-col items-center justify-center gap-2">
                               <Package className="w-8 h-8 text-slate-300 stroke-[1.5]" />
-                              <span className="text-xs">暂无符合条件的固件包记录</span>
+                              <span className="text-xs">暂无匹配固件</span>
                             </div>
                           </td>
                         </tr>
@@ -4744,8 +4605,7 @@ export default function Console() {
 
                 {/* Table Footer */}
                 <div className="bg-slate-50/70 border-t border-slate-200/80 px-4 py-3 flex items-center justify-between text-xs text-slate-500">
-                  <span>共展示 <b>{displayedFirmwares.length}</b> 个固件升级包</span>
-                  <span className="text-[11px] text-slate-400">支持 .bin / .tar.gz / .zip 格式 · 实时双向握手校验 OTA 完整性</span>
+                  <span>共 <b>{displayedFirmwares.length}</b> 个固件</span>
                 </div>
               </div>
             </div>
@@ -5190,7 +5050,7 @@ export default function Console() {
             );
           });
 
-          // AI 问答消耗柱状图数据 (支持开始和结束日期计算及快捷范围)
+          // AI 问答消耗条形图数据 (支持开始和结束日期计算及快捷范围)
           let multiplier = 1.0;
           if (detailsStartDate && detailsEndDate) {
             const startMs = new Date(detailsStartDate).getTime();
@@ -5226,7 +5086,11 @@ export default function Console() {
             return item.agentName.toLowerCase().includes(q) || item.model.toLowerCase().includes(q) || item.focus.toLowerCase().includes(q);
           });
 
-          const maxTokens = 100000;
+          const maxTokens = Math.max(
+            25000,
+            Math.ceil(Math.max(0, ...aiTokensDataset.map((item) => item.tokens)) / 25000) * 25000
+          );
+          const tokenTicks = Array.from({ length: 5 }, (_, index) => (index / 4) * maxTokens);
           const totalTokensSum = aiTokensDataset.reduce((sum, item) => sum + item.tokens, 0);
           const totalCallsSum = aiTokensDataset.reduce((sum, item) => sum + item.calls, 0);
 
@@ -5421,7 +5285,7 @@ export default function Console() {
                     </div>
                   </div>
 
-                  {/* ================= 下半部分：Tab 切换（硬件智能体在线记录折线图 VS AI问答消耗柱状图） ================= */}
+                  {/* ================= 下半部分：Tab 切换（硬件智能体在线记录折线图 VS AI问答消耗条形图） ================= */}
                   <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
                     {/* Tab 导航头与时间维度选择器 */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
@@ -5450,7 +5314,7 @@ export default function Console() {
                           )}
                         >
                           <BarChart3 className="w-4 h-4" />
-                          <span>AI问答消耗统计（柱状图）</span>
+                          <span>AI问答消耗统计（条形图）</span>
                         </button>
                       </div>
 
@@ -5758,107 +5622,112 @@ export default function Console() {
                       </div>
                     )}
 
-                    {/* ================= TAB 2: AI问答消耗统计 (柱状图: 横轴硬件设备智能体，纵轴token消耗) ================= */}
+                    {/* ================= TAB 2: AI问答消耗统计 (条形图: 横轴Token消耗，纵轴智能体) ================= */}
                     {detailsTab === 'ai_tokens' && (
                       <div className="space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                           <div className="text-slate-500 flex items-center gap-2">
-                            <span>纵轴：<b>Token 消耗量 (0 - 100,000 Tokens)</b></span>
+                            <span>横轴：<b>Token 消耗量</b></span>
                             <span>·</span>
-                            <span>横轴：<b>各实训硬件设备智能体</b></span>
+                            <span>纵轴：<b>设备智能体</b></span>
                           </div>
                           <div className="text-slate-400 text-[11px]">
-                            点击或悬停柱状图查看具体问答轮次与排障领域
+                            点击或悬停条形图查看具体问答轮次与排障领域
                           </div>
                         </div>
 
-                        {/* 柱状图容器 */}
+                        {/* 横向条形图：每行展示一个智能体及其消耗 */}
                         <div className="bg-slate-50/60 rounded-2xl p-4 border border-slate-100 space-y-2">
-                          {/* 纵轴刻度参考线与柱状图实体 */}
-                          <div className="relative h-60 pt-4 pb-2">
-                            {/* Y轴参考网格刻度 */}
-                            <div className="absolute inset-x-0 inset-y-0 flex flex-col justify-between pointer-events-none text-[10px] text-slate-400 font-mono">
-                              <div className="border-b border-slate-200 pb-0.5 flex justify-between">
-                                <span>100k Tokens</span>
-                                <span>峰值上限</span>
-                              </div>
-                              <div className="border-b border-slate-200/60 border-dashed pb-0.5">
-                                <span>75k Tokens</span>
-                              </div>
-                              <div className="border-b border-slate-200/60 border-dashed pb-0.5">
-                                <span>50k Tokens</span>
-                              </div>
-                              <div className="border-b border-slate-200/60 border-dashed pb-0.5">
-                                <span>25k Tokens</span>
-                              </div>
-                              <div className="border-b border-slate-300 pb-0.5">
-                                <span>0</span>
-                              </div>
-                            </div>
+                          {aiTokensDataset.length > 0 ? (
+                            <div className="overflow-x-auto pb-1" role="group" aria-label="各智能体 Token 消耗横向条形图">
+                              <div className="min-w-[560px] space-y-1">
+                                <div className="grid grid-cols-[190px_minmax(0,1fr)_84px] gap-x-4 pb-2 text-[11px] text-slate-500">
+                                  <span>设备智能体</span>
+                                  <span>Token 消耗量</span>
+                                  <span className="text-right">累计消耗</span>
+                                </div>
+                                {aiTokensDataset.map((item, idx) => {
+                                  const widthPercent = Math.min(100, Math.max(0, (item.tokens / maxTokens) * 100));
+                                  const isHovered = detailsHoveredBar === idx;
 
-                            {/* 7 个硬件设备智能体柱子 (Flex 等分) */}
-                            <div className="absolute inset-0 flex items-end justify-between px-6 sm:px-10 gap-3 sm:gap-6 z-10">
-                              {aiTokensDataset.map((item, idx) => {
-                                const heightPercent = Math.min(100, Math.max(12, (item.tokens / maxTokens) * 100));
-                                const isHovered = detailsHoveredBar === idx;
-
-                                return (
-                                  <div
-                                    key={idx}
-                                    onMouseEnter={() => setDetailsHoveredBar(idx)}
-                                    className="flex-1 h-full flex flex-col items-center justify-end group cursor-pointer"
-                                  >
-                                    {/* 柱子顶部 Token 数值徽标 */}
-                                    <div className={cn(
-                                      "mb-1.5 text-[10px] sm:text-xs font-mono font-bold transition-all px-1.5 py-0.5 rounded-md",
-                                      isHovered
-                                        ? "bg-slate-900 text-white shadow-md scale-105"
-                                        : "text-slate-600 bg-white/90 border border-slate-200"
-                                    )}>
-                                      {(item.tokens / 1000).toFixed(1)}k
-                                    </div>
-
-                                    {/* 渐变柱体 */}
-                                    <div
-                                      style={{ height: `${heightPercent}%` }}
+                                  return (
+                                    <button
+                                      key={`${item.agentName}-${item.model}`}
+                                      type="button"
+                                      onMouseEnter={() => setDetailsHoveredBar(idx)}
+                                      onFocus={() => setDetailsHoveredBar(idx)}
+                                      onClick={() => setDetailsHoveredBar(idx)}
+                                      aria-label={`${item.agentName}，消耗 ${item.tokens.toLocaleString()} Tokens，问答 ${item.calls.toLocaleString()} 轮次`}
                                       className={cn(
-                                        "w-full max-w-[42px] rounded-t-xl bg-gradient-to-t transition-all duration-300 relative shadow-sm",
-                                        item.color,
-                                        isHovered ? "ring-4 ring-blue-300/60 shadow-lg brightness-110" : "group-hover:brightness-105"
+                                        "grid w-full grid-cols-[190px_minmax(0,1fr)_84px] items-center gap-x-4 rounded-lg text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400",
+                                        isHovered ? "bg-indigo-50/80" : "hover:bg-white/80"
                                       )}
                                     >
-                                      {/* 内部微光层 */}
-                                      <div className="absolute inset-x-0 top-0 h-2 rounded-t-xl bg-white/30" />
-                                    </div>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </div>
-
-                          {/* 柱状图底部横轴标签：各硬件设备智能体 */}
-                          <div className="flex items-start justify-between px-6 sm:px-10 gap-3 sm:gap-6 pt-2 border-t border-slate-200 text-center">
-                            {aiTokensDataset.map((item, idx) => {
-                              const isHovered = detailsHoveredBar === idx;
-                              return (
-                                <div
-                                  key={idx}
-                                  onClick={() => setDetailsHoveredBar(idx)}
-                                  className="flex-1 cursor-pointer flex flex-col items-center min-w-0"
-                                >
-                                  <div className={cn(
-                                    "text-[11px] font-bold line-clamp-2 leading-tight transition-colors",
-                                    isHovered ? "text-blue-700" : "text-slate-700"
-                                  )}>
-                                    {item.agentName}
-                                  </div>
-                                  <div className="text-[10px] font-mono text-slate-400 mt-0.5 truncate hidden sm:block">
-                                    {item.model}
+                                      <span className="min-w-0 py-2.5">
+                                        <span className={cn(
+                                          "block text-xs font-bold leading-5 transition-colors",
+                                          isHovered ? "text-indigo-700" : "text-slate-700"
+                                        )}>
+                                          {item.agentName}
+                                        </span>
+                                        <span className="block text-[10px] font-mono text-slate-400 break-all">
+                                          {item.model}
+                                        </span>
+                                      </span>
+                                      <span className="relative flex h-full min-h-14 items-center">
+                                        <span className="absolute inset-0 pointer-events-none" aria-hidden="true">
+                                          {tokenTicks.map((tick, tickIndex) => (
+                                            <span
+                                              key={tick}
+                                              style={{ left: `${(tickIndex / 4) * 100}%` }}
+                                              className={cn(
+                                                "absolute inset-y-0 border-l",
+                                                tickIndex === 0 ? "border-slate-300" : "border-dashed border-slate-200"
+                                              )}
+                                            />
+                                          ))}
+                                        </span>
+                                        <span
+                                          style={{ width: `${widthPercent}%` }}
+                                          className={cn(
+                                            "relative block h-7 rounded-r-lg bg-gradient-to-r shadow-sm transition-all duration-300",
+                                            item.color,
+                                            isHovered && "brightness-110 ring-2 ring-indigo-300/60"
+                                          )}
+                                        />
+                                      </span>
+                                      <span className={cn(
+                                        "text-right text-xs font-mono font-bold",
+                                        isHovered ? "text-indigo-700" : "text-slate-700"
+                                      )}>
+                                        {item.tokens.toLocaleString()}
+                                      </span>
+                                    </button>
+                                  );
+                                })}
+                                <div className="grid grid-cols-[190px_minmax(0,1fr)_84px] gap-x-4 pt-1">
+                                  <div className="relative col-start-2 h-6 border-t border-slate-300 text-[10px] font-mono text-slate-400">
+                                    {tokenTicks.map((tick, tickIndex) => (
+                                      <span
+                                        key={tick}
+                                        style={{ left: `${(tickIndex / 4) * 100}%` }}
+                                        className={cn(
+                                          "absolute top-1 whitespace-nowrap",
+                                          tickIndex === 0 ? "" : tickIndex === 4 ? "-translate-x-full" : "-translate-x-1/2"
+                                        )}
+                                      >
+                                        {tick === 0 ? '0' : `${(tick / 1000).toLocaleString()}k`}
+                                      </span>
+                                    ))}
                                   </div>
                                 </div>
-                              );
-                            })}
-                          </div>
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="py-12 text-center text-xs text-slate-400">
+                              暂无匹配的智能体消耗记录
+                            </div>
+                          )}
 
                           {/* 悬停详细指标说明卡片 */}
                           {detailsHoveredBar !== null && aiTokensDataset[detailsHoveredBar] && (() => {
@@ -7013,8 +6882,7 @@ export default function Console() {
                     <Upload className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-extrabold text-slate-900 text-base">上传新增固件</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">上传物联终端/边缘网关固件包，配置版本与发布策略</p>
+                    <h3 className="font-extrabold text-slate-900 text-base">上传固件</h3>
                   </div>
                 </div>
                 <button
@@ -7084,8 +6952,8 @@ export default function Console() {
                         <FileUp className="w-6 h-6" />
                       </div>
                       <div>
-                        <span className="font-bold text-slate-800 text-xs">点击选择文件 或 将固件包拖拽至此</span>
-                        <p className="text-[11px] text-slate-400 mt-0.5">单文件最大支持 200MB，上传将自动计算 SHA-256 校验码</p>
+                        <span className="font-bold text-slate-800 text-xs">选择文件或拖拽上传</span>
+                        <p className="text-[11px] text-slate-400 mt-0.5">最大 200MB</p>
                       </div>
                     </div>
                   ) : (
@@ -7133,7 +7001,7 @@ export default function Console() {
                       maxLength={60}
                       value={newFirmwareName}
                       onChange={(e) => setNewFirmwareName(e.target.value)}
-                      placeholder="1~60字符，如: 物联边缘网关通用标准固件"
+                      placeholder="例如：物联边缘网关固件"
                       className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-indigo-500 text-xs text-slate-900"
                     />
                   </div>
@@ -7152,7 +7020,7 @@ export default function Console() {
                       maxLength={30}
                       value={newFirmwareVersion}
                       onChange={(e) => setNewFirmwareVersion(e.target.value)}
-                      placeholder="1~30字符，如: v3.5.2-RELEASE"
+                      placeholder="例如：v3.5.2-RELEASE"
                       className="w-full px-3 py-2 font-mono bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-indigo-500 text-xs text-slate-900"
                     />
                   </div>
@@ -7199,10 +7067,7 @@ export default function Console() {
                         onChange={() => setNewFirmwareStatus('未发布')}
                         className="text-amber-600"
                       />
-                      <div>
-                        <div className="text-xs font-bold">未发布 (存为草稿)</div>
-                        <div className="text-[10px] text-slate-400 font-normal">暂不向全网终端推送升级通知</div>
-                      </div>
+                      <span className="text-xs font-bold">存为草稿</span>
                     </label>
 
                     <label
@@ -7221,10 +7086,7 @@ export default function Console() {
                         onChange={() => setNewFirmwareStatus('发布')}
                         className="text-emerald-600"
                       />
-                      <div>
-                        <div className="text-xs font-bold">立即发布 (生效中)</div>
-                        <div className="text-[10px] text-slate-400 font-normal">全网低版本终端可即刻检测并升级</div>
-                      </div>
+                      <span className="text-xs font-bold">立即发布</span>
                     </label>
                   </div>
                 </div>
@@ -7233,7 +7095,7 @@ export default function Console() {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label className="block font-bold text-slate-700">
-                      备注 / 更新说明 <b className="text-rose-500">*</b>
+                      更新说明 <b className="text-rose-500">*</b>
                     </label>
                     <span className="text-[11px] text-slate-400 font-mono">
                       {newFirmwareRemark.length}/500
@@ -7244,7 +7106,7 @@ export default function Console() {
                     maxLength={500}
                     value={newFirmwareRemark}
                     onChange={(e) => setNewFirmwareRemark(e.target.value)}
-                    placeholder="必填，最多500字，描述固件更新内容、协议支持及升级要求..."
+                    placeholder="填写更新内容与升级要求"
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-indigo-500 text-xs text-slate-900"
                   />
                 </div>
@@ -7347,11 +7209,11 @@ export default function Console() {
                     <b className="text-slate-800 font-mono mt-0.5 block">{selectedFirmwareForDetail.hardwareModel}</b>
                   </div>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
-                    <span className="text-slate-400 text-[11px] block">安装包文件大小</span>
+                    <span className="text-slate-400 text-[11px] block">安装包大小</span>
                     <b className="text-slate-800 font-mono mt-0.5 block">{selectedFirmwareForDetail.fileSize}</b>
                   </div>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
-                    <span className="text-slate-400 text-[11px] block">上传生效时间</span>
+                    <span className="text-slate-400 text-[11px] block">上传时间</span>
                     <b className="text-slate-800 font-mono mt-0.5 block">{selectedFirmwareForDetail.uploadTime}</b>
                   </div>
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80">
@@ -7385,7 +7247,7 @@ export default function Console() {
 
                 {/* 备注说明 */}
                 <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1">
-                  <span className="font-bold text-slate-800 block text-xs">固件更新备注说明</span>
+                  <span className="font-bold text-slate-800 block text-xs">更新说明</span>
                   <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">
                     {selectedFirmwareForDetail.remark}
                   </p>

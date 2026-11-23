@@ -279,19 +279,12 @@ export default function Home() {
         open={Boolean(pendingAgent)}
         agentName={pendingAgent?.name}
         fields={getResolvedConnectionFields(pendingAgent)}
+        terminalOnly
         onSkipConnect={() => {
           if (!pendingAgent) return;
           const targetId = pendingAgent.id;
           setPendingAgent(null);
           navigate(`/agents/${targetId}`, { state: { connectMode: 'skip' } });
-        }}
-        onStartWithConnect={(_, summary) => {
-          if (!pendingAgent) return;
-          const targetId = pendingAgent.id;
-          setPendingAgent(null);
-          navigate(`/agents/${targetId}`, {
-            state: { connectMode: 'connect', connectSummary: summary },
-          });
         }}
         onCancel={() => setPendingAgent(null)}
       />

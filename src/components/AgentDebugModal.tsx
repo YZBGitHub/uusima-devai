@@ -79,6 +79,7 @@ interface AgentDebugModalProps {
   agent: DebugCustomAgentInfo;
   knowledgeBases: AgentKnowledgeBase[];
   designConfig?: AgentDesignConfig;
+  mode?: 'modal' | 'preview';
   initialAutoConnect?: boolean;
   initialConnectSummary?: string;
   onClose: () => void;
@@ -198,10 +199,12 @@ export default function AgentDebugModal({
   agent,
   knowledgeBases,
   designConfig,
+  mode = 'modal',
   initialAutoConnect = false,
   initialConnectSummary,
   onClose,
 }: AgentDebugModalProps) {
+  const isPreview = mode === 'preview';
   const [sessions, setSessions] = useState<DebugSession[]>(() => buildInitialSessions(agent));
   const [activeSessionId, setActiveSessionId] = useState<string>(`session-today-${agent.id}`);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -226,6 +229,22 @@ export default function AgentDebugModal({
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesViewportRef = useRef<HTMLDivElement>(null);
+  const pendingTimersRef = useRef(new Set<ReturnType<typeof setTimeout>>());
+
+  const schedule = (callback: () => void, delay: number) => {
+    const timer = setTimeout(() => {
+      pendingTimersRef.current.delete(timer);
+      callback();
+    }, delay);
+    pendingTimersRef.current.add(timer);
+  };
+
+  useEffect(() => () => {
+    pendingTimersRef.current.forEach((timer) => clearTimeout(timer));
+    pendingTimersRef.current.clear();
+    autoConnectHandledRef.current = false;
+  }, []);
 
   const activeSession = sessions.find((s) => s.id === activeSessionId) || sessions[0];
   const commands = buildCommandsForAgent(agent);
@@ -239,10 +258,11 @@ export default function AgentDebugModal({
         response: node.expectedReply,
         codeHint: node.commandCode,
       }));
-      if (defaults.length > 0) return defaults;
+      if (defaults.length > 0 || isPreview) return defaults;
     }
+    if (isPreview) return [];
     return commands.troubleshoot.slice(0, 2);
-  }, [designConfig?.commandTree, commands.troubleshoot]);
+  }, [designConfig?.commandTree, commands.troubleshoot, isPreview]);
 
   const allVectorizedDocs = knowledgeBases.flatMap((kb) =>
     kb.docs
@@ -251,15 +271,22 @@ export default function AgentDebugModal({
   );
 
   useEffect(() => {
+    if (isPreview) {
+      const viewport = messagesViewportRef.current;
+      if (viewport && ((activeSession?.messages.length || 0) > 1 || isTyping)) {
+        viewport.scrollTo({ top: viewport.scrollHeight, behavior: 'smooth' });
+      }
+      return;
+    }
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [activeSession?.messages.length, isTyping]);
+  }, [activeSessionId, activeSession?.messages.length, isTyping, isPreview]);
 
   useEffect(() => {
-    if (initialAutoConnect && !autoConnectHandledRef.current) {
+    if (!isPreview && initialAutoConnect && !autoConnectHandledRef.current) {
       autoConnectHandledRef.current = true;
       executeConnect(initialConnectSummary);
     }
-  }, [initialAutoConnect, initialConnectSummary]);
+  }, [initialAutoConnect, initialConnectSummary, isPreview]);
 
   const appendMessageToActive = (msg: DebugDetailMessage) => {
     setSessions((prev) =>
@@ -277,9 +304,10 @@ export default function AgentDebugModal({
   };
 
   const executeConnect = (paramSummary?: string) => {
+    if (isPreview) return;
     setConnectFormOpen(false);
     setConnectionState('connecting');
-    setTimeout(() => {
+    schedule(() => {
       setConnectionState('connected');
       const protoInfo = designConfig?.mcpConfig
         ? `${designConfig.mcpConfig.protocol} 协议（已挂载 ${designConfig.mcpConfig.tools.length} 个 MCP 工具）`
@@ -295,6 +323,7 @@ export default function AgentDebugModal({
   };
 
   const handleConnectToggle = () => {
+    if (isPreview) return;
     if (connectionState === 'connected') {
       setConnectionState('disconnected');
       appendMessageToActive({
@@ -332,7 +361,7 @@ export default function AgentDebugModal({
     setStagedAttachment(null);
     setIsTyping(true);
 
-    setTimeout(() => {
+    schedule(() => {
       // 检索当前智能体知识库中已向量化的文档
       const qLower = trimmed.toLowerCase();
       const matchedDocs = allVectorizedDocs
@@ -442,7 +471,7 @@ export default function AgentDebugModal({
   const handleCopyText = (msgId: string, text: string) => {
     navigator.clipboard?.writeText(text).catch(() => {});
     setCopiedId(msgId);
-    setTimeout(() => setCopiedId(null), 1600);
+    schedule(() => setCopiedId(null), 1600);
   };
 
   const handleFileSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -456,19 +485,19 @@ export default function AgentDebugModal({
   const groups: Array<'今天' | '7天内' | '更早之前'> = ['今天', '7天内', '更早之前'];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
-      <div className="w-[96vw] max-w-7xl h-[90vh] max-h-[860px] rounded-3xl bg-slate-50 border border-slate-200 shadow-2xl flex flex-col lg:flex-row overflow-hidden">
+    <div className={isPreview ? 'h-full min-h-0 overflow-x-auto rounded-2xl' : 'fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/60 backdrop-blur-xs'}>
+      <div className={isPreview ? 'w-full min-w-[960px] h-full min-h-[520px] rounded-2xl bg-slate-50 border border-slate-200 flex flex-row overflow-hidden' : 'w-[96vw] max-w-7xl h-[90vh] max-h-[860px] rounded-3xl bg-slate-50 border border-slate-200 shadow-2xl flex flex-col lg:flex-row overflow-hidden'}>
         {/* Left Column: Device Info + Command Library + Close Debug (完全参考设备智能体大厅开启界面) */}
-        <aside className="w-full lg:w-[272px] shrink-0 bg-gradient-to-b from-[#f3f2ff] via-[#f5f6ff] to-[#f8f9fc] border-b lg:border-b-0 lg:border-r border-slate-200/80 p-3.5 flex flex-col gap-3 overflow-y-auto">
+        <aside className={cn('shrink-0 bg-gradient-to-b from-[#f3f2ff] via-[#f5f6ff] to-[#f8f9fc] border-slate-200/80 p-3.5 flex flex-col gap-3 overflow-y-auto', isPreview ? 'w-[272px] border-r' : 'w-full lg:w-[272px] border-b lg:border-b-0 lg:border-r')}>
           <div className="space-y-2.5">
-            <button
+            {!isPreview && <button
               type="button"
               onClick={onClose}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-700 hover:text-purple-900 bg-white/80 hover:bg-white border border-purple-200/70 px-2.5 py-1.5 rounded-lg transition-colors shadow-2xs"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>返回智能体管理</span>
-            </button>
+            </button>}
 
             <div className="flex items-start gap-2.5 px-1">
               <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
@@ -479,7 +508,7 @@ export default function AgentDebugModal({
                   {agent.name}
                 </h2>
                 <p className="text-[11px] text-slate-500 mt-0.5 truncate">
-                  {agent.hardwareModel} · 在线调试
+                  {agent.hardwareModel} · {isPreview ? '对话预览' : '在线调试'}
                 </p>
               </div>
             </div>
@@ -539,9 +568,11 @@ export default function AgentDebugModal({
               <button
                 type="button"
                 onClick={handleConnectToggle}
-                disabled={connectionState === 'connecting'}
+                disabled={isPreview || connectionState === 'connecting'}
+                title={isPreview ? '连接设备功能需在硬件终端侧进行' : undefined}
                 className={cn(
                   'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 shadow-xs whitespace-nowrap',
+                  isPreview && 'disabled:cursor-not-allowed disabled:opacity-50',
                   connectionState === 'connected'
                     ? 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
                     : 'bg-blue-600 hover:bg-blue-700 text-white'
@@ -650,6 +681,8 @@ export default function AgentDebugModal({
                     return designConfig.commandTree.map((n) => renderNode(n, 0));
                   })()}
                 </div>
+              ) : isPreview ? (
+                <p className="px-4 py-5 text-xs text-slate-400">暂无指令</p>
               ) : (
                 <>
                   {/* 排错能力 */}
@@ -722,19 +755,19 @@ export default function AgentDebugModal({
             </div>
           </div>
 
-          <button
+          {!isPreview && <button
             type="button"
             onClick={onClose}
             className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition-all shrink-0"
           >
             <X className="w-3.5 h-3.5" />
             <span>退出调试</span>
-          </button>
+          </button>}
         </aside>
 
         {/* Middle Column: Collapsible Conversation History Sidebar */}
         {!sidebarCollapsed && (
-          <aside className="hidden md:flex w-[228px] shrink-0 bg-white border-r border-slate-200/80 flex-col">
+          <aside className={cn('w-[228px] shrink-0 bg-white border-r border-slate-200/80 flex-col', isPreview ? 'flex' : 'hidden md:flex')}>
             <div className="p-3 border-b border-slate-100 flex items-center gap-2">
               <button
                 type="button"
@@ -823,7 +856,7 @@ export default function AgentDebugModal({
         )}
 
         {/* Right Main Area: Chat & Diagnostic Workspace */}
-        <section className="flex-1 flex flex-col bg-white min-w-0">
+        <section className={cn('flex-1 flex flex-col bg-white min-w-0', isPreview && 'min-h-0')}>
           {/* Top Utility Strip */}
           <div className="h-12 px-4 sm:px-6 border-b border-slate-100 flex items-center justify-between shrink-0 bg-white">
             <div className="flex items-center gap-2">
@@ -863,7 +896,10 @@ export default function AgentDebugModal({
             </div>
 
             <div className="flex items-center gap-2.5 text-xs text-slate-500">
-              {designConfig?.mcpConfig && (
+              {isPreview && (
+                <span className="inline-flex items-center rounded-full border border-purple-100 bg-purple-50 px-2.5 py-0.5 text-[11px] font-medium text-purple-700" title="仅预览对话界面，不会执行真实硬件指令">对话预览</span>
+              )}
+              {!isPreview && designConfig?.mcpConfig && (
                 <span className="hidden sm:inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-100 font-medium">
                   <span>{designConfig.mcpConfig.protocol} · {designConfig.mcpConfig.tools.length} 工具</span>
                 </span>
@@ -872,19 +908,19 @@ export default function AgentDebugModal({
                 <Database className="w-3 h-3" />
                 <span>已关联 {knowledgeBases.length} 个知识库 ({allVectorizedDocs.length} 篇已向量化)</span>
               </span>
-              <button
+              {!isPreview && <button
                 type="button"
                 onClick={onClose}
                 className="w-7 h-7 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors"
                 title="关闭调试窗口"
               >
                 <X className="w-4 h-4" />
-              </button>
+              </button>}
             </div>
           </div>
 
           {/* Scrollable Message Stream */}
-          <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-6">
+          <div ref={messagesViewportRef} className="flex-1 overflow-y-auto px-4 sm:px-8 py-6">
             <div className="max-w-3xl mx-auto space-y-6">
               {activeSession?.messages.map((msg) => (
                 <div key={msg.id} className="space-y-2">
@@ -1184,7 +1220,7 @@ export default function AgentDebugModal({
 
       {/* 设备连接参数输入表单弹窗 */}
       <DeviceConnectPreModal
-        open={connectFormOpen}
+        open={!isPreview && connectFormOpen}
         agentName={agent.name}
         fields={designConfig?.connectionFields}
         primaryLabel="确认连接"

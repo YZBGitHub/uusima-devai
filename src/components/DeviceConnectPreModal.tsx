@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, ChevronDown } from 'lucide-react';
+import { X, ChevronDown, Info } from 'lucide-react';
 import { cn } from '../lib/utils';
 import type { ConnectionFieldConfig } from './AgentDesignModal';
 
@@ -45,7 +45,8 @@ interface DeviceConnectPreModalProps {
   fields?: ConnectFieldSpec[];
   primaryLabel?: string;
   showSkipOption?: boolean;
-  onStartWithConnect: (values: Record<string, string>, summary: string) => void;
+  terminalOnly?: boolean;
+  onStartWithConnect?: (values: Record<string, string>, summary: string) => void;
   onSkipConnect: () => void;
   onCancel: () => void;
 }
@@ -55,6 +56,7 @@ export default function DeviceConnectPreModal({
   fields,
   primaryLabel = '开始对话',
   showSkipOption = true,
+  terminalOnly = false,
   onStartWithConnect,
   onSkipConnect,
   onCancel,
@@ -84,6 +86,8 @@ export default function DeviceConnectPreModal({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (terminalOnly) return;
+
     const summary = activeFields
       .map((f) => {
         const fieldKey = f.key?.trim() || f.id;
@@ -95,7 +99,7 @@ export default function DeviceConnectPreModal({
         return `${f.name}=${display}`;
       })
       .join(', ');
-    onStartWithConnect(values, summary);
+    onStartWithConnect?.(values, summary);
   };
 
   return (
@@ -121,97 +125,137 @@ export default function DeviceConnectPreModal({
         </button>
 
         <form onSubmit={handleSubmit} className="relative z-[1] pt-11 pb-6 px-7">
-          <div className="space-y-4">
-            {activeFields.map((field) => {
-              const fieldKey = field.key?.trim() || field.id;
-              const currentVal = values[fieldKey] ?? '';
-              const options =
-                field.options && field.options.length > 0 ? field.options : ['默认'];
+          <div className={cn(terminalOnly && 'rounded-xl border border-slate-200 bg-slate-50/60 p-4')}>
+            {terminalOnly && (
+              <div className="mb-5 flex items-start gap-2 text-[13px] leading-5 text-slate-600" role="note">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-500" />
+                <p id="device-connect-terminal-notice">连接设备功能需在硬件终端侧进行，以下参数仅供查看。</p>
+              </div>
+            )}
+            <fieldset
+              disabled={terminalOnly}
+              aria-describedby={terminalOnly ? 'device-connect-terminal-notice' : undefined}
+              className="min-w-0 space-y-4"
+            >
+              {activeFields.map((field) => {
+                const fieldKey = field.key?.trim() || field.id;
+                const currentVal = values[fieldKey] ?? '';
+                const options =
+                  field.options && field.options.length > 0 ? field.options : ['默认'];
 
-              return (
-                <div key={field.id || fieldKey} className="flex items-center gap-3.5">
-                  <label
-                    htmlFor={`pre-connect-${fieldKey}`}
-                    className="w-[122px] text-right text-[13px] font-normal text-slate-700 shrink-0 truncate"
-                    title={`${field.name} (${fieldKey})`}
+                return (
+                  <div
+                    key={field.id || fieldKey}
+                    className={cn(
+                      'flex items-center gap-3.5',
+                      terminalOnly && 'max-sm:flex-col max-sm:items-stretch max-sm:gap-1.5'
+                    )}
                   >
-                    {field.name}
-                    {field.required && <span className="text-rose-500 ml-0.5">*</span>}
-                  </label>
+                    <label
+                      htmlFor={`pre-connect-${fieldKey}`}
+                      className={cn(
+                        'w-[122px] text-right text-[13px] font-normal text-slate-700 shrink-0 truncate',
+                        terminalOnly && 'max-sm:w-auto max-sm:text-left'
+                      )}
+                      title={`${field.name} (${fieldKey})`}
+                    >
+                      {field.name}
+                      {field.required && <span className="text-rose-500 ml-0.5">*</span>}
+                    </label>
 
-                  {field.type === 'select' ? (
-                    <div className="relative flex-1 min-w-0">
-                      <select
-                        id={`pre-connect-${fieldKey}`}
-                        name={fieldKey}
-                        data-field-key={fieldKey}
-                        required={field.required}
-                        value={currentVal}
-                        onChange={(e) =>
-                          setValues((prev) => ({ ...prev, [fieldKey]: e.target.value }))
-                        }
-                        className="w-full h-9 pl-3 pr-8 rounded-lg border border-slate-200 bg-white text-[13px] text-slate-800 appearance-none focus:outline-none focus:border-[#1677ff] focus:ring-2 focus:ring-[#1677ff]/15 transition-all"
-                      >
-                        {options.map((opt) => (
-                          <option key={opt || '__empty__'} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="w-3.5 h-3.5 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" />
-                    </div>
-                  ) : (
-                    <div className={cn(field.compact ? 'w-24' : 'flex-1 min-w-0')}>
-                      <input
-                        id={`pre-connect-${fieldKey}`}
-                        name={fieldKey}
-                        data-field-key={fieldKey}
-                        type={field.inputMode || 'text'}
-                        required={field.required}
-                        value={currentVal}
-                        onChange={(e) =>
-                          setValues((prev) => ({ ...prev, [fieldKey]: e.target.value }))
-                        }
-                        placeholder={field.placeholder || ''}
-                        className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#1677ff] focus:ring-2 focus:ring-[#1677ff]/15 transition-all"
-                      />
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                    {field.type === 'select' ? (
+                      <div className="relative flex-1 min-w-0">
+                        <select
+                          id={`pre-connect-${fieldKey}`}
+                          name={fieldKey}
+                          data-field-key={fieldKey}
+                          required={field.required}
+                          value={currentVal}
+                          onChange={(e) =>
+                            setValues((prev) => ({ ...prev, [fieldKey]: e.target.value }))
+                          }
+                          className="w-full h-9 pl-3 pr-8 rounded-lg border border-slate-200 bg-white text-[13px] text-slate-800 appearance-none focus:outline-none focus:border-[#1677ff] focus:ring-2 focus:ring-[#1677ff]/15 transition-all disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 disabled:opacity-100"
+                        >
+                          {options.map((opt) => (
+                            <option key={opt || '__empty__'} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown className="w-3.5 h-3.5 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" />
+                      </div>
+                    ) : (
+                      <div className={cn(field.compact ? 'w-24' : 'flex-1 min-w-0')}>
+                        <input
+                          id={`pre-connect-${fieldKey}`}
+                          name={fieldKey}
+                          data-field-key={fieldKey}
+                          type={field.inputMode || 'text'}
+                          required={field.required}
+                          value={currentVal}
+                          onChange={(e) =>
+                            setValues((prev) => ({ ...prev, [fieldKey]: e.target.value }))
+                          }
+                          placeholder={field.placeholder || ''}
+                          className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#1677ff] focus:ring-2 focus:ring-[#1677ff]/15 transition-all disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 disabled:opacity-100"
+                        />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </fieldset>
           </div>
 
           {/* Footer actions */}
-          <div className="mt-8 flex items-center justify-between gap-3">
-            {showSkipOption ? (
-              <button
-                type="button"
-                onClick={onSkipConnect}
-                className="text-[13px] font-normal text-[#1677ff] hover:text-blue-700 hover:underline underline-offset-2 transition-colors whitespace-nowrap shrink-0"
-              >
-                暂不连接，直接进入对话
-              </button>
-            ) : (
-              <span />
-            )}
-
-            <div className="flex items-center gap-2.5 shrink-0">
+          {terminalOnly ? (
+            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
               <button
                 type="button"
                 onClick={onCancel}
-                className="h-8 px-4 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[13px] text-slate-700 transition-colors whitespace-nowrap shrink-0"
+                className="h-9 px-4 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[13px] text-slate-700 transition-colors whitespace-nowrap"
               >
                 取 消
               </button>
               <button
-                type="submit"
-                className="h-8 px-4 rounded-lg bg-[#1677ff] hover:bg-blue-600 text-white text-[13px] font-medium shadow-xs transition-colors whitespace-nowrap shrink-0"
+                type="button"
+                onClick={onSkipConnect}
+                className="h-9 px-4 rounded-lg bg-[#1677ff] hover:bg-blue-600 text-white text-[13px] font-medium shadow-xs transition-colors whitespace-nowrap"
               >
-                {primaryLabel}
+                暂不连接，直接进入对话
               </button>
             </div>
-          </div>
+          ) : (
+            <div className="mt-8 flex items-center justify-between gap-3">
+              {showSkipOption ? (
+                <button
+                  type="button"
+                  onClick={onSkipConnect}
+                  className="text-[13px] font-normal text-[#1677ff] hover:text-blue-700 hover:underline underline-offset-2 transition-colors whitespace-nowrap shrink-0"
+                >
+                  暂不连接，直接进入对话
+                </button>
+              ) : (
+                <span />
+              )}
+
+              <div className="flex items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={onCancel}
+                  className="h-8 px-4 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[13px] text-slate-700 transition-colors whitespace-nowrap shrink-0"
+                >
+                  取 消
+                </button>
+                <button
+                  type="submit"
+                  className="h-8 px-4 rounded-lg bg-[#1677ff] hover:bg-blue-600 text-white text-[13px] font-medium shadow-xs transition-colors whitespace-nowrap shrink-0"
+                >
+                  {primaryLabel}
+                </button>
+              </div>
+            </div>
+          )}
         </form>
       </div>
     </div>

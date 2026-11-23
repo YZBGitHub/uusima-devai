@@ -52,6 +52,7 @@ interface McpToolFormModalProps {
   existingToolNames: string[];
   defaultProtocol?: string;
   defaultToolType?: McpToolType;
+  toolLabel?: string;
   onSave: (savedTool: McpToolItem) => void;
   onCancel: () => void;
 }
@@ -283,6 +284,7 @@ export default function McpToolFormModal({
   existingToolNames,
   defaultProtocol = 'mqtt',
   defaultToolType = '用户自定义',
+  toolLabel = 'MCP 工具',
   onSave,
   onCancel,
 }: McpToolFormModalProps) {
@@ -786,7 +788,7 @@ export default function McpToolFormModal({
             </div>
             <div className="min-w-0">
               <h4 className="font-bold text-slate-900 text-sm truncate">
-                {isNew ? '新增 MCP 工具' : `编辑 MCP 工具 · ${tool?.name || ''}`}
+                {isNew ? `新增 ${toolLabel}` : `编辑 ${toolLabel} · ${tool?.name || ''}`}
               </h4>
               <p className="text-[11px] text-slate-500">
                 配置基础信息、运行策略、JSON Schema 输入参数与多语言执行脚本

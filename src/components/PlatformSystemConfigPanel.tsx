@@ -537,10 +537,6 @@ export default function PlatformSystemConfigPanel({
                 <Terminal className="w-4 h-4 text-emerald-600 shrink-0" />
               )}
 
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-mono shrink-0">
-                {depth + 1}级
-              </span>
-
               <span className="font-semibold text-slate-800 truncate" title={node.label}>
                 {node.label}
               </span>
@@ -682,9 +678,6 @@ export default function PlatformSystemConfigPanel({
           <h3 className="font-extrabold text-slate-900 text-base flex items-center gap-2 flex-wrap">
             <Settings className="w-4 h-4 text-indigo-600" />
             <span>平台运营 · 系统配置</span>
-            <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold border bg-indigo-50 text-indigo-700 border-indigo-200">
-              默认 AI 助手配置
-            </span>
           </h3>
         </div>
 
@@ -819,7 +812,7 @@ export default function PlatformSystemConfigPanel({
                 </div>
                 <div className="min-w-0 space-y-1">
                   <div className="font-extrabold text-slate-900 text-sm">
-                    默认 AI 助手配置 · {config.assistantName}
+                    {config.assistantName}
                   </div>
                   <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">
                     欢迎语：{config.welcomeMessage}
@@ -935,7 +928,7 @@ export default function PlatformSystemConfigPanel({
                       />
                     </div>
                     <div className="md:col-span-7">
-                      <label className="block font-bold text-slate-700 mb-1">知识库用途说明</label>
+                      <label className="block font-bold text-slate-700 mb-1">知识库简介</label>
                       <input
                         type="text"
                         maxLength={200}
@@ -1002,7 +995,7 @@ export default function PlatformSystemConfigPanel({
                     type="text"
                     value={docSearch}
                     onChange={(e) => setDocSearch(e.target.value)}
-                    placeholder="搜索默认知识库文件名或正文关键词..."
+                    placeholder="搜索文件名或正文..."
                     className="w-full h-8 pl-8 pr-7 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:border-indigo-500"
                   />
                   {docSearch && (
@@ -1090,10 +1083,10 @@ export default function PlatformSystemConfigPanel({
                 </div>
                 <div className="min-w-0">
                   <div className="text-xs font-bold text-slate-800">
-                    点击或拖拽上传知识文件
+                    拖拽上传知识文件
                   </div>
                   <div className="text-[11px] text-slate-400 mt-0.5">
-                    支持 PDF / Word / Markdown / TXT
+                    PDF / Word / Markdown / TXT
                   </div>
                 </div>
               </div>
@@ -1144,7 +1137,7 @@ export default function PlatformSystemConfigPanel({
                               className="text-xs text-slate-600 line-clamp-2 leading-relaxed"
                               title={doc.content || '暂无内容'}
                             >
-                              {doc.content || '暂无正文内容，请点击“配置内容”补充'}
+                              {doc.content || '暂无正文内容'}
                             </p>
                           </td>
 
@@ -1211,8 +1204,8 @@ export default function PlatformSystemConfigPanel({
                             <FileText className="w-8 h-8 text-slate-300 stroke-[1.5]" />
                             <span>
                               {config.docs.length === 0
-                                ? '默认知识库暂无文件，请点击「新建知识文件」或「上传本地文件」添加'
-                                : '没有符合当前检索条件的知识库文件'}
+                                ? '暂无知识文件'
+                                : '暂无匹配文件'}
                             </span>
                           </div>
                         </td>
@@ -1271,7 +1264,7 @@ export default function PlatformSystemConfigPanel({
                   renderCommandNodes(config.commandTree, 0)
                 ) : (
                   <div className="p-10 text-center text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
-                    暂无默认指令节点，请点击右上方按钮创建分类或默认指令
+                    暂无默认指令
                   </div>
                 )}
               </div>
@@ -1339,7 +1332,7 @@ export default function PlatformSystemConfigPanel({
                           onChange={(e) =>
                             setEditingCmdNode({ ...editingCmdNode, prompt: e.target.value })
                           }
-                          placeholder="点击该快捷指令时自动发送给默认 AI 助手的提问内容"
+                          placeholder="输入提问内容"
                           className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-indigo-500"
                         />
                       </div>
@@ -1369,7 +1362,7 @@ export default function PlatformSystemConfigPanel({
                           onChange={(e) =>
                             setEditingCmdNode({ ...editingCmdNode, expectedReply: e.target.value })
                           }
-                          placeholder="默认 AI 助手命中该指令时返回的标准诊断步骤与建议"
+                          placeholder="输入诊断步骤与建议"
                           className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-indigo-500"
                         />
                       </div>
@@ -1433,7 +1426,7 @@ export default function PlatformSystemConfigPanel({
                       ))
                     ) : (
                       <div className="p-6 text-center text-slate-400 bg-white rounded-xl border border-dashed border-slate-200">
-                        暂未设置默认指令，可在左侧指令行点击「设默认」
+                        暂未设置默认指令
                       </div>
                     )}
                   </div>
@@ -1494,7 +1487,7 @@ export default function PlatformSystemConfigPanel({
                     maxLength={100}
                     value={docNameInput}
                     onChange={(e) => setDocNameInput(e.target.value)}
-                    placeholder="必填，1~100字符，例如：实训室Modbus网关接入与排错规范.md"
+                    placeholder="1~100字符"
                     className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                   />
                 </div>
@@ -1529,7 +1522,7 @@ export default function PlatformSystemConfigPanel({
                   rows={12}
                   value={docContentInput}
                   onChange={(e) => setDocContentInput(e.target.value)}
-                  placeholder="请输入设备操作规范、通讯参数表、常见错误码及排查步骤等结构化文本内容..."
+                  placeholder="设备操作规范、通讯参数、错误码及排查步骤..."
                   className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 leading-relaxed font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 resize-y"
                 />
               </div>
@@ -1552,7 +1545,7 @@ export default function PlatformSystemConfigPanel({
                 className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold flex items-center gap-1.5 shadow-xs"
               >
                 <Save className="w-3.5 h-3.5" />
-                <span>保存并更新向量索引</span>
+                <span>保存文件</span>
               </button>
             </div>
           </form>

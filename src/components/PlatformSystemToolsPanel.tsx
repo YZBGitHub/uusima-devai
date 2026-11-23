@@ -919,7 +919,7 @@ export default function PlatformSystemToolsPanel({
                 <th className="p-3.5 whitespace-nowrap">工具类型</th>
                 <th className="p-3.5 whitespace-nowrap">状态</th>
                 <th className="p-3.5 whitespace-nowrap">添加时间</th>
-                <th className="p-3.5 whitespace-nowrap">备注说明</th>
+                <th className="p-3.5 whitespace-nowrap">备注</th>
                 <th className="p-3.5 text-center whitespace-nowrap w-48">操作</th>
               </tr>
             </thead>
@@ -1052,8 +1052,8 @@ export default function PlatformSystemToolsPanel({
             <Wrench className="w-8 h-8 mx-auto text-slate-300 stroke-[1.5]" />
             <div>
               {tools.length === 0
-                ? '暂无系统工具，请点击右上方「手动新增」或「AI 生成」'
-                : '没有符合当前筛选条件的系统工具'}
+                ? '暂无系统工具'
+                : '暂无匹配工具'}
             </div>
             {tools.length > 0 && (
               <button
@@ -1204,9 +1204,9 @@ export default function PlatformSystemToolsPanel({
                     }
                     className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl"
                   >
-                    <option value="keep">保持原状态不变</option>
-                    <option value="enable">全部设为「已启用」</option>
-                    <option value="disable">全部设为「已停用」</option>
+                    <option value="keep">保持不变</option>
+                    <option value="enable">启用</option>
+                    <option value="disable">停用</option>
                   </select>
                 </div>
 
@@ -1217,10 +1217,10 @@ export default function PlatformSystemToolsPanel({
                     onChange={(e) => setBatchProtocolAction(e.target.value)}
                     className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono"
                   >
-                    <option value="keep">保持原协议不变</option>
+                    <option value="keep">保持不变</option>
                     {MCP_PROTOCOL_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
-                        统一修改为 {opt.label}
+                        {opt.label}
                       </option>
                     ))}
                   </select>
@@ -1234,14 +1234,14 @@ export default function PlatformSystemToolsPanel({
                   onChange={(e) => setBatchTypeAction(e.target.value as 'keep' | McpToolType)}
                   className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl"
                 >
-                  <option value="keep">保持原工具类型不变</option>
-                  <option value="系统内置">全部设为「系统内置」</option>
-                  <option value="用户自定义">全部设为「用户自定义」</option>
+                  <option value="keep">保持不变</option>
+                  <option value="系统内置">系统内置</option>
+                  <option value="用户自定义">用户自定义</option>
                 </select>
               </div>
 
               <div className="space-y-2">
-                <label className="block font-bold text-slate-700">备注说明调整</label>
+                <label className="block font-bold text-slate-700">备注</label>
                 <select
                   value={batchRemarkMode}
                   onChange={(e) =>
@@ -1249,20 +1249,16 @@ export default function PlatformSystemToolsPanel({
                   }
                   className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl"
                 >
-                  <option value="keep">保持原备注说明不变</option>
-                  <option value="replace">统一替换为新备注说明</option>
-                  <option value="append">在原有备注说明末尾追加</option>
+                  <option value="keep">保持不变</option>
+                  <option value="replace">替换</option>
+                  <option value="append">追加</option>
                 </select>
                 {batchRemarkMode !== 'keep' && (
                   <input
                     type="text"
                     value={batchRemarkText}
                     onChange={(e) => setBatchRemarkText(e.target.value)}
-                    placeholder={
-                      batchRemarkMode === 'replace'
-                        ? '输入统一的备注说明内容...'
-                        : '输入要追加的备注说明文本...'
-                    }
+                    placeholder="输入备注内容"
                     className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl"
                   />
                 )}
