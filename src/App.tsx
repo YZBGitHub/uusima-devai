@@ -4,6 +4,7 @@ import Home from './pages/Home';
 import HardwareAgent from './pages/HardwareAgent';
 import AgentDetail from './pages/AgentDetail';
 import Console from './pages/Console';
+import Chat from './pages/Chat';
 
 export default function App() {
   return (
@@ -11,6 +12,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="chat/:conversationId?" element={<Chat />} />
           <Route path="agents" element={<HardwareAgent />} />
           <Route path="agents/:id" element={<AgentDetail />} />
           <Route path="hardware-agent" element={<Navigate to="/agents" replace />} />

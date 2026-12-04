@@ -231,10 +231,14 @@ export default function AgentDebugModal({
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesViewportRef = useRef<HTMLDivElement>(null);
   const pendingTimersRef = useRef(new Set<ReturnType<typeof setTimeout>>());
+  const isPreviewRef = useRef(isPreview);
+  isPreviewRef.current = isPreview;
 
   const schedule = (callback: () => void, delay: number) => {
+    if (isPreviewRef.current) return;
     const timer = setTimeout(() => {
       pendingTimersRef.current.delete(timer);
+      if (isPreviewRef.current) return;
       callback();
     }, delay);
     pendingTimersRef.current.add(timer);
@@ -245,6 +249,15 @@ export default function AgentDebugModal({
     pendingTimersRef.current.clear();
     autoConnectHandledRef.current = false;
   }, []);
+
+  useEffect(() => {
+    if (!isPreview) return;
+    pendingTimersRef.current.forEach((timer) => clearTimeout(timer));
+    pendingTimersRef.current.clear();
+    setIsTyping(false);
+    setConnectFormOpen(false);
+    setOpenMenuSessionId(null);
+  }, [isPreview]);
 
   const activeSession = sessions.find((s) => s.id === activeSessionId) || sessions[0];
   const commands = buildCommandsForAgent(agent);
@@ -289,6 +302,7 @@ export default function AgentDebugModal({
   }, [initialAutoConnect, initialConnectSummary, isPreview]);
 
   const appendMessageToActive = (msg: DebugDetailMessage) => {
+    if (isPreviewRef.current) return;
     setSessions((prev) =>
       prev.map((s) => {
         if (s.id !== activeSession.id) return s;
@@ -344,6 +358,7 @@ export default function AgentDebugModal({
     customReply?: string,
     customCodeHint?: string
   ) => {
+    if (isPreview) return;
     const trimmed = text.trim();
     if (!trimmed && !stagedAttachment) return;
 
@@ -398,10 +413,12 @@ export default function AgentDebugModal({
   };
 
   const handleCommandClick = (cmd: DebugCommandItem) => {
+    if (isPreview) return;
     handleSendQuery(cmd.prompt, cmd.response, cmd.codeHint);
   };
 
   const handleNewChat = () => {
+    if (isPreview) return;
     const newId = `session-${Date.now()}`;
     const newSession: DebugSession = {
       id: newId,
@@ -423,6 +440,7 @@ export default function AgentDebugModal({
   };
 
   const handleDeleteSession = (sessionId: string) => {
+    if (isPreview) return;
     setOpenMenuSessionId(null);
     if (sessions.length <= 1) {
       const fresh: DebugSession = {
@@ -452,6 +470,7 @@ export default function AgentDebugModal({
   };
 
   const handleFeedback = (msgId: string, vote: 'up' | 'down') => {
+    if (isPreview) return;
     setSessions((prev) =>
       prev.map((s) =>
         s.id === activeSession.id
@@ -469,12 +488,14 @@ export default function AgentDebugModal({
   };
 
   const handleCopyText = (msgId: string, text: string) => {
+    if (isPreview) return;
     navigator.clipboard?.writeText(text).catch(() => {});
     setCopiedId(msgId);
     schedule(() => setCopiedId(null), 1600);
   };
 
   const handleFileSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (isPreview) return;
     const file = e.target.files?.[0];
     if (file) {
       setStagedAttachment(file.name);
@@ -601,6 +622,8 @@ export default function AgentDebugModal({
                       <button
                         type="button"
                         key={`dbg-def-${cmd.id}`}
+                        disabled={isPreview}
+                        aria-label={`发送默认指令：${cmd.label}`}
                         onClick={() =>
                           handleSendQuery(
                             cmd.prompt,
@@ -609,7 +632,7 @@ export default function AgentDebugModal({
                             cmd.codeHint
                           )
                         }
-                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-amber-200/70 transition-colors leading-snug flex items-center justify-between gap-1.5"
+                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-amber-200/70 transition-colors leading-snug flex items-center justify-between gap-1.5 disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         <span className="truncate">{cmd.label}</span>
                         <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-500 shrink-0" />
@@ -660,6 +683,8 @@ export default function AgentDebugModal({
                         <button
                           type="button"
                           key={node.id}
+                          disabled={isPreview}
+                          aria-label={`发送设备指令：${node.label}`}
                           onClick={() =>
                             handleSendQuery(
                               node.prompt || node.label,
@@ -669,7 +694,7 @@ export default function AgentDebugModal({
                             )
                           }
                           style={{ paddingLeft: `${depth * 10 + 10}px` }}
-                          className="w-full text-left pr-2.5 py-1.5 rounded-lg text-[11px] text-slate-600 hover:text-purple-700 hover:bg-purple-50/70 transition-colors leading-snug flex items-center justify-between gap-1.5"
+                          className="w-full text-left pr-2.5 py-1.5 rounded-lg text-[11px] text-slate-600 hover:text-purple-700 hover:bg-purple-50/70 transition-colors leading-snug flex items-center justify-between gap-1.5 disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           <span className="truncate">{node.label}</span>
                           {node.isDefault && (
@@ -772,7 +797,9 @@ export default function AgentDebugModal({
               <button
                 type="button"
                 onClick={handleNewChat}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-500/80 text-blue-600 hover:bg-blue-50 text-xs font-semibold transition-colors whitespace-nowrap"
+                disabled={isPreview}
+                aria-label="新建调试对话"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-500/80 text-blue-600 hover:bg-blue-50 text-xs font-semibold transition-colors whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>新建对话</span>
@@ -803,19 +830,22 @@ export default function AgentDebugModal({
                         <div key={session.id} className="relative group">
                           <button
                             type="button"
+                            disabled={isPreview}
+                            aria-label={`切换调试会话：${session.title}`}
                             onClick={() => {
+                              if (isPreview) return;
                               setActiveSessionId(session.id);
                               setOpenMenuSessionId(null);
                             }}
                             className={cn(
-                              'w-full text-left px-3 py-2 rounded-xl text-xs transition-colors flex items-center justify-between gap-2',
+                              'w-full text-left px-3 py-2 rounded-xl text-xs transition-colors flex items-center justify-between gap-2 disabled:cursor-default',
                               isActive
                                 ? 'bg-slate-100 text-slate-900 font-semibold'
                                 : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
                             )}
                           >
                             <span className="truncate">{session.title}</span>
-                            <span
+                            {!isPreview && <span
                               role="button"
                               tabIndex={0}
                               onClick={(e) => {
@@ -830,10 +860,10 @@ export default function AgentDebugModal({
                               )}
                             >
                               <MoreHorizontal className="w-3.5 h-3.5" />
-                            </span>
+                            </span>}
                           </button>
 
-                          {openMenuSessionId === session.id && (
+                          {!isPreview && openMenuSessionId === session.id && (
                             <div className="absolute right-2 top-9 z-20 bg-white border border-slate-200 rounded-xl shadow-lg py-1 w-28">
                               <button
                                 type="button"
@@ -873,15 +903,18 @@ export default function AgentDebugModal({
               <button
                 type="button"
                 onClick={handleNewChat}
-                className="md:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-blue-200 text-blue-600 text-xs font-semibold"
+                disabled={isPreview}
+                aria-label="新建调试对话"
+                className="md:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-blue-200 text-blue-600 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>新对话</span>
               </button>
               <button
                 type="button"
-                onClick={() => setIsMuted((v) => !v)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                disabled={isPreview}
+                onClick={() => { if (!isPreview) setIsMuted((v) => !v); }}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                 title={isMuted ? '开启语音播报' : '静音'}
               >
                 {isMuted ? (
@@ -897,7 +930,7 @@ export default function AgentDebugModal({
 
             <div className="flex items-center gap-2.5 text-xs text-slate-500">
               {isPreview && (
-                <span className="inline-flex items-center rounded-full border border-purple-100 bg-purple-50 px-2.5 py-0.5 text-[11px] font-medium text-purple-700" title="仅预览对话界面，不会执行真实硬件指令">对话预览</span>
+                <span className="inline-flex items-center rounded-full border border-purple-100 bg-purple-50 px-2.5 py-0.5 text-[11px] font-medium text-purple-700" title="仅供查看，无法输入、发送消息、操作会话或连接设备">仅预览</span>
               )}
               {!isPreview && designConfig?.mcpConfig && (
                 <span className="hidden sm:inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-100 font-medium">
@@ -985,6 +1018,8 @@ export default function AgentDebugModal({
                                   <button
                                     key={`dbg-welcome-def-${cmd.id}`}
                                     type="button"
+                                    disabled={isPreview}
+                                    aria-label={`发送默认指令：${cmd.label}`}
                                     onClick={() =>
                                       handleSendQuery(
                                         cmd.prompt,
@@ -993,7 +1028,7 @@ export default function AgentDebugModal({
                                         cmd.codeHint
                                       )
                                     }
-                                    className="px-3 py-1.5 rounded-xl bg-amber-50/80 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-medium transition-colors"
+                                    className="px-3 py-1.5 rounded-xl bg-amber-50/80 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60"
                                   >
                                     {cmd.label}
                                   </button>
@@ -1007,6 +1042,7 @@ export default function AgentDebugModal({
                       <div className="flex items-center gap-1.5 pl-1">
                         <button
                           type="button"
+                          disabled={isPreview}
                           onClick={() => handleFeedback(msg.id, 'up')}
                           className={cn(
                             'p-1.5 rounded-lg transition-colors',
@@ -1020,6 +1056,7 @@ export default function AgentDebugModal({
                         </button>
                         <button
                           type="button"
+                          disabled={isPreview}
                           onClick={() => handleFeedback(msg.id, 'down')}
                           className={cn(
                             'p-1.5 rounded-lg transition-colors',
@@ -1061,6 +1098,7 @@ export default function AgentDebugModal({
                       <div className="flex items-center gap-1.5 pl-1">
                         <button
                           type="button"
+                          disabled={isPreview}
                           onClick={() => handleFeedback(msg.id, 'up')}
                           className={cn(
                             'p-1.5 rounded-lg transition-colors',
@@ -1074,6 +1112,7 @@ export default function AgentDebugModal({
                         </button>
                         <button
                           type="button"
+                          disabled={isPreview}
                           onClick={() => handleFeedback(msg.id, 'down')}
                           className={cn(
                             'p-1.5 rounded-lg transition-colors',
@@ -1087,6 +1126,7 @@ export default function AgentDebugModal({
                         </button>
                         <button
                           type="button"
+                          disabled={isPreview}
                           onClick={() => handleCopyText(msg.id, msg.content)}
                           className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
                           title="复制回答"
@@ -1123,7 +1163,8 @@ export default function AgentDebugModal({
                   <span>已附加：{stagedAttachment}</span>
                   <button
                     type="button"
-                    onClick={() => setStagedAttachment(null)}
+                    disabled={isPreview}
+                    onClick={() => { if (!isPreview) setStagedAttachment(null); }}
                     className="hover:text-purple-950"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -1134,29 +1175,35 @@ export default function AgentDebugModal({
               <div className="rounded-2xl border border-slate-200 bg-white shadow-xs focus-within:border-indigo-400 focus-within:ring-4 focus-within:ring-indigo-500/10 transition-all p-3">
                 <textarea
                   rows={2}
+                  aria-label="调试消息输入"
+                  disabled={isPreview}
+                  readOnly={isPreview}
                   value={inputValue}
-                  onChange={(e) => setInputValue(e.target.value)}
+                  onChange={(e) => { if (!isPreview) setInputValue(e.target.value); }}
                   onKeyDown={(e) => {
+                    if (isPreview) return;
                     if (e.key === 'Enter' && !e.shiftKey) {
                       e.preventDefault();
                       handleSendQuery(inputValue);
                     }
                   }}
-                  placeholder="点击这里开始提问"
-                  className="w-full resize-none text-sm text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none leading-relaxed"
+                  placeholder={isPreview ? '仅预览，无法输入或发送消息' : '点击这里开始提问'}
+                  className="w-full resize-none text-sm text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none leading-relaxed disabled:cursor-default"
                 />
 
                 <div className="flex items-center justify-between pt-2">
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
-                      onClick={() =>
+                      disabled={isPreview}
+                      onClick={() => {
+                        if (isPreview) return;
                         setInputValue((prev) =>
                           prev
                             ? prev
                             : `请帮我检查 ${agent.name} 当前运行日志并给出下一步操作建议`
-                        )
-                      }
+                        );
+                      }}
                       className="p-1.5 rounded-lg text-slate-500 hover:text-purple-600 hover:bg-slate-100 transition-colors"
                       title="语音快速输入"
                     >
@@ -1164,7 +1211,8 @@ export default function AgentDebugModal({
                     </button>
                     <button
                       type="button"
-                      onClick={() => fileInputRef.current?.click()}
+                      disabled={isPreview}
+                      onClick={() => { if (!isPreview) fileInputRef.current?.click(); }}
                       className="p-1.5 rounded-lg text-slate-500 hover:text-purple-600 hover:bg-slate-100 transition-colors"
                       title="上传报错截图"
                     >
@@ -1175,11 +1223,13 @@ export default function AgentDebugModal({
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
-                      onClick={() =>
+                      disabled={isPreview}
+                      onClick={() => {
+                        if (isPreview) return;
                         setInputValue(
                           `设备型号：${agent.hardwareModel}\n异常现象：`
-                        )
-                      }
+                        );
+                      }}
                       className="p-1.5 rounded-lg text-slate-500 hover:text-purple-600 hover:bg-slate-100 transition-colors"
                       title="插入排错模板"
                     >
@@ -1187,7 +1237,8 @@ export default function AgentDebugModal({
                     </button>
                     <button
                       type="button"
-                      onClick={() => fileInputRef.current?.click()}
+                      disabled={isPreview}
+                      onClick={() => { if (!isPreview) fileInputRef.current?.click(); }}
                       className="p-1.5 rounded-lg text-slate-500 hover:text-purple-600 hover:bg-slate-100 transition-colors"
                       title="附加日志文件"
                     >
@@ -1196,7 +1247,8 @@ export default function AgentDebugModal({
                     <button
                       type="button"
                       onClick={() => handleSendQuery(inputValue)}
-                      disabled={!inputValue.trim() && !stagedAttachment}
+                      disabled={isPreview || (!inputValue.trim() && !stagedAttachment)}
+                      aria-label="发送调试消息"
                       className="w-8 h-8 rounded-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white flex items-center justify-center transition-colors shadow-xs ml-1"
                       title="发送"
                     >
@@ -1209,6 +1261,8 @@ export default function AgentDebugModal({
               <input
                 ref={fileInputRef}
                 type="file"
+                disabled={isPreview}
+                aria-label="调试附件"
                 accept="image/*,.log,.txt,.py,.c,.cpp"
                 onChange={handleFileSelected}
                 className="hidden"
@@ -1226,8 +1280,8 @@ export default function AgentDebugModal({
         primaryLabel="确认连接"
         showSkipOption={false}
         onStartWithConnect={(_, summary) => executeConnect(summary)}
-        onSkipConnect={() => setConnectFormOpen(false)}
-        onCancel={() => setConnectFormOpen(false)}
+        onSkipConnect={() => { if (!isPreview) setConnectFormOpen(false); }}
+        onCancel={() => { if (!isPreview) setConnectFormOpen(false); }}
       />
     </div>
   );

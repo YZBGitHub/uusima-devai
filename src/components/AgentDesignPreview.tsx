@@ -5,6 +5,7 @@ import type { AgentKnowledgeBase } from './AgentKnowledgeModal';
 import type { McpProtocol, McpToolItem } from '../lib/mcpTemplates';
 import { getAgentToolDisplayName, getAgentToolEnglishName } from '../lib/agentToolPresentation';
 import AgentDebugModal from './AgentDebugModal';
+import AgentToolSourceBadge from './AgentToolSourceBadge';
 
 type EditableStep = 'basic' | 'connection' | 'commands' | 'tools';
 
@@ -88,7 +89,10 @@ export default function AgentDesignPreview({
   return (
     <div className="flex h-full min-h-[580px] min-w-0 flex-col gap-3" data-testid="agent-design-preview">
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
-        <h3 className="flex items-center gap-1.5 text-xs font-semibold text-slate-700"><Eye className="h-4 w-4 text-indigo-500" />对话效果预览</h3>
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="flex items-center gap-1.5 text-xs font-semibold text-slate-700"><Eye className="h-4 w-4 text-indigo-500" />对话效果预览</h3>
+          <p className="text-xs text-slate-500" aria-label="仅预览提示">仅预览，无法发送消息或操作设备与会话</p>
+        </div>
         <div className="flex items-center gap-2">
           <div className="relative">
             <button type="button" aria-expanded={editMenuOpen} onClick={() => setEditMenuOpen((open) => !open)} className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs text-slate-600 hover:bg-white">
@@ -139,6 +143,7 @@ export default function AgentDesignPreview({
             <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-3">
               {tools.map((tool) => (
                 <article key={tool.id} className="min-w-0 rounded-xl border border-slate-200 p-3">
+                  <div className="mb-2"><AgentToolSourceBadge tool={tool} /></div>
                   <div className="flex items-start justify-between gap-2">
                     <h5 className="min-w-0 break-words text-xs font-semibold text-slate-800">{getAgentToolDisplayName(tool)}</h5>
                     <span className={tool.enabled !== false ? 'shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] text-emerald-600' : 'shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-400'}>{tool.enabled !== false ? '已启用' : '已停用'}</span>

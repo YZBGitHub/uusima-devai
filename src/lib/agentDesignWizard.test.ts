@@ -90,4 +90,19 @@ test('协议推断避免 TCP232 型号误判，未知型号与空模板有兜底
   const fallback = matchDefaultAgentTools('未知型号', templateTools);
   assert.ok(fallback.tools.length > 0);
   assert.ok(matchDefaultAgentTools('MQTT', []).tools.length > 0);
+  assert.ok(matchDefaultAgentTools('MQTT', []).tools.every((tool) => tool.toolType === '系统内置'));
+});
+
+test('默认匹配保留现有系统、自定义和缺省来源，空模板兜底按系统工具标记', () => {
+  const tools: McpToolItem[] = [
+    { id: 'system', name: 'read_status', protocol: 'MQTT', toolType: '系统内置', description: '', interfaces: [] },
+    { id: 'custom', name: 'read_training_data', protocol: 'MQTT', toolType: '用户自定义', description: '', interfaces: [] },
+    { id: 'legacy', name: 'read_legacy_data', protocol: 'MQTT', description: '', interfaces: [] },
+  ];
+  assert.deepEqual(matchDefaultAgentTools('MQTT', tools).tools, tools);
+  for (const protocol of ['MQTT', 'TCP', 'HTTP', 'RS232', 'RS485']) {
+    const fallback = matchDefaultAgentTools(protocol, []);
+    assert.equal(fallback.protocol, protocol);
+    assert.ok(fallback.tools.every((tool) => tool.toolType === '系统内置'));
+  }
 });

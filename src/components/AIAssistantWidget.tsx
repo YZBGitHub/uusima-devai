@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { cn } from '../lib/utils';
+import { buildGeneralAssistantReply } from '../lib/assistantChat';
 import {
   type McpProtocol,
   type McpToolItem,
@@ -30,9 +31,7 @@ import {
   type DefaultAiConfig,
   DEFAULT_KB_UPDATED_EVENT,
   loadDefaultKbConfig,
-  retrieveDefaultKbMatches,
   collectDefaultCommandsFromTree,
-  flattenCommandsFromTree,
 } from '../lib/defaultKnowledgeBase';
 
 export interface GeneratedAgentDraft {
@@ -250,79 +249,6 @@ export default function AIAssistantWidget() {
     return () => clearTimeout(timer);
   }, [actionToast]);
 
-  const buildGeneralAssistantReply = (
-    query: string,
-    overrideSteps?: string[]
-  ): Omit<ChatMessage, 'id' | 'sender' | 'timestamp'> => {
-    const cfg = defaultAiConfigRef.current;
-    const allCmds = flattenCommandsFromTree(cfg.commandTree);
-    const qLower = query.trim().toLowerCase();
-    const matchedCmd = allCmds.find(
-      (c) =>
-        (c.prompt && c.prompt.trim().toLowerCase() === qLower) ||
-        c.label.trim().toLowerCase() === qLower ||
-        (c.prompt && qLower.includes(c.label.trim().toLowerCase()))
-    );
-
-    const kbMatches = retrieveDefaultKbMatches(query, cfg.docs, 3);
-    const completedTotal = cfg.docs.filter((d) => d.status === 'completed').length;
-
-    const citations = kbMatches.map((m) => ({
-      kbName: cfg.kbName,
-      docName: m.doc.name,
-      fileType: m.doc.fileType,
-    }));
-
-    if (overrideSteps && overrideSteps.length > 0) {
-      return {
-        content:
-          kbMatches.length > 0
-            ? `针对您咨询的问题【${query}】，已自动检索默认知识库（${cfg.kbName}）中的 ${kbMatches.length} 篇文档并整理排查方案：`
-            : `针对您咨询的问题【${query}】，已结合预设知识指引整理排查步骤（如需连接实体硬件，请前往设备智能体大厅）：`,
-        steps:
-          kbMatches.length > 0
-            ? [...overrideSteps, `知识库参考要点（${kbMatches[0].doc.name}）：${kbMatches[0].snippet}`]
-            : overrideSteps,
-        kbCitations: citations.length > 0 ? citations : undefined,
-      };
-    }
-
-    if (matchedCmd || kbMatches.length > 0) {
-      const steps: string[] = [];
-      if (matchedCmd?.expectedReply) {
-        steps.push(`预设指令参考方案（${matchedCmd.label}）：${matchedCmd.expectedReply}`);
-      }
-      kbMatches.forEach((m) => {
-        steps.push(`【${m.doc.name}】${m.snippet}`);
-      });
-      if (steps.length === 1) {
-        steps.push('核对终端供电状态与物理接线，确认波特率/协议参数匹配；如需实机调试，请前往设备智能体大厅连接设备。');
-      }
-
-      const leadContent =
-        kbMatches.length > 0
-          ? `已自动检索「${cfg.kbName}」（共 ${completedTotal} 篇已向量化文档），为您命中 ${kbMatches.length} 篇相关知识文件${
-              matchedCmd ? `及预设指令【${matchedCmd.label}】` : ''
-            }：`
-          : `已匹配平台系统配置的预设指令【${matchedCmd?.label}】，知识指引如下：`;
-
-      return {
-        content: leadContent,
-        steps,
-        kbCitations: citations.length > 0 ? citations : undefined,
-      };
-    }
-
-    return {
-      content: `已自动检索「${cfg.kbName}」（${completedTotal} 篇已向量化文档），暂未命中完全匹配的专项条目，为您提供通用排查思路：`,
-      steps: [
-        '核对硬件设备供电电压、总线接线极性及通信波特率参数是否与实训手册一致',
-        '检查默认知识库中是否已录入对应设备型号的技术手册与排错说明',
-        '通用助手不支持直接对接实体硬件，如需连接设备或下发控制指令，请前往「设备智能体大厅」开启对应设备智能体',
-      ],
-    };
-  };
-
   // Listen to general open-ai-assistant event
   useEffect(() => {
     const handleOpenAssistant = (e: Event) => {
@@ -345,7 +271,7 @@ export default function AIAssistantWidget() {
         setIsTyping(true);
 
         setTimeout(() => {
-          const replyPayload = buildGeneralAssistantReply(query, steps);
+          const replyPayload = buildGeneralAssistantReply(query, defaultAiConfigRef.current, steps);
           const aiMsg: ChatMessage = {
             id: String(Date.now() + 1),
             sender: 'assistant',
@@ -496,7 +422,7 @@ export default function AIAssistantWidget() {
         return;
       }
 
-      const replyPayload = buildGeneralAssistantReply(query);
+      const replyPayload = buildGeneralAssistantReply(query, defaultAiConfigRef.current);
       const aiMsg: ChatMessage = {
         id: String(Date.now() + 1),
         sender: 'assistant',

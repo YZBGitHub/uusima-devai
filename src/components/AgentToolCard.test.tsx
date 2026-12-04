@@ -29,9 +29,8 @@ async function setup(dimensions: { clientWidth: number; clientHeight: number; sc
   } as unknown as typeof ResizeObserver;
   const actions = { select: 0 };
   const props = {
-    tool, selected: false, pendingRemoval: false,
-    onSelect: () => { actions.select += 1; }, onToggleEnabled: () => {},
-    onRequestRemove: () => {}, onCancelRemove: () => {}, onConfirmRemove: () => {},
+    tool, selected: false,
+    onSelect: () => { actions.select += 1; },
   };
   let renderer: ReturnType<typeof TestRenderer.create>;
   await act(async () => {
@@ -50,6 +49,7 @@ test('描述只有真实超出两行时显示更多，展开和收起不改变 A
   const dimensions = { clientWidth: 160, clientHeight: 32, scrollHeight: 32 };
   const { renderer, actions, resize, cleanup } = await setup(dimensions);
   try {
+    assert.deepEqual(renderer.root.findByProps({ 'aria-label': '工具来源' }).children, ['系统工具'], '旧工具未记录来源时按系统工具展示');
     assert.equal(textButton(renderer, '更多'), undefined);
     dimensions.scrollHeight = 96;
     await resize();
@@ -65,6 +65,7 @@ test('描述只有真实超出两行时显示更多，展开和收起不改变 A
     assert.ok(textButton(renderer, '收起'));
     await act(async () => textButton(renderer, '收起')!.props.onClick({ stopPropagation() {} }));
     assert.equal(actions.select, 0);
+    assert.deepEqual(renderer.root.findByProps({ 'aria-label': '工具来源' }).children, ['系统工具']);
     assert.ok(textButton(renderer, '更多'));
     await act(async () => renderer.root.findByProps({ 'aria-pressed': false }).props.onClick());
     assert.equal(actions.select, 1);
@@ -88,15 +89,34 @@ test('隐藏步骤不以零尺寸误判，显示或拖动改变宽度后重新�
   } finally { await cleanup(); }
 });
 
-test('工具描述更新后重置展开状态并根据新内容重新判断', async () => {
+test('工具更新后重置描述展开并按最新来源显示系统或自定义标签', async () => {
   const dimensions = { clientWidth: 160, clientHeight: 32, scrollHeight: 96 };
   const { renderer, props, cleanup } = await setup(dimensions);
   try {
     await act(async () => textButton(renderer, '更多')!.props.onClick({ stopPropagation() {} }));
     assert.ok(textButton(renderer, '收起'));
     Object.assign(dimensions, { clientHeight: 16, scrollHeight: 16 });
-    await act(async () => renderer.update(<AgentToolCard {...props} tool={{ ...tool, description: '读取温度' }} />));
+    await act(async () => renderer.update(<AgentToolCard {...props} tool={{ ...tool, description: '读取温度', toolType: '用户自定义' }} />));
     assert.equal(textButton(renderer, '收起'), undefined);
     assert.equal(textButton(renderer, '更多'), undefined);
+    assert.deepEqual(renderer.root.findByProps({ 'aria-label': '工具来源' }).children, ['自定义工具']);
+    await act(async () => renderer.update(<AgentToolCard {...props} tool={{ ...tool, description: '读取温度', toolType: '系统内置' }} />));
+    assert.deepEqual(renderer.root.findByProps({ 'aria-label': '工具来源' }).children, ['系统工具']);
+  } finally { await cleanup(); }
+});
+
+test('未开启 AI 配置时标题静态展示，描述更多仍可使用且不提供启停或删除操作', async () => {
+  const dimensions = { clientWidth: 160, clientHeight: 32, scrollHeight: 96 };
+  const { renderer, props, cleanup } = await setup(dimensions);
+  try {
+    await act(async () => renderer.update(<AgentToolCard {...props} tool={{ ...tool, enabled: false }} onSelect={undefined} />));
+    assert.equal(renderer.root.findAllByProps({ 'aria-pressed': false }).length, 0);
+    assert.equal(renderer.root.findAllByProps({ role: 'switch' }).length, 0);
+    assert.equal(renderer.root.findAllByType('button').some((node: any) => /删除|启用|停用/.test(node.props['aria-label'] || '')), false);
+    assert.ok(textButton(renderer, '更多'));
+    await act(async () => textButton(renderer, '更多')!.props.onClick({ stopPropagation() {} }));
+    assert.ok(textButton(renderer, '收起'));
+    assert.equal(renderer.root.findByType(AgentToolCard).props.tool.enabled, false);
+    assert.deepEqual(renderer.root.findByProps({ 'aria-label': '工具来源' }).children, ['系统工具'], '停用状态不改变工具来源');
   } finally { await cleanup(); }
 });

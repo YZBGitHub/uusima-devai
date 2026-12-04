@@ -18,10 +18,10 @@ export default function Layout() {
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans selection:bg-purple-100 selection:text-purple-900">
       {/* Unified Top Navigation Header across ALL pages */}
       <header className="fixed top-0 left-0 right-0 h-16 bg-white/90 backdrop-blur-md z-50 border-b border-slate-200/80 shadow-xs">
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo & Name */}
           <Link to="/" className="flex items-center shrink-0 group hover:opacity-95 transition-opacity">
-            <Logo size="md" />
+            <Logo size="md" className="max-w-[80px] sm:max-w-none" />
           </Link>
 
           {/* Navigation Links (Centered) */}
@@ -37,15 +37,17 @@ export default function Layout() {
                 <Link
                   key={item.path}
                   to={item.path}
+                  aria-label={item.name}
+                  title={item.name}
                   className={cn(
-                    "flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-sm font-medium transition-all duration-150 whitespace-nowrap shrink-0",
+                    "flex items-center gap-2 p-2 sm:px-3.5 sm:py-1.5 rounded-xl text-sm font-medium transition-all duration-150 whitespace-nowrap shrink-0",
                     isActive
                       ? "bg-purple-50 text-purple-700 shadow-xs font-semibold ring-1 ring-purple-200/60"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/80"
                   )}
                 >
                   <Icon className={cn("w-4 h-4", isActive ? "text-purple-600" : "text-slate-400")} />
-                  <span>{item.name}</span>
+                  <span className="hidden lg:inline">{item.name}</span>
                 </Link>
               );
             })}
@@ -61,8 +63,10 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      {/* Persistent Bottom-Right AI Assistant Widget (hidden on dedicated agent detail chat workspace) */}
-      {!/^\/agents\/[^/]+/.test(location.pathname) && <AIAssistantWidget />}
+      {/* The home entry and dedicated chat workspaces do not use the floating assistant. */}
+      {location.pathname !== '/' &&
+        !/^\/chat(?:\/|$)/.test(location.pathname) &&
+        !/^\/agents\/[^/]+/.test(location.pathname) && <AIAssistantWidget />}
     </div>
   );
 }

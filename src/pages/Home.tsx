@@ -9,7 +9,11 @@ import {
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { cn } from '../lib/utils';
-import { triggerAIAssistant } from '../components/AIAssistantWidget';
+import {
+  createAssistantConversation,
+  loadAssistantConversations,
+  saveAssistantConversations,
+} from '../lib/assistantChat';
 import {
   INITIAL_SYSTEM_AGENTS,
   getHotAgents,
@@ -101,9 +105,18 @@ export default function Home() {
     };
   }, []);
 
+  const startConversation = (rawQuery: string) => {
+    const query = rawQuery.trim();
+    if (!query) return;
+    const tenantId = getActiveTenant().id;
+    const conversation = createAssistantConversation(query);
+    const history = loadAssistantConversations(tenantId);
+    saveAssistantConversations(tenantId, [conversation, ...history]);
+    navigate(`/chat/${conversation.id}`, { state: { conversation, tenantId } });
+  };
+
   const handleSelectPreset = (cmd: PresetCommandChip) => {
-    setInputValue(cmd.query);
-    triggerAIAssistant(cmd.query, undefined, undefined, { centered: true });
+    startConversation(cmd.query);
   };
 
   const handleOpenAgent = (agent: HardwareAgentItem) => {
@@ -115,9 +128,7 @@ export default function Home() {
     e.preventDefault();
     if (!inputValue.trim()) return;
 
-    const query = inputValue.trim();
-    setInputValue('');
-    triggerAIAssistant(query, undefined, undefined, { centered: true });
+    startConversation(inputValue);
   };
 
   return (
@@ -159,6 +170,7 @@ export default function Home() {
               </div>
               <input
                 type="text"
+                aria-label="向 AI 智能助手提问"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="询问硬件排错方案、配置参数或直接唤醒设备智能体..."
@@ -167,6 +179,7 @@ export default function Home() {
               {inputValue && (
                 <button
                   type="button"
+                  aria-label="清空提问"
                   onClick={() => setInputValue('')}
                   className="p-1 text-slate-400 hover:text-slate-600 rounded-full"
                 >
@@ -196,6 +209,12 @@ export default function Home() {
               </button>
             ))}
           </div>
+          <Link
+            to="/chat"
+            className="inline-flex mt-4 text-sm text-slate-500 hover:text-purple-700 transition-colors"
+          >
+            查看历史会话
+          </Link>
         </motion.div>
       </div>
 

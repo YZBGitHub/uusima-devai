@@ -97,5 +97,5 @@ export function matchDefaultAgentTools(
     };
   }
   if (tools.length > 0) return { protocol, tools: [tools[0]] };
-  return { protocol, tools: buildProtocolAiTools(protocol, hardwareModel) };
+  return { protocol, tools: buildProtocolAiTools(protocol, hardwareModel, undefined, '系统内置') };
 }

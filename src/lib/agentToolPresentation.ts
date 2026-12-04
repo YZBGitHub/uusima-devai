@@ -36,9 +36,28 @@ const DEFAULT_TOOL_DISPLAY_NAMES: Record<string, string> = {
   read_network_status: '查询网络状态',
   read_device_configuration: '读取设备配置',
   read_signal_strength: '读取信号强度',
+  read_training_snapshot: '读取实训采集快照',
+  read_classroom_environment: '查询实验室环境',
+  read_energy_summary: '读取能耗汇总',
+  read_experiment_progress: '查询实验采集进度',
+  read_gateway_channel_summary: '查询网关通道概况',
+  read_alarm_timeline: '读取告警时间线',
+  read_sensor_health: '查询传感器健康状态',
+  read_sampling_quality: '查询采样质量',
+  read_error_statistics: '读取通信错误统计',
+  read_sensor_comparison: '读取传感器对照数据',
+  read_memory_usage: '查询内存使用情况',
+  read_lab_device_availability: '查询实训设备可用状态',
+  read_cpu_load: '读取处理器负载',
+  read_maintenance_checklist: '读取维护巡检记录',
+  read_storage_status: '查询设备存储状态',
 };
 
 const containsChinese = (value: string) => /[\u3400-\u9fff]/.test(value);
+
+export function getAgentToolSourceLabel(tool: McpToolItem): '系统工具' | '自定义工具' {
+  return tool.toolType === '用户自定义' ? '自定义工具' : '系统工具';
+}
 
 export function getAgentToolDisplayName(tool: McpToolItem): string {
   const extended = tool as PresentableAgentTool;

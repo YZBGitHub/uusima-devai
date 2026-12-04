@@ -5,6 +5,7 @@ interface ResizableSplitProps {
   left: React.ReactNode;
   right: React.ReactNode;
   initialLeftPercent?: number;
+  rightVisible?: boolean;
 }
 
 const HANDLE_WIDTH = 16;
@@ -22,7 +23,7 @@ function clamp(value: number, width: number) {
   return Math.min(maximum, Math.max(minimum, value));
 }
 
-export default function ResizableSplit({ left, right, initialLeftPercent = 44 }: ResizableSplitProps) {
+export default function ResizableSplit({ left, right, initialLeftPercent = 44, rightVisible = true }: ResizableSplitProps) {
   const [leftPercent, setLeftPercent] = useState(initialLeftPercent);
   const [width, setWidth] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -66,6 +67,10 @@ export default function ResizableSplit({ left, right, initialLeftPercent = 44 }:
     };
   }, [stopDrag]);
 
+  useEffect(() => {
+    if (!rightVisible) stopDrag();
+  }, [rightVisible, stopDrag]);
+
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0 || event.isPrimary === false || dragRef.current) return;
     const containerWidth = containerRef.current?.getBoundingClientRect().width || 0;
@@ -106,11 +111,11 @@ export default function ResizableSplit({ left, right, initialLeftPercent = 44 }:
   return (
     <div
       ref={containerRef}
-      className="grid w-full grid-cols-1 gap-4 lg:h-full lg:min-h-0 lg:gap-0 lg:grid-cols-[minmax(0,var(--split-left))_16px_minmax(0,var(--split-right))]"
+      className={`grid w-full grid-cols-1 lg:h-full lg:min-h-0 ${rightVisible ? 'gap-4 lg:gap-0 lg:grid-cols-[minmax(0,var(--split-left))_16px_minmax(0,var(--split-right))]' : 'gap-0'}`}
       style={{ '--split-left': `${leftPercent}fr`, '--split-right': `${100 - leftPercent}fr` } as React.CSSProperties}
     >
       <div id={`${id}-left`} className="flex min-h-0 min-w-0 flex-col [&>*]:flex-1">{left}</div>
-      <div
+      {rightVisible && <div
         role="separator"
         aria-label="调整工具列表和 AI 对话宽度"
         aria-orientation="vertical"
@@ -132,8 +137,8 @@ export default function ResizableSplit({ left, right, initialLeftPercent = 44 }:
       >
         <span className="pointer-events-none absolute inset-y-3 left-1/2 w-px bg-slate-200 group-hover:bg-indigo-300" />
         <span className="pointer-events-none relative flex h-9 w-4 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-400 group-hover:border-indigo-300 group-hover:text-indigo-500"><GripVertical className="h-4 w-4" /></span>
-      </div>
-      <div id={`${id}-right`} className="flex min-h-0 min-w-0 flex-col [&>*]:flex-1">{right}</div>
+      </div>}
+      <div id={`${id}-right`} hidden={!rightVisible} inert={!rightVisible} className={`${rightVisible ? 'flex' : 'hidden'} min-h-0 min-w-0 flex-col [&>*]:flex-1`}>{right}</div>
     </div>
   );
 }
