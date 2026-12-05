@@ -53,7 +53,7 @@ export default function AgentToolsStep({
   };
 
   const toolList = (
-    <section aria-label="Agent 工具列表" className="flex min-h-[520px] min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white lg:h-full lg:min-h-0">
+    <section aria-label="Agent 工具列表" className="apple-panel flex min-h-[520px] min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white lg:h-full lg:min-h-0">
       <div className="shrink-0 border-b border-slate-100 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">

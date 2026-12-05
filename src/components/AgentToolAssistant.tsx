@@ -225,13 +225,13 @@ export default function AgentToolAssistant({
 
   return (
     <div aria-label="自定义工具配置工作区" className={cn('grid w-full min-w-0 grid-cols-1 gap-3 lg:h-full lg:min-h-0', isOpen && 'lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1.1fr)]')}>
-      <section data-testid="custom-tool-conversation" hidden={!isOpen} inert={!isOpen} aria-label="自定义工具 AI 对话" className={cn('min-h-[520px] min-w-0 flex-col overflow-hidden rounded-2xl border border-indigo-200/70 bg-white lg:h-full lg:min-h-0', isOpen ? 'flex' : 'hidden')}>
+      <section data-testid="custom-tool-conversation" hidden={!isOpen} inert={!isOpen} aria-label="自定义工具 AI 对话" className={cn('apple-panel min-h-[520px] min-w-0 flex-col overflow-hidden rounded-2xl border border-indigo-200/70 bg-white lg:h-full lg:min-h-0', isOpen ? 'flex' : 'hidden')}>
         <header className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 bg-indigo-50/40 px-4 py-3">
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white"><Sparkles className="h-4 w-4" /></span>
             <h4 className="text-sm font-bold text-slate-900">AI 对话</h4>
           </div>
-          <button type="button" onClick={onClose} aria-label="关闭自定义工具配置" title="关闭自定义工具配置" className="rounded-lg p-1.5 text-slate-400 hover:bg-indigo-100 hover:text-indigo-700"><X className="h-4 w-4" /></button>
+          <button type="button" onClick={onClose} aria-label="关闭自定义工具配置" title="关闭自定义工具配置" className="apple-close-button rounded-lg p-1.5 text-slate-400 hover:bg-indigo-100 hover:text-indigo-700"><X className="h-4 w-4" /></button>
         </header>
 
         <div ref={scrollContainer} className="max-h-[420px] min-h-0 flex-1 space-y-4 overflow-y-auto bg-slate-50/40 p-3 lg:max-h-none" aria-live="polite" aria-relevant="additions text">
@@ -261,18 +261,18 @@ export default function AgentToolAssistant({
           {selectedTool && <p className="truncate text-[11px] text-indigo-600" title={selectedTool.name}>正在调整草稿：{selectedTool.name}</p>}
           {error && !proposal && <p role="alert" className="rounded-lg bg-rose-50 px-2.5 py-2 text-[11px] leading-5 text-rose-600">{error}</p>}
           <div className="rounded-xl border border-slate-200 bg-white p-2.5 focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-100">
-            <textarea value={draft} onChange={(event) => setDraft(event.target.value)} disabled={busy || !isOpen} rows={3} aria-label="描述 Agent 工具配置需求" placeholder="例如：新增读取温度的 Modbus 工具；也可继续调整中间草稿" onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); handleSend(); } }} className="w-full resize-none bg-transparent text-xs leading-5 text-slate-800 placeholder:text-slate-400 focus:outline-none" />
+            <textarea value={draft} onChange={(event) => setDraft(event.target.value)} disabled={busy || !isOpen} rows={3} aria-label="描述 Agent 工具配置需求" placeholder="例如：新增读取温度的 Modbus 工具；也可继续调整中间草稿" onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); handleSend(); } }} className="apple-textarea w-full resize-none bg-transparent text-xs leading-5 text-slate-800 placeholder:text-slate-400 focus:outline-none" />
             <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
               <input ref={fileInput} type="file" accept=".pdf,.docx,.txt,.md,.markdown" multiple className="hidden" onChange={(event) => { const files = event.target.files; void handleUpload(files); event.target.value = ''; }} />
               <button type="button" onClick={() => fileInput.current?.click()} disabled={!isOpen || isReading || busy || attachments.length >= 5} className="inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-[11px] text-slate-500 hover:bg-slate-50 hover:text-indigo-600 disabled:cursor-not-allowed disabled:opacity-40"><Paperclip className="h-3.5 w-3.5" />上传规格书 / 手册</button>
-              <button type="button" onClick={handleSend} disabled={!isOpen || busy || isReading || (!draft.trim() && !readyDocuments.length)} aria-label="发送配置需求" className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40">{busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}发送</button>
+              <button type="button" onClick={handleSend} disabled={!isOpen || busy || isReading || (!draft.trim() && !readyDocuments.length)} aria-label="发送配置需求" className="apple-primary inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40">{busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}发送</button>
             </div>
           </div>
           <p className="text-[10px] leading-4 text-slate-400">PDF / DOCX / TXT / MD · 每份 ≤20MB · 文档在本地解析，生成的工具需确认后添加</p>
         </div>
       </section>
 
-      <section data-testid="custom-tool-drafts" hidden={!isOpen} inert={!isOpen} aria-label="生成的自定义工具" className={cn('max-h-[760px] min-h-[520px] min-w-0 flex-col overflow-hidden rounded-2xl border border-indigo-200/70 bg-white lg:h-full lg:min-h-0 lg:max-h-none', isOpen ? 'flex' : 'hidden')}>
+      <section data-testid="custom-tool-drafts" hidden={!isOpen} inert={!isOpen} aria-label="生成的自定义工具" className={cn('apple-panel max-h-[760px] min-h-[520px] min-w-0 flex-col overflow-hidden rounded-2xl border border-indigo-200/70 bg-white lg:h-full lg:min-h-0 lg:max-h-none', isOpen ? 'flex' : 'hidden')}>
         <header className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 bg-indigo-50/40 px-4 py-3">
           <h4 className="text-sm font-bold text-slate-900">生成的自定义工具</h4>
           <span className="shrink-0 rounded-full bg-indigo-100 px-2 py-0.5 text-xs text-indigo-700">{proposal?.tools.length || 0} 个待确认</span>
@@ -310,8 +310,8 @@ export default function AgentToolAssistant({
           {staleProposal && <p className="text-[11px] leading-5 text-amber-700">智能体名称、型号或协议已变更，请重新生成草稿后再添加。</p>}
           {error && <p role="alert" className="rounded-lg bg-rose-50 px-2.5 py-2 text-[11px] leading-5 text-rose-600">{error}</p>}
           <div className="flex flex-wrap items-center justify-end gap-2">
-            <button type="button" onClick={handleCancel} disabled={!isOpen || busy || isReading} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-40">取消建议</button>
-            <button type="button" onClick={handleApply} disabled={!isOpen || staleProposal || busy || isReading} className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"><Check className="h-3.5 w-3.5" />确认添加</button>
+            <button type="button" onClick={handleCancel} disabled={!isOpen || busy || isReading} className="apple-control rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-40">取消建议</button>
+            <button type="button" onClick={handleApply} disabled={!isOpen || staleProposal || busy || isReading} className="apple-primary inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"><Check className="h-3.5 w-3.5" />确认添加</button>
           </div>
         </footer>}
       </section>

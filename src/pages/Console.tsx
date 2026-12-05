@@ -2816,26 +2816,27 @@ export default function Console() {
   return (
     <div
       className={cn(
-        "flex-1 bg-slate-100/70 flex flex-col md:flex-row text-slate-900",
+        "apple-workspace apple-console flex-1 bg-slate-100/70 flex flex-col md:flex-row text-slate-900",
         isOverviewTab ? "min-h-[calc(100vh-4rem)] lg:h-[calc(100vh-4rem)] lg:overflow-hidden" : "min-h-[calc(100vh-4rem)]"
       )}
     >
       
       {/* ================= LEFT SIDEBAR (左侧导航菜单栏: 系统管理 & 平台运营) ================= */}
       <aside
+        aria-label="控制台导航"
         className={cn(
-          "w-full md:w-64 bg-white border-r border-slate-200/90 flex flex-col shrink-0 shadow-xs transition-all z-20",
+          "apple-console-sidebar w-full md:w-60 border-r border-slate-200/90 flex flex-col shrink-0 z-20",
           mobileMenuOpen ? "block" : "hidden md:flex"
         )}
       >
         {/* Sidebar Header Brand */}
         <div className="p-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-700 via-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-white">
               <Shield className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-extrabold text-slate-900 tracking-tight">
+              <h2 className="text-sm font-semibold text-slate-900 tracking-tight">
                 系统控制台
               </h2>
               <div className="text-[11px] text-slate-400 font-medium">
@@ -2851,7 +2852,7 @@ export default function Console() {
           {/* Section 1: 系统管理 (本校视角) */}
           <div className="space-y-1">
             <div className="flex items-center justify-between px-3 mb-2">
-              <span className="text-[11px] font-extrabold text-slate-800 flex items-center gap-1.5">
+              <span className="text-[11px] font-semibold text-slate-800 flex items-center gap-1.5">
                 <School className="w-3.5 h-3.5 text-blue-600" />
                 系统管理
               </span>
@@ -2862,6 +2863,7 @@ export default function Console() {
 
             {/* 1.1 终端管理 */}
             <button
+              aria-current={activeTab === 'system_terminals' ? 'page' : undefined}
               onClick={() => {
                 setActiveTab('system_terminals');
                 setDesigningAgent(null);
@@ -2888,6 +2890,7 @@ export default function Console() {
 
             {/* 1.2 资产管理 (NEW! 系统管理之下增加资产管理) */}
             <button
+              aria-current={activeTab === 'system_assets' ? 'page' : undefined}
               onClick={() => {
                 setActiveTab('system_assets');
                 setDesigningAgent(null);
@@ -2914,6 +2917,7 @@ export default function Console() {
 
             {/* 1.3 自定义硬件智能体 */}
             <button
+              aria-current={activeTab === 'system_agents' ? 'page' : undefined}
               onClick={() => {
                 setActiveTab('system_agents');
                 setDesigningAgent(null);
@@ -2940,6 +2944,7 @@ export default function Console() {
 
             {/* 1.4 数据总览 */}
             <button
+              aria-current={activeTab === 'system_overview' ? 'page' : undefined}
               onClick={() => {
                 setActiveTab('system_overview');
                 setDesigningAgent(null);
@@ -2964,7 +2969,7 @@ export default function Console() {
           {/* Section 2: 平台运营 (全平台/所有学校视角) */}
           <div className="space-y-1">
             <div className="flex items-center justify-between px-3 mb-2">
-              <span className="text-[11px] font-extrabold text-slate-800 flex items-center gap-1.5">
+              <span className="text-[11px] font-semibold text-slate-800 flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-indigo-600" />
                 平台运营
               </span>
@@ -2975,6 +2980,7 @@ export default function Console() {
 
             {/* 2.1 终端管理 */}
             <button
+              aria-current={activeTab === 'platform_terminals' ? 'page' : undefined}
               onClick={() => {
                 setActiveTab('platform_terminals');
                 setDesigningAgent(null);
@@ -3001,6 +3007,7 @@ export default function Console() {
 
             {/* 2.2 自定义硬件智能体 */}
             <button
+              aria-current={activeTab === 'platform_agents' ? 'page' : undefined}
               onClick={() => {
                 setActiveTab('platform_agents');
                 setDesigningAgent(null);
@@ -3027,6 +3034,7 @@ export default function Console() {
 
             {/* 2.4 固件管理 (平台运营新增) */}
             <button
+              aria-current={activeTab === 'platform_firmwares' ? 'page' : undefined}
               onClick={() => {
                 setActiveTab('platform_firmwares');
                 setDesigningAgent(null);
@@ -3053,6 +3061,7 @@ export default function Console() {
 
             {/* 2.5 系统工具 (平台运营新增) */}
             <button
+              aria-current={activeTab === 'platform_system_tools' ? 'page' : undefined}
               onClick={() => {
                 setActiveTab('platform_system_tools');
                 setDesigningAgent(null);
@@ -3079,6 +3088,7 @@ export default function Console() {
 
             {/* 2.6 系统配置 (平台运营新增 - 默认AI助手配置) */}
             <button
+              aria-current={activeTab === 'platform_system_config' ? 'page' : undefined}
               onClick={() => {
                 setActiveTab('platform_system_config');
                 setDesigningAgent(null);
@@ -3105,6 +3115,7 @@ export default function Console() {
 
             {/* 2.7 数据总览 */}
             <button
+              aria-current={activeTab === 'platform_overview' ? 'page' : undefined}
               onClick={() => {
                 setActiveTab('platform_overview');
                 setDesigningAgent(null);
@@ -3131,12 +3142,14 @@ export default function Console() {
       <div className={cn("flex-1 flex flex-col min-w-0", isOverviewTab ? "lg:min-h-0 lg:overflow-hidden" : "overflow-y-auto")}>
         
         {/* Admin Content Topbar (Breadcrumbs) */}
-        <header className="bg-white border-b border-slate-200/80 px-6 py-3 flex items-center justify-between shrink-0 shadow-2xs">
+        <header className="apple-workspace-toolbar px-5 sm:px-8 py-3 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2 text-xs text-slate-500">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-1.5 -ml-2 mr-1 rounded-lg text-slate-600 hover:bg-slate-100"
               title="切换菜单"
+              aria-label="切换控制台菜单"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -3159,16 +3172,16 @@ export default function Console() {
         </header>
 
         {/* Content Body */}
-        <main className={cn(isOverviewTab ? "p-3 sm:p-4 flex-1 min-h-0 flex flex-col lg:overflow-hidden" : "p-6 sm:p-8 space-y-6")}>
+        <main className={cn('apple-console-content', isOverviewTab ? "apple-overview-content p-3 sm:p-4 flex-1 min-h-0 flex flex-col lg:overflow-hidden" : "p-5 sm:p-8 space-y-6")}>
 
           {/* ================= 1. 终端管理 (Terminals) ================= */}
           {(activeTab === 'system_terminals' || activeTab === 'platform_terminals') && (
             <div className="space-y-4">
               
               {/* Header Card for Terminals */}
-              <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="apple-section-header apple-panel bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                  <h3 className="font-semibold text-slate-900 text-base flex items-center gap-2">
                     <Server className={cn("w-4 h-4", isPlatformScope ? "text-indigo-600" : "text-blue-600")} />
                     <span>{currentCategoryName} · 终端管理</span>
                   </h3>
@@ -3203,7 +3216,7 @@ export default function Console() {
               </div>
 
               {/* Search & Filter Bar: (满足要求 1: 增加按照账号搜索) */}
-              <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+              <div className="apple-panel bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3 flex-1">
                   
                   {/* 平台运营增加学校筛选 */}
@@ -3216,7 +3229,7 @@ export default function Console() {
                       <select
                         value={terminalSchoolFilter}
                         onChange={(e) => setTerminalSchoolFilter(e.target.value)}
-                        className="bg-white px-2.5 py-1 rounded-lg border border-indigo-200 text-indigo-900 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs"
+                        className="apple-field bg-white px-2.5 py-1 rounded-lg border border-indigo-200 text-indigo-900 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs"
                       >
                         {availableSchools.map((sch) => (
                           <option key={sch} value={sch}>{sch}</option>
@@ -3233,7 +3246,7 @@ export default function Console() {
                       value={terminalAccountQuery}
                       onChange={(e) => setTerminalAccountQuery(e.target.value)}
                       placeholder="按登录账号搜索..."
-                      className="w-full pl-8.5 pr-7 py-2 bg-blue-50/40 hover:bg-white focus:bg-white border border-blue-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 placeholder:text-slate-400"
+                      className="apple-field w-full pl-8.5 pr-7 py-2 bg-blue-50/40 hover:bg-white focus:bg-white border border-blue-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 placeholder:text-slate-400"
                     />
                     {terminalAccountQuery && (
                       <button
@@ -3253,7 +3266,7 @@ export default function Console() {
                       value={terminalSearchQuery}
                       onChange={(e) => setTerminalSearchQuery(e.target.value)}
                       placeholder="按终端名称、设备型号、IP、序列号、资产搜索..."
-                      className="w-full pl-9 pr-7 py-2 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 placeholder:text-slate-400"
+                      className="apple-field w-full pl-9 pr-7 py-2 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 placeholder:text-slate-400"
                     />
                     {terminalSearchQuery && (
                       <button
@@ -3358,7 +3371,7 @@ export default function Console() {
                     {/* 1. 批量解除资产关联 */}
                     <button
                       onClick={handleBatchUnbindAssets}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-amber-50 text-amber-700 border border-amber-200 rounded-xl text-xs font-semibold shadow-2xs transition-colors"
+                      className="apple-control inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-amber-50 text-amber-700 border border-amber-200 rounded-xl text-xs font-semibold shadow-2xs transition-colors"
                       title="批量解除选中终端的资产绑定"
                     >
                       <Unlink className="w-3.5 h-3.5 text-amber-600" />
@@ -3368,7 +3381,7 @@ export default function Console() {
                     {/* 2. 批量升级固件 */}
                     <button
                       onClick={() => setBatchFirmwareModalOpen(true)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-semibold shadow-2xs transition-colors"
+                      className="apple-control inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-semibold shadow-2xs transition-colors"
                       title="下发最新稳定版固件升级任务"
                     >
                       <ArrowUpCircle className="w-3.5 h-3.5 text-indigo-600" />
@@ -3378,7 +3391,7 @@ export default function Console() {
                     {/* 3. 批量删除设备 */}
                     <button
                       onClick={handleBatchDeleteTerminals}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-red-50 text-red-600 border border-red-200 rounded-xl text-xs font-semibold shadow-2xs transition-colors"
+                      className="apple-control inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-red-50 text-red-600 border border-red-200 rounded-xl text-xs font-semibold shadow-2xs transition-colors"
                       title="删除选中的终端设备"
                     >
                       <Trash2 className="w-3.5 h-3.5 text-red-500" />
@@ -3389,9 +3402,9 @@ export default function Console() {
               )}
 
               {/* Data Table */}
-              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-visible">
+              <div className="apple-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-visible">
                 <div className="overflow-x-auto overflow-y-visible">
-                  <table className="w-full text-left text-xs text-slate-700">
+                  <table className="apple-table w-full text-left text-xs text-slate-700">
                     <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold">
                       <tr>
                         {/* 批量全选 Checkbox */}
@@ -3519,7 +3532,7 @@ export default function Console() {
                               {/* 详情 */}
                               <button
                                 onClick={() => handleExecuteOperation('details', item)}
-                                className="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-semibold border border-blue-200 transition-colors shadow-2xs"
+                                className="apple-control px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-semibold border border-blue-200 transition-colors shadow-2xs"
                                 title="查看终端详细信息与数据图表"
                               >
                                 详情
@@ -3533,7 +3546,7 @@ export default function Console() {
                                     setActiveMoreDropdownId(activeMoreDropdownId === item.id ? null : item.id);
                                   }}
                                   className={cn(
-                                    "px-2 py-1 rounded-lg text-xs font-medium transition-colors flex items-center gap-0.5 border",
+                                    "apple-control px-2 py-1 rounded-lg text-xs font-medium transition-colors flex items-center gap-0.5 border",
                                     activeMoreDropdownId === item.id
                                       ? "bg-slate-200 text-slate-900 border-slate-300 shadow-xs"
                                       : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200"
@@ -3638,7 +3651,7 @@ export default function Console() {
                             setTerminalPageSize(Number(e.target.value));
                             setTerminalPage(1);
                           }}
-                          className="bg-white border border-slate-200 rounded-lg px-2 py-1 text-slate-700 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
+                          className="apple-field bg-white border border-slate-200 rounded-lg px-2 py-1 text-slate-700 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
                         >
                           <option value={5}>5 条/页</option>
                           <option value={10}>10 条/页</option>
@@ -3666,7 +3679,7 @@ export default function Console() {
                             className={cn(
                               "w-7 h-7 rounded-lg text-xs font-semibold transition-all",
                               safeTerminalPage === pageNum
-                                ? "bg-blue-600 text-white shadow-2xs font-bold"
+                                ? "apple-primary bg-blue-600 text-white shadow-2xs font-bold"
                                 : "text-slate-600 hover:bg-white hover:text-slate-900 border border-transparent hover:border-slate-200"
                             )}
                           >
@@ -3695,9 +3708,9 @@ export default function Console() {
             <div className="space-y-4">
               
               {/* Header Card for Assets */}
-              <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="apple-section-header apple-panel bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                  <h3 className="font-semibold text-slate-900 text-base flex items-center gap-2">
                     <Building className="w-4 h-4 text-blue-600" />
                     <span>资产管理</span>
                   </h3>
@@ -3724,7 +3737,7 @@ export default function Console() {
 
                   <button
                     onClick={() => handleOpenAddAsset()}
-                    className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold transition-colors shadow-xs"
+                    className="apple-primary flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold transition-colors shadow-xs"
                   >
                     <Plus className="w-4 h-4" />
                     <span>新增资产</span>
@@ -3733,7 +3746,7 @@ export default function Console() {
               </div>
 
               {/* 搜索栏 (搜索 -> 资产名称) */}
-              <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+              <div className="apple-panel bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3 flex-1">
                   {/* 搜索: 资产名称 */}
                   <div className="relative min-w-[260px] max-w-sm">
@@ -3743,7 +3756,7 @@ export default function Console() {
                       value={assetSearchName}
                       onChange={(e) => setAssetSearchName(e.target.value)}
                       placeholder="搜索资产名称 (如: 信息楼、实训室、大棚)..."
-                      className="w-full pl-9 pr-7 py-2 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 placeholder:text-slate-400"
+                      className="apple-field w-full pl-9 pr-7 py-2 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 placeholder:text-slate-400"
                     />
                     {assetSearchName && (
                       <button
@@ -3763,9 +3776,9 @@ export default function Console() {
               </div>
 
               {/* 树形资产列表 */}
-              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+              <div className="apple-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs text-slate-700">
+                  <table className="apple-table w-full text-left text-xs text-slate-700">
                     <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold">
                       <tr>
                         <th className="p-3.5 whitespace-nowrap min-w-[260px]">资产名称</th>
@@ -3797,9 +3810,9 @@ export default function Console() {
           {(activeTab === 'system_agents' || activeTab === 'platform_agents') && (
             <div className="space-y-4">
               {/* Top Bar for Custom Agents */}
-              <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="apple-section-header apple-panel bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                  <h3 className="font-semibold text-slate-900 text-base flex items-center gap-2">
                     <Cpu className={cn("w-4 h-4", isPlatformScope ? "text-indigo-600" : "text-blue-600")} />
                     <span>自定义智能体管理</span>
                   </h3>
@@ -3820,7 +3833,7 @@ export default function Console() {
                   </button>
 
                   {isNewAgentMenuOpen && (
-                    <div className="absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-slate-200 p-1.5 z-30 space-y-1">
+                    <div className="apple-popover absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-slate-200 p-1.5 z-30 space-y-1">
                       <button
                         type="button"
                         onClick={() => {
@@ -3860,7 +3873,7 @@ export default function Console() {
               </div>
 
               {/* Filter Bar for Custom Agents */}
-              <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex flex-wrap items-center justify-between gap-3">
+              <div className="apple-panel bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3">
                   {isPlatformScope && (
                     <div className="flex items-center gap-1.5 bg-indigo-50/80 p-1 rounded-xl border border-indigo-200 text-xs">
@@ -3874,7 +3887,7 @@ export default function Console() {
                           setAgentSchoolFilter(e.target.value);
                           setAgentPage(1);
                         }}
-                        className="bg-white px-2.5 py-1 rounded-lg border border-indigo-200 text-indigo-900 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs"
+                        className="apple-field bg-white px-2.5 py-1 rounded-lg border border-indigo-200 text-indigo-900 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs"
                       >
                         {availableSchools.map((sch) => (
                           <option key={sch} value={sch}>{sch}</option>
@@ -3893,7 +3906,7 @@ export default function Console() {
                         setAgentPage(1);
                       }}
                       placeholder="按智能体名称、描述搜索..."
-                      className="w-full pl-9 pr-4 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="apple-field w-full pl-9 pr-4 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
 
@@ -3969,7 +3982,7 @@ export default function Console() {
                       return (
                         <div
                           key={agent.id}
-                          className="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
+                          className="apple-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
                         >
                           <div>
                             {/* 智能体封面图 */}
@@ -4019,7 +4032,7 @@ export default function Console() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenDebugChat(agent)}
-                                className="px-2.5 py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-xl text-[11px] font-semibold border border-emerald-200 transition-colors flex items-center justify-center gap-1"
+                                className="apple-control px-2.5 py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-xl text-[11px] font-semibold border border-emerald-200 transition-colors flex items-center justify-center gap-1"
                               >
                                 <MessageSquare className="w-3 h-3" />
                                 <span>调试</span>
@@ -4028,7 +4041,7 @@ export default function Console() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenDesignModal(agent)}
-                                className="px-2.5 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-xl text-[11px] font-semibold border border-blue-200 transition-colors flex items-center justify-center gap-1"
+                                className="apple-control px-2.5 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-xl text-[11px] font-semibold border border-blue-200 transition-colors flex items-center justify-center gap-1"
                               >
                                 <Sliders className="w-3 h-3" />
                                 <span>设计</span>
@@ -4040,7 +4053,7 @@ export default function Console() {
                                 type="button"
                                 onClick={() => handleTogglePublishAgent(agent)}
                                 className={cn(
-                                  "px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-colors flex items-center justify-center gap-1",
+                                  "apple-control px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-colors flex items-center justify-center gap-1",
                                   agent.status === 'published'
                                     ? "bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-200"
                                     : "bg-teal-50 hover:bg-teal-100 text-teal-700 border-teal-200"
@@ -4062,7 +4075,7 @@ export default function Console() {
                               <button
                                 type="button"
                                 onClick={() => handleDeleteAgent(agent.id)}
-                                className="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-xl text-[11px] font-semibold transition-colors flex items-center justify-center gap-1"
+                                className="apple-control px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-xl text-[11px] font-semibold transition-colors flex items-center justify-center gap-1"
                               >
                                 <Trash2 className="w-3 h-3" />
                                 <span>删除</span>
@@ -4082,7 +4095,7 @@ export default function Console() {
                       return (
                         <div
                           key={agent.id}
-                          className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
+                          className="apple-panel bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
                         >
                           <div className="flex items-start sm:items-center gap-4 min-w-0 flex-1">
                             {/* 智能体封面图 */}
@@ -4134,7 +4147,7 @@ export default function Console() {
                             <button
                               type="button"
                               onClick={() => handleOpenDebugChat(agent)}
-                              className="px-3 py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-xl text-xs font-semibold border border-emerald-200 transition-colors flex items-center gap-1.5"
+                              className="apple-control px-3 py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-xl text-xs font-semibold border border-emerald-200 transition-colors flex items-center gap-1.5"
                             >
                               <MessageSquare className="w-3.5 h-3.5" />
                               <span>调试</span>
@@ -4143,7 +4156,7 @@ export default function Console() {
                             <button
                               type="button"
                               onClick={() => handleOpenDesignModal(agent)}
-                              className="px-3 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-xl text-xs font-semibold border border-blue-200 transition-colors flex items-center gap-1.5"
+                              className="apple-control px-3 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-xl text-xs font-semibold border border-blue-200 transition-colors flex items-center gap-1.5"
                             >
                               <Sliders className="w-3.5 h-3.5" />
                               <span>设计</span>
@@ -4153,7 +4166,7 @@ export default function Console() {
                               type="button"
                               onClick={() => handleTogglePublishAgent(agent)}
                               className={cn(
-                                "px-3 py-2 rounded-xl text-xs font-semibold border transition-colors flex items-center gap-1.5",
+                                "apple-control px-3 py-2 rounded-xl text-xs font-semibold border transition-colors flex items-center gap-1.5",
                                 agent.status === 'published'
                                   ? "bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-200"
                                   : "bg-teal-50 hover:bg-teal-100 text-teal-700 border-teal-200"
@@ -4175,7 +4188,7 @@ export default function Console() {
                             <button
                               type="button"
                               onClick={() => handleDeleteAgent(agent.id)}
-                              className="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5"
+                              className="apple-control px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                               <span>删除</span>
@@ -4187,14 +4200,14 @@ export default function Console() {
                   </div>
                 )
               ) : (
-                <div className="bg-white rounded-2xl border border-slate-200/90 p-12 text-center text-slate-400 text-xs">
+                <div className="apple-panel bg-white rounded-2xl border border-slate-200/90 p-12 text-center text-slate-400 text-xs">
                   暂无符合条件的自定义智能体
                 </div>
               )}
 
               {/* 分页控制栏 */}
               {displayedCustomAgents.length > 0 && (
-                <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <div className="apple-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
                   <div className="flex items-center gap-3">
                     <span>
                       显示第 <b className="text-slate-800 font-mono">{(safeAgentPage - 1) * agentPageSize + 1}</b> 到{' '}
@@ -4210,7 +4223,7 @@ export default function Console() {
                           setAgentPageSize(Number(e.target.value));
                           setAgentPage(1);
                         }}
-                        className="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
+                        className="apple-field bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
                       >
                         <option value={4}>4 条/页</option>
                         <option value={8}>8 条/页</option>
@@ -4240,7 +4253,7 @@ export default function Console() {
                           className={cn(
                             "w-7 h-7 rounded-lg text-xs font-semibold transition-all",
                             safeAgentPage === pageNum
-                              ? "bg-blue-600 text-white shadow-2xs font-bold"
+                              ? "apple-primary bg-blue-600 text-white shadow-2xs font-bold"
                               : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-transparent hover:border-slate-200"
                           )}
                         >
@@ -4268,9 +4281,9 @@ export default function Console() {
           {activeTab === 'platform_firmwares' && (
             <div className="space-y-4">
               {/* Header Card for Firmwares */}
-              <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="apple-section-header apple-panel bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                  <h3 className="font-semibold text-slate-900 text-base flex items-center gap-2">
                     <ArrowUpCircle className="w-4 h-4 text-indigo-600" />
                     <span>平台运营 · 固件管理</span>
                   </h3>
@@ -4320,7 +4333,7 @@ export default function Console() {
                       setFirmwareUploadProgress(0);
                       setIsUploadFirmwareModalOpen(true);
                     }}
-                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                    className="apple-primary px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>上传固件</span>
@@ -4329,7 +4342,7 @@ export default function Console() {
               </div>
 
               {/* 搜索与发布状态筛选工具栏 */}
-              <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="apple-panel bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                 {/* 状态 Tab */}
                 <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs">
                   <button
@@ -4401,7 +4414,7 @@ export default function Console() {
                     value={firmwareSearchQuery}
                     onChange={(e) => setFirmwareSearchQuery(e.target.value)}
                     placeholder="搜索固件名称、版本、备注或文件名"
-                    className="w-full pl-9 pr-8 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-indigo-400 transition-all text-slate-800"
+                    className="apple-field w-full pl-9 pr-8 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-indigo-400 transition-all text-slate-800"
                   />
                   {firmwareSearchQuery && (
                     <button
@@ -4415,9 +4428,9 @@ export default function Console() {
               </div>
 
               {/* 固件列表表格 */}
-              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+              <div className="apple-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs text-slate-700">
+                  <table className="apple-table w-full text-left text-xs text-slate-700">
                     <thead className="bg-slate-50/80 border-b border-slate-200/80 font-bold text-slate-700 uppercase tracking-wider text-[11px]">
                       <tr>
                         <th className="py-3 px-4">固件名称与安装包</th>
@@ -4528,7 +4541,7 @@ export default function Console() {
                                     <>
                                       <button
                                         onClick={() => handlePublishFirmware(firmware.id)}
-                                        className="px-2.5 py-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 rounded-lg transition-colors border border-emerald-200"
+                                        className="apple-control px-2.5 py-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 rounded-lg transition-colors border border-emerald-200"
                                         title="将此固件发布为生效版本"
                                       >
                                         发布
@@ -4554,14 +4567,14 @@ export default function Console() {
                                     <>
                                       <button
                                         onClick={() => handleRevokeFirmware(firmware.id)}
-                                        className="px-2.5 py-1 text-xs font-semibold text-amber-700 hover:text-amber-800 hover:bg-amber-50 rounded-lg transition-colors border border-amber-200"
+                                        className="apple-control px-2.5 py-1 text-xs font-semibold text-amber-700 hover:text-amber-800 hover:bg-amber-50 rounded-lg transition-colors border border-amber-200"
                                         title="下架此固件包"
                                       >
                                         下架
                                       </button>
                                       <button
                                         onClick={() => setSelectedFirmwareForDetail(firmware)}
-                                        className="px-2.5 py-1 text-xs text-indigo-700 hover:text-indigo-900 hover:bg-indigo-50 rounded-lg transition-colors border border-indigo-200"
+                                        className="apple-control px-2.5 py-1 text-xs text-indigo-700 hover:text-indigo-900 hover:bg-indigo-50 rounded-lg transition-colors border border-indigo-200"
                                       >
                                         详情
                                       </button>
@@ -4573,7 +4586,7 @@ export default function Console() {
                                     <>
                                       <button
                                         onClick={() => handlePublishFirmware(firmware.id)}
-                                        className="px-2.5 py-1 text-xs font-semibold text-blue-700 hover:text-blue-800 hover:bg-blue-50 rounded-lg transition-colors border border-blue-200"
+                                        className="apple-control px-2.5 py-1 text-xs font-semibold text-blue-700 hover:text-blue-800 hover:bg-blue-50 rounded-lg transition-colors border border-blue-200"
                                         title="重新上架发布"
                                       >
                                         发布
@@ -4664,8 +4677,8 @@ export default function Console() {
       {/* ================= MODAL: 绑定/关联资产弹窗 (树形展示 · 占屏幕80%) ================= */}
       <AnimatePresence>
         {bindingTerminal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-xs">
-            <div className="bg-white rounded-3xl p-6 md:p-7 w-[82vw] max-w-6xl h-[82vh] max-h-[880px] min-h-[520px] shadow-2xl border border-slate-200 flex flex-col justify-between overflow-hidden">
+          <div className="apple-scrim fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-xs">
+            <div className="apple-dialog bg-white rounded-3xl p-6 md:p-7 w-[82vw] max-w-6xl h-[82vh] max-h-[880px] min-h-[520px] shadow-2xl border border-slate-200 flex flex-col justify-between overflow-hidden">
               {/* 1. 顶部标题栏 */}
               <div className="flex items-center justify-between border-b border-slate-100 pb-3.5 shrink-0">
                 <div className="flex items-center gap-3">
@@ -4674,7 +4687,7 @@ export default function Console() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="font-extrabold text-slate-900 text-base md:text-lg">
+                      <h3 className="font-semibold text-slate-900 text-base md:text-lg">
                         关联终端资产
                       </h3>
                     </div>
@@ -4722,7 +4735,7 @@ export default function Console() {
                       value={modalAssetSearch}
                       onChange={(e) => setModalAssetSearch(e.target.value)}
                       placeholder="快速检索资产节点名称或备注..."
-                      className="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 placeholder:text-slate-400 transition-all"
+                      className="apple-field w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 placeholder:text-slate-400 transition-all"
                     />
                     {modalAssetSearch && (
                       <button
@@ -4742,7 +4755,7 @@ export default function Console() {
                     <button
                       type="button"
                       onClick={expandAllModalTree}
-                      className="px-3 py-1.5 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 rounded-xl font-medium transition-colors flex items-center gap-1 border border-slate-200 text-xs"
+                      className="apple-control px-3 py-1.5 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 rounded-xl font-medium transition-colors flex items-center gap-1 border border-slate-200 text-xs"
                     >
                       <ChevronDown className="w-3.5 h-3.5" />
                       <span>全部展开</span>
@@ -4750,7 +4763,7 @@ export default function Console() {
                     <button
                       type="button"
                       onClick={collapseAllModalTree}
-                      className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium transition-colors flex items-center gap-1 border border-slate-200 text-xs"
+                      className="apple-control px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium transition-colors flex items-center gap-1 border border-slate-200 text-xs"
                     >
                       <ChevronRight className="w-3.5 h-3.5" />
                       <span>全部折叠</span>
@@ -4799,7 +4812,7 @@ export default function Console() {
                     <button
                       type="button"
                       onClick={handleModalUnbindCurrentTerminal}
-                      className="px-4 py-2.5 border border-rose-200 text-rose-600 bg-rose-50/80 hover:bg-rose-100 hover:border-rose-300 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                      className="apple-control px-4 py-2.5 border border-rose-200 text-rose-600 bg-rose-50/80 hover:bg-rose-100 hover:border-rose-300 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors"
                     >
                       <Unlink className="w-3.5 h-3.5 text-rose-500" />
                       <span>解除关联</span>
@@ -4807,14 +4820,14 @@ export default function Console() {
                   )}
                   <button
                     onClick={() => setBindingTerminal(null)}
-                    className="px-5 py-2.5 border border-slate-200 rounded-xl text-xs text-slate-600 hover:bg-slate-50 font-medium transition-colors"
+                    className="apple-control px-5 py-2.5 border border-slate-200 rounded-xl text-xs text-slate-600 hover:bg-slate-50 font-medium transition-colors"
                   >
                     取消
                   </button>
                   <button
                     disabled={selectedAssetIdForBinding === null}
                     onClick={handleConfirmBindAsset}
-                    className="px-6 py-2.5 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition-all active:scale-95"
+                    className="apple-primary px-6 py-2.5 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition-all active:scale-95"
                   >
                     确认保存关联
                   </button>
@@ -4828,8 +4841,8 @@ export default function Console() {
       {/* ================= MODAL: 新增/编辑资产弹窗 (截图要求: 资产名称, 上级, 排序号, 备注) ================= */}
       <AnimatePresence>
         {isAssetModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-200 space-y-4">
+          <div className="apple-scrim fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+            <div className="apple-dialog bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-200 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-2">
                   <Building className="w-5 h-5 text-blue-600" />
@@ -4863,7 +4876,7 @@ export default function Console() {
                     value={assetFormData.name}
                     onChange={(e) => setAssetFormData({ ...assetFormData, name: e.target.value })}
                     placeholder="必填，1~50个字符，如：信息楼 A栋 / A-301 物联实训室"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="apple-field w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
 
@@ -4879,7 +4892,7 @@ export default function Console() {
                         parentId: val === '' ? null : Number(val),
                       });
                     }}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="apple-field w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="">(无上级 · 作为顶级资产)</option>
                     {assets
@@ -4910,7 +4923,7 @@ export default function Console() {
                       })
                     }
                     placeholder="1~9999，数字越小排在越前"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="apple-field w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
 
@@ -4928,7 +4941,7 @@ export default function Console() {
                     value={assetFormData.remark}
                     onChange={(e) => setAssetFormData({ ...assetFormData, remark: e.target.value })}
                     placeholder="选填，最多200字，例如：可容纳实验设备工位数量、责任区域等"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="apple-textarea w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
 
@@ -4936,13 +4949,13 @@ export default function Console() {
                   <button
                     type="button"
                     onClick={() => setIsAssetModalOpen(false)}
-                    className="px-4 py-2 border border-slate-200 rounded-xl text-slate-600 hover:bg-slate-50"
+                    className="apple-control px-4 py-2 border border-slate-200 rounded-xl text-slate-600 hover:bg-slate-50"
                   >
                     取消
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 shadow-xs"
+                    className="apple-primary px-5 py-2 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 shadow-xs"
                   >
                     保存资产
                   </button>
@@ -5130,8 +5143,8 @@ export default function Console() {
           const yTicks = [24, 18, 12, 6, 0];
 
           return (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-xs">
-              <div className="bg-white rounded-3xl w-[92vw] max-w-6xl h-[88vh] max-h-[920px] shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="apple-scrim fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-xs">
+              <div className="apple-dialog bg-white rounded-3xl w-[92vw] max-w-6xl h-[88vh] max-h-[920px] shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
                 {/* 1. 详情大屏顶部导航栏 */}
                 <div className="shrink-0 px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-50 via-white to-blue-50/40">
                   <div className="flex items-center gap-3">
@@ -5140,7 +5153,7 @@ export default function Console() {
                     </div>
                     <div>
                       <div className="flex items-center gap-2.5">
-                        <h3 className="font-extrabold text-slate-900 text-base">{term.name}</h3>
+                        <h3 className="font-semibold text-slate-900 text-base">{term.name}</h3>
                         <span className={cn(
                           "text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1",
                           term.status === 'online'
@@ -5169,7 +5182,7 @@ export default function Console() {
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
                         <Server className="w-4 h-4 text-blue-600" />
-                        <h4 className="font-extrabold text-slate-900 text-sm">基础信息</h4>
+                        <h4 className="font-semibold text-slate-900 text-sm">基础信息</h4>
                       </div>
                     </div>
 
@@ -5286,7 +5299,7 @@ export default function Console() {
                   </div>
 
                   {/* ================= 下半部分：Tab 切换（硬件智能体在线记录折线图 VS AI问答消耗条形图） ================= */}
-                  <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
+                  <div className="apple-panel bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
                     {/* Tab 导航头与时间维度选择器 */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                       <div className="flex items-center gap-2">
@@ -5296,7 +5309,7 @@ export default function Console() {
                           className={cn(
                             "px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2",
                             detailsTab === 'online'
-                              ? "bg-blue-600 text-white shadow-sm shadow-blue-500/20"
+                              ? "apple-primary bg-blue-600 text-white shadow-sm shadow-blue-500/20"
                               : "bg-slate-100 hover:bg-slate-200 text-slate-600"
                           )}
                         >
@@ -5309,7 +5322,7 @@ export default function Console() {
                           className={cn(
                             "px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2",
                             detailsTab === 'ai_tokens'
-                              ? "bg-indigo-600 text-white shadow-sm shadow-indigo-500/20"
+                              ? "apple-primary bg-indigo-600 text-white shadow-sm shadow-indigo-500/20"
                               : "bg-slate-100 hover:bg-slate-200 text-slate-600"
                           )}
                         >
@@ -5435,7 +5448,7 @@ export default function Console() {
                                 setDetailsHoveredPoint(null);
                                 setDetailsHoveredBar(null);
                               }}
-                              className="text-xs font-mono font-bold text-slate-800 bg-slate-50 hover:bg-slate-100 px-2 py-0.5 rounded-lg border border-slate-200 focus:outline-hidden focus:border-blue-500 cursor-pointer"
+                              className="apple-field text-xs font-mono font-bold text-slate-800 bg-slate-50 hover:bg-slate-100 px-2 py-0.5 rounded-lg border border-slate-200 focus:outline-hidden focus:border-blue-500 cursor-pointer"
                               title="选择开始日期"
                             />
                           </div>
@@ -5451,7 +5464,7 @@ export default function Console() {
                                 setDetailsHoveredPoint(null);
                                 setDetailsHoveredBar(null);
                               }}
-                              className="text-xs font-mono font-bold text-slate-800 bg-slate-50 hover:bg-slate-100 px-2 py-0.5 rounded-lg border border-slate-200 focus:outline-hidden focus:border-blue-500 cursor-pointer"
+                              className="apple-field text-xs font-mono font-bold text-slate-800 bg-slate-50 hover:bg-slate-100 px-2 py-0.5 rounded-lg border border-slate-200 focus:outline-hidden focus:border-blue-500 cursor-pointer"
                               title="选择结束日期"
                             />
                           </div>
@@ -5739,7 +5752,7 @@ export default function Console() {
                                     {detailsHoveredBar + 1}
                                   </div>
                                   <div>
-                                    <div className="font-extrabold text-slate-900 flex items-center gap-2">
+                                    <div className="font-semibold text-slate-900 flex items-center gap-2">
                                       <span>{bar.agentName}</span>
                                       <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
                                         {bar.model}
@@ -5802,8 +5815,8 @@ export default function Console() {
           const isOffline = term.status === 'offline';
 
           return (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-              <div className="bg-white rounded-3xl p-6 max-w-xl w-full shadow-2xl border border-slate-200 space-y-4 relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="apple-scrim fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+              <div className="apple-dialog bg-white rounded-3xl p-6 max-w-xl w-full shadow-2xl border border-slate-200 space-y-4 relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
                 {/* 1. 标题头 */}
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <div className="flex items-center gap-2.5">
@@ -5811,7 +5824,7 @@ export default function Console() {
                       <ArrowUpCircle className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="font-extrabold text-slate-900 text-sm">终端固件版本核对与升级</h3>
+                      <h3 className="font-semibold text-slate-900 text-sm">终端固件版本核对与升级</h3>
                       <p className="text-[11px] text-slate-400 font-mono mt-0.5">
                         {term.name} · IP: {term.ip}
                       </p>
@@ -5936,7 +5949,7 @@ export default function Console() {
                             )}
                             <span>{firmwareCurrentStep}</span>
                           </span>
-                          <span className="font-extrabold text-slate-800">{firmwareProgress}%</span>
+                          <span className="font-semibold text-slate-800">{firmwareProgress}%</span>
                         </div>
 
                         {/* 横向滚动进度条 */}
@@ -5966,7 +5979,7 @@ export default function Console() {
                   <button
                     disabled={firmwareUpgrading}
                     onClick={() => setActiveActionModal(null)}
-                    className="px-4 py-2 border border-slate-200 rounded-xl text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-40 transition-colors"
+                    className="apple-control px-4 py-2 border border-slate-200 rounded-xl text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-40 transition-colors"
                   >
                     {firmwareCompleted ? '完成关闭' : '关闭'}
                   </button>
@@ -5978,7 +5991,7 @@ export default function Console() {
                         setFirmwareCountdown(5);
                         setFirmwareCountdownOpen(true);
                       }}
-                      className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-600/20 flex items-center gap-1.5 transition-all active:scale-95"
+                      className="apple-primary px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-600/20 flex items-center gap-1.5 transition-all active:scale-95"
                     >
                       <ArrowUpCircle className="w-3.5 h-3.5" />
                       <span>立即升级固件</span>
@@ -5990,19 +6003,19 @@ export default function Console() {
                 <AnimatePresence>
                   {firmwareCountdownOpen && (
                     <div className="absolute inset-0 z-20 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-                      <div className="bg-white rounded-2xl p-5 max-w-sm w-full shadow-2xl border border-slate-200 space-y-4 animate-in fade-in zoom-in-95">
+                      <div className="apple-dialog bg-white rounded-2xl p-5 max-w-sm w-full shadow-2xl border border-slate-200 space-y-4 animate-in fade-in zoom-in-95">
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
                             <AlertTriangle className="w-5 h-5" />
                           </div>
                           <div>
-                            <h4 className="font-extrabold text-slate-900 text-sm">固件升级安全警示</h4>
+                            <h4 className="font-semibold text-slate-900 text-sm">固件升级安全警示</h4>
                             <p className="text-[11px] text-slate-400">请仔细阅读并遵守升级要求</p>
                           </div>
                         </div>
 
                         <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl space-y-1.5 text-xs">
-                          <div className="font-extrabold text-rose-800 text-xs flex items-center gap-1.5">
+                          <div className="font-semibold text-rose-800 text-xs flex items-center gap-1.5">
                             <span className="w-2 h-2 rounded-full bg-rose-600 animate-ping" />
                             <span>升级过程中请保持设备联网不掉线</span>
                           </div>
@@ -6014,7 +6027,7 @@ export default function Console() {
                         <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
                           <span>倒计时安全锁:</span>
                           <span className={cn(
-                            "font-mono font-extrabold text-xs px-2 py-0.5 rounded",
+                            "font-mono font-semibold text-xs px-2 py-0.5 rounded",
                             firmwareCountdown > 0 ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"
                           )}>
                             {firmwareCountdown > 0 ? `还需等待 ${firmwareCountdown} 秒` : '已解锁可确认'}
@@ -6025,7 +6038,7 @@ export default function Console() {
                           <button
                             type="button"
                             onClick={() => setFirmwareCountdownOpen(false)}
-                            className="px-4 py-2 border border-slate-200 rounded-xl text-xs text-slate-600 hover:bg-slate-50"
+                            className="apple-control px-4 py-2 border border-slate-200 rounded-xl text-xs text-slate-600 hover:bg-slate-50"
                           >
                             取消
                           </button>
@@ -6033,7 +6046,7 @@ export default function Console() {
                             type="button"
                             disabled={firmwareCountdown > 0}
                             onClick={() => handleStartFirmwareUpgrade(term.id)}
-                            className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-xl text-xs font-bold shadow-md transition-all flex items-center gap-1.5"
+                            className="apple-primary px-5 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-xl text-xs font-bold shadow-md transition-all flex items-center gap-1.5"
                           >
                             <span>{firmwareCountdown > 0 ? `确定升级 (${firmwareCountdown}s)` : '确定升级'}</span>
                           </button>
@@ -6105,8 +6118,8 @@ export default function Console() {
           };
 
           return (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-xs">
-              <div className="bg-white rounded-3xl w-[90vw] max-w-5xl h-[85vh] max-h-[880px] shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="apple-scrim fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-xs">
+              <div className="apple-dialog bg-white rounded-3xl w-[90vw] max-w-5xl h-[85vh] max-h-[880px] shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
                 {/* 1. 顶部标题栏 */}
                 <div className="shrink-0 px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-50 via-white to-blue-50/30">
                   <div className="flex items-center gap-3">
@@ -6115,7 +6128,7 @@ export default function Console() {
                     </div>
                     <div>
                       <div className="flex items-center gap-2.5">
-                        <h3 className="font-extrabold text-slate-900 text-base">日志</h3>
+                        <h3 className="font-semibold text-slate-900 text-base">日志</h3>
                         <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 font-semibold">
                           {term.name}
                         </span>
@@ -6150,7 +6163,7 @@ export default function Console() {
                           className={cn(
                             "px-3 py-1 rounded-lg font-bold text-xs transition-all",
                             logTimeRangeFilter === t
-                              ? "bg-blue-600 text-white shadow-2xs"
+                              ? "apple-primary bg-blue-600 text-white shadow-2xs"
                               : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
                           )}
                         >
@@ -6170,7 +6183,7 @@ export default function Console() {
                           setLogPage(1);
                         }}
                         placeholder="搜索说明、账号或IP..."
-                        className="w-full pl-8 pr-7 py-1.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-slate-400"
+                        className="apple-field w-full pl-8 pr-7 py-1.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-slate-400"
                       />
                       {logSearchKeyword && (
                         <button
@@ -6216,7 +6229,7 @@ export default function Console() {
 
                 {/* 3. 日志列表表格核心区域 (带横纵滚动) */}
                 <div className="flex-1 min-h-0 overflow-auto">
-                  <table className="w-full text-left border-collapse text-xs">
+                  <table className="apple-table w-full text-left border-collapse text-xs">
                     <thead className="bg-slate-50/80 sticky top-0 z-10 border-b border-slate-200 text-slate-600 font-bold">
                       <tr>
                         <th className="py-3 px-4 w-44">时间</th>
@@ -6269,7 +6282,7 @@ export default function Console() {
                             <td className="py-3 px-4 text-center whitespace-nowrap">
                               <button
                                 onClick={() => setSelectedLogDetail(log)}
-                                className="px-3 py-1 bg-white hover:bg-blue-50 text-blue-600 hover:text-blue-700 border border-blue-200 rounded-lg text-xs font-semibold shadow-2xs transition-all active:scale-95 flex items-center gap-1 mx-auto"
+                                className="apple-control px-3 py-1 bg-white hover:bg-blue-50 text-blue-600 hover:text-blue-700 border border-blue-200 rounded-lg text-xs font-semibold shadow-2xs transition-all active:scale-95 flex items-center gap-1 mx-auto"
                               >
                                 <Eye className="w-3 h-3 text-blue-500" />
                                 <span>详细日志</span>
@@ -6305,7 +6318,7 @@ export default function Console() {
                           setLogPageSize(Number(e.target.value));
                           setLogPage(1);
                         }}
-                        className="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs focus:outline-none"
+                        className="apple-field bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs focus:outline-none"
                       >
                         <option value={5}>5 条</option>
                         <option value={10}>10 条</option>
@@ -6317,7 +6330,7 @@ export default function Console() {
                       <button
                         disabled={safeLogPage <= 1}
                         onClick={() => setLogPage((p) => Math.max(1, p - 1))}
-                        className="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed font-medium text-xs flex items-center gap-0.5"
+                        className="apple-control px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed font-medium text-xs flex items-center gap-0.5"
                       >
                         <ChevronLeft className="w-3.5 h-3.5" />
                         <span>上一页</span>
@@ -6330,7 +6343,7 @@ export default function Console() {
                       <button
                         disabled={safeLogPage >= totalLogPages}
                         onClick={() => setLogPage((p) => Math.min(totalLogPages, p + 1))}
-                        className="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed font-medium text-xs flex items-center gap-0.5"
+                        className="apple-control px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed font-medium text-xs flex items-center gap-0.5"
                       >
                         <span>下一页</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -6366,12 +6379,12 @@ export default function Console() {
                     ].join('\n');
 
                     return (
-                      <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
-                        <div className="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 space-y-4 animate-in fade-in zoom-in-95">
+                      <div className="apple-scrim fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
+                        <div className="apple-dialog bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 space-y-4 animate-in fade-in zoom-in-95">
                           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                             <div className="flex items-center gap-2">
                               <FileText className="w-4 h-4 text-slate-700" />
-                              <h4 className="font-extrabold text-slate-900 text-sm">
+                              <h4 className="font-semibold text-slate-900 text-sm">
                                 详细日志 (纯文本)
                               </h4>
                               <span className="font-mono text-xs text-slate-400">
@@ -6442,8 +6455,8 @@ export default function Console() {
       {/* ================= MODAL: 终端重启 / MCP 诊断 (小操作模态框) ================= */}
       <AnimatePresence>
         {activeActionModal && activeActionModal.type !== 'details' && activeActionModal.type !== 'firmware' && activeActionModal.type !== 'logs' && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <div className="bg-white rounded-3xl p-6 max-w-lg w-full shadow-2xl border border-slate-200 space-y-4">
+          <div className="apple-scrim fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+            <div className="apple-dialog bg-white rounded-3xl p-6 max-w-lg w-full shadow-2xl border border-slate-200 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-2">
                   <Wrench className="w-5 h-5 text-blue-600" />
@@ -6487,7 +6500,7 @@ export default function Console() {
               <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
                 <button
                   onClick={() => setActiveActionModal(null)}
-                  className="px-4 py-2 border border-slate-200 rounded-xl text-xs text-slate-600 hover:bg-slate-50"
+                  className="apple-control px-4 py-2 border border-slate-200 rounded-xl text-xs text-slate-600 hover:bg-slate-50"
                 >
                   关闭
                 </button>
@@ -6497,7 +6510,7 @@ export default function Console() {
                       alert(`已成功发送远程重启指令至 ${activeActionModal.terminal.ip}`);
                       setActiveActionModal(null);
                     }}
-                    className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-semibold hover:bg-blue-700"
+                    className="apple-primary px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-semibold hover:bg-blue-700"
                   >
                     确认重启
                   </button>
@@ -6518,12 +6531,12 @@ export default function Console() {
           );
 
           return (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-              <div className="bg-white rounded-3xl p-6 max-w-xl w-full shadow-2xl border border-slate-200 space-y-4 relative overflow-hidden animate-in fade-in zoom-in-95">
+            <div className="apple-scrim fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+              <div className="apple-dialog bg-white rounded-3xl p-6 max-w-xl w-full shadow-2xl border border-slate-200 space-y-4 relative overflow-hidden animate-in fade-in zoom-in-95">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <div className="flex items-center gap-2">
                     <Zap className="w-5 h-5 text-indigo-600" />
-                    <h3 className="font-extrabold text-slate-900 text-base">批量推送升级终端固件</h3>
+                    <h3 className="font-semibold text-slate-900 text-base">批量推送升级终端固件</h3>
                   </div>
                   <button
                     disabled={batchFirmwareUpgrading}
@@ -6636,7 +6649,7 @@ export default function Console() {
                     type="button"
                     disabled={batchFirmwareUpgrading}
                     onClick={() => setBatchFirmwareModalOpen(false)}
-                    className="px-4 py-2 border border-slate-200 rounded-xl text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-40"
+                    className="apple-control px-4 py-2 border border-slate-200 rounded-xl text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-40"
                   >
                     {batchFirmwareCompleted ? '完成关闭' : '取消'}
                   </button>
@@ -6648,7 +6661,7 @@ export default function Console() {
                         setBatchFirmwareCountdown(5);
                         setBatchFirmwareCountdownOpen(true);
                       }}
-                      className="px-5 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 shadow-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
+                      className="apple-primary px-5 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 shadow-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
                     >
                       <Zap className="w-3.5 h-3.5" />
                       <span>开始批量升级 ({upgradableOnlineTerminals.length}台在线设备)</span>
@@ -6660,19 +6673,19 @@ export default function Console() {
                 <AnimatePresence>
                   {batchFirmwareCountdownOpen && (
                     <div className="absolute inset-0 z-20 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-                      <div className="bg-white rounded-2xl p-5 max-w-sm w-full shadow-2xl border border-slate-200 space-y-4">
+                      <div className="apple-dialog bg-white rounded-2xl p-5 max-w-sm w-full shadow-2xl border border-slate-200 space-y-4">
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
                             <AlertTriangle className="w-5 h-5" />
                           </div>
                           <div>
-                            <h4 className="font-extrabold text-slate-900 text-sm">批量升级固件安全确认</h4>
+                            <h4 className="font-semibold text-slate-900 text-sm">批量升级固件安全确认</h4>
                             <p className="text-[11px] text-slate-400">请保持在线设备供电稳定</p>
                           </div>
                         </div>
 
                         <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl space-y-1.5 text-xs">
-                          <div className="font-extrabold text-rose-800 text-xs flex items-center gap-1.5">
+                          <div className="font-semibold text-rose-800 text-xs flex items-center gap-1.5">
                             <span className="w-2 h-2 rounded-full bg-rose-600 animate-ping" />
                             <span>升级过程中请保持设备联网不掉线</span>
                           </div>
@@ -6684,7 +6697,7 @@ export default function Console() {
                         <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
                           <span>倒计时安全锁:</span>
                           <span className={cn(
-                            "font-mono font-extrabold text-xs px-2 py-0.5 rounded",
+                            "font-mono font-semibold text-xs px-2 py-0.5 rounded",
                             batchFirmwareCountdown > 0 ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"
                           )}>
                             {batchFirmwareCountdown > 0 ? `还需等待 ${batchFirmwareCountdown} 秒` : '已解锁可确认'}
@@ -6695,7 +6708,7 @@ export default function Console() {
                           <button
                             type="button"
                             onClick={() => setBatchFirmwareCountdownOpen(false)}
-                            className="px-4 py-2 border border-slate-200 rounded-xl text-xs text-slate-600 hover:bg-slate-50"
+                            className="apple-control px-4 py-2 border border-slate-200 rounded-xl text-xs text-slate-600 hover:bg-slate-50"
                           >
                             取消
                           </button>
@@ -6703,7 +6716,7 @@ export default function Console() {
                             type="button"
                             disabled={batchFirmwareCountdown > 0}
                             onClick={handleConfirmBatchFirmwareUpgrade}
-                            className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white rounded-xl text-xs font-bold shadow-md transition-all flex items-center gap-1.5"
+                            className="apple-primary px-5 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white rounded-xl text-xs font-bold shadow-md transition-all flex items-center gap-1.5"
                           >
                             <span>{batchFirmwareCountdown > 0 ? `确定批量升级 (${batchFirmwareCountdown}s)` : '确定批量升级'}</span>
                           </button>
@@ -6721,8 +6734,8 @@ export default function Console() {
       {/* ================= MODAL: 新增自定义智能体弹窗 ================= */}
       <AnimatePresence>
         {isNewAgentModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-            <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-200 space-y-4">
+          <div className="apple-scrim fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+            <div className="apple-dialog bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-200 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 className="font-bold text-slate-900 text-base">新增自定义硬件智能体</h3>
                 <div className="flex items-center gap-2">
@@ -6732,7 +6745,7 @@ export default function Console() {
                       setIsNewAgentModalOpen(false);
                       window.dispatchEvent(new CustomEvent('open-agent-create-assistant'));
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-semibold flex items-center gap-1 transition-colors"
+                    className="apple-control px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-semibold flex items-center gap-1 transition-colors"
                   >
                     <Sparkles className="w-3 h-3" />
                     <span>切换 AI 助手创建</span>
@@ -6760,7 +6773,7 @@ export default function Console() {
                     value={newAgentForm.name}
                     onChange={(e) => setNewAgentForm({ ...newAgentForm, name: e.target.value })}
                     placeholder="必填，1~50字，如：智能电表通讯与自诊断智能体"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="apple-field w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
 
@@ -6780,7 +6793,7 @@ export default function Console() {
                     value={newAgentForm.hardwareModel}
                     onChange={(e) => setNewAgentForm({ ...newAgentForm, hardwareModel: e.target.value })}
                     placeholder="必填，1~50字，如：ADVANTECH-ECU1251、USR-IO424"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="apple-field w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
 
@@ -6797,7 +6810,7 @@ export default function Console() {
                     value={newAgentForm.desc}
                     onChange={(e) => setNewAgentForm({ ...newAgentForm, desc: e.target.value })}
                     placeholder="选填，最多200字，简述该智能体的排错与自愈场景"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="apple-textarea w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
 
@@ -6805,13 +6818,13 @@ export default function Console() {
                   <button
                     type="button"
                     onClick={() => setIsNewAgentModalOpen(false)}
-                    className="px-4 py-2 border border-slate-200 rounded-xl text-slate-600 hover:bg-slate-50"
+                    className="apple-control px-4 py-2 border border-slate-200 rounded-xl text-slate-600 hover:bg-slate-50"
                   >
                     取消
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700"
+                    className="apple-primary px-4 py-2 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700"
                   >
                     创建并进入设计
                   </button>
@@ -6825,8 +6838,8 @@ export default function Console() {
       {/* ================= MODAL: Agent Statistics (统计) ================= */}
       <AnimatePresence>
         {statsAgent && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-200 space-y-4">
+          <div className="apple-scrim fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+            <div className="apple-dialog bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-200 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-2">
                   <BarChart2 className="w-5 h-5 text-blue-600" />
@@ -6860,7 +6873,7 @@ export default function Console() {
               <div className="flex justify-end pt-2 border-t border-slate-100">
                 <button
                   onClick={() => setStatsAgent(null)}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-semibold hover:bg-blue-700"
+                  className="apple-primary px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-semibold hover:bg-blue-700"
                 >
                   知道了
                 </button>
@@ -6873,8 +6886,8 @@ export default function Console() {
       {/* ================= MODAL: 上传新增固件 (用户要求 10: 固件名称、版本、备注、发布状态、支持上传文件) ================= */}
       <AnimatePresence>
         {isUploadFirmwareModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <div className="bg-white rounded-3xl p-6 sm:p-7 max-w-xl w-full shadow-2xl border border-slate-200 space-y-5 animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
+          <div className="apple-scrim fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+            <div className="apple-dialog bg-white rounded-3xl p-6 sm:p-7 max-w-xl w-full shadow-2xl border border-slate-200 space-y-5 animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
               {/* Modal Header */}
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-3">
@@ -6882,7 +6895,7 @@ export default function Console() {
                     <Upload className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-extrabold text-slate-900 text-base">上传固件</h3>
+                    <h3 className="font-semibold text-slate-900 text-base">上传固件</h3>
                   </div>
                 </div>
                 <button
@@ -6977,7 +6990,7 @@ export default function Console() {
                       <button
                         type="button"
                         onClick={() => document.getElementById('firmware-file-input')?.click()}
-                        className="px-3 py-1 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-semibold transition-colors shadow-2xs"
+                        className="apple-control px-3 py-1 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-semibold transition-colors shadow-2xs"
                       >
                         重新选择
                       </button>
@@ -7002,7 +7015,7 @@ export default function Console() {
                       value={newFirmwareName}
                       onChange={(e) => setNewFirmwareName(e.target.value)}
                       placeholder="例如：物联边缘网关固件"
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-indigo-500 text-xs text-slate-900"
+                      className="apple-field w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-indigo-500 text-xs text-slate-900"
                     />
                   </div>
 
@@ -7021,7 +7034,7 @@ export default function Console() {
                       value={newFirmwareVersion}
                       onChange={(e) => setNewFirmwareVersion(e.target.value)}
                       placeholder="例如：v3.5.2-RELEASE"
-                      className="w-full px-3 py-2 font-mono bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-indigo-500 text-xs text-slate-900"
+                      className="apple-field w-full px-3 py-2 font-mono bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-indigo-500 text-xs text-slate-900"
                     />
                   </div>
                 </div>
@@ -7034,7 +7047,7 @@ export default function Console() {
                   <select
                     value={newFirmwareModel}
                     onChange={(e) => setNewFirmwareModel(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-indigo-500 text-xs text-slate-900"
+                    className="apple-field w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-indigo-500 text-xs text-slate-900"
                   >
                     <option value="通用终端 (全系兼容)">通用终端 (全系兼容)</option>
                     <option value="NL-GW-2000 / 通用终端">NL-GW-2000 / 通用终端</option>
@@ -7107,7 +7120,7 @@ export default function Console() {
                     value={newFirmwareRemark}
                     onChange={(e) => setNewFirmwareRemark(e.target.value)}
                     placeholder="填写更新内容与升级要求"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-indigo-500 text-xs text-slate-900"
+                    className="apple-textarea w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-indigo-500 text-xs text-slate-900"
                   />
                 </div>
 
@@ -7137,7 +7150,7 @@ export default function Console() {
                   type="button"
                   disabled={firmwareUploading}
                   onClick={() => setIsUploadFirmwareModalOpen(false)}
-                  className="px-4 py-2 border border-slate-200 hover:bg-slate-50 text-slate-600 rounded-xl text-xs font-semibold transition-colors disabled:opacity-50"
+                  className="apple-control px-4 py-2 border border-slate-200 hover:bg-slate-50 text-slate-600 rounded-xl text-xs font-semibold transition-colors disabled:opacity-50"
                 >
                   取消
                 </button>
@@ -7145,7 +7158,7 @@ export default function Console() {
                   type="button"
                   disabled={firmwareUploading}
                   onClick={handleSaveNewFirmware}
-                  className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-600/20 transition-all disabled:opacity-50 flex items-center gap-1.5"
+                  className="apple-primary px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-600/20 transition-all disabled:opacity-50 flex items-center gap-1.5"
                 >
                   {firmwareUploading ? (
                     <>
@@ -7168,8 +7181,8 @@ export default function Console() {
       {/* ================= MODAL: 固件详情查看 ================= */}
       <AnimatePresence>
         {selectedFirmwareForDetail && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <div className="bg-white rounded-3xl p-6 sm:p-7 max-w-lg w-full shadow-2xl border border-slate-200 space-y-5 animate-in fade-in zoom-in-95 duration-200">
+          <div className="apple-scrim fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+            <div className="apple-dialog bg-white rounded-3xl p-6 sm:p-7 max-w-lg w-full shadow-2xl border border-slate-200 space-y-5 animate-in fade-in zoom-in-95 duration-200">
               {/* Header */}
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-3">
@@ -7177,7 +7190,7 @@ export default function Console() {
                     <Package className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-extrabold text-slate-900 text-base">{selectedFirmwareForDetail.name}</h3>
+                    <h3 className="font-semibold text-slate-900 text-base">{selectedFirmwareForDetail.name}</h3>
                     <div className="flex items-center gap-2 mt-0.5">
                       <span className="font-mono text-xs font-bold text-indigo-700">{selectedFirmwareForDetail.version}</span>
                       <span className={cn(
@@ -7288,7 +7301,7 @@ export default function Console() {
                         handlePublishFirmware(selectedFirmwareForDetail.id);
                         setSelectedFirmwareForDetail(null);
                       }}
-                      className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition-colors"
+                      className="apple-primary px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition-colors"
                     >
                       重新发布
                     </button>
@@ -7380,8 +7393,8 @@ export default function Console() {
       {/* ================= MODAL: 通用操作确认弹窗 (替代受限的 window.confirm) ================= */}
       <AnimatePresence>
         {confirmDialog && (
-          <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <div className="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl border border-slate-200 space-y-4">
+          <div className="apple-scrim fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+            <div className="apple-dialog bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl border border-slate-200 space-y-4">
               <div className="flex items-start gap-3">
                 <div
                   className={cn(
@@ -7405,7 +7418,7 @@ export default function Console() {
                 <button
                   type="button"
                   onClick={() => setConfirmDialog(null)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors"
+                  className="apple-control px-4 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors"
                 >
                   取消
                 </button>

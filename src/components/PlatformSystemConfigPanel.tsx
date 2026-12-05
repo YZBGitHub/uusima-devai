@@ -555,7 +555,7 @@ export default function PlatformSystemConfigPanel({
                   <button
                     type="button"
                     onClick={() => handleAddChildNode(node.id, 'category')}
-                    className="px-2 py-1 rounded-lg bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 text-[11px] font-medium flex items-center gap-1"
+                    className="apple-control px-2 py-1 rounded-lg bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 text-[11px] font-medium flex items-center gap-1"
                     title="添加子分类（支持多级）"
                   >
                     <FolderPlus className="w-3 h-3" />
@@ -564,7 +564,7 @@ export default function PlatformSystemConfigPanel({
                   <button
                     type="button"
                     onClick={() => handleAddChildNode(node.id, 'command')}
-                    className="px-2 py-1 rounded-lg bg-slate-50 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 border border-slate-200 text-[11px] font-medium flex items-center gap-1"
+                    className="apple-control px-2 py-1 rounded-lg bg-slate-50 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 border border-slate-200 text-[11px] font-medium flex items-center gap-1"
                     title="添加子指令"
                   >
                     <Plus className="w-3 h-3" />
@@ -576,7 +576,7 @@ export default function PlatformSystemConfigPanel({
                   type="button"
                   onClick={() => handleToggleDefaultCmd(node.id)}
                   className={cn(
-                    'px-2 py-1 rounded-lg border text-[11px] font-medium transition-colors flex items-center gap-1',
+                    'apple-control px-2 py-1 rounded-lg border text-[11px] font-medium transition-colors flex items-center gap-1',
                     node.isDefault
                       ? 'bg-amber-50 border-amber-200 text-amber-700'
                       : 'bg-white border-slate-200 text-slate-500 hover:text-amber-600'
@@ -673,9 +673,9 @@ export default function PlatformSystemConfigPanel({
   return (
     <div className="space-y-4">
       {/* Header Card */}
-      <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="apple-section-header apple-panel bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h3 className="font-extrabold text-slate-900 text-base flex items-center gap-2 flex-wrap">
+          <h3 className="font-semibold text-slate-900 text-base flex items-center gap-2 flex-wrap">
             <Settings className="w-4 h-4 text-indigo-600" />
             <span>平台运营 · 系统配置</span>
           </h3>
@@ -715,7 +715,7 @@ export default function PlatformSystemConfigPanel({
           <button
             type="button"
             onClick={() => handleTestDefaultAiAssistant()}
-            className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-purple-500/20 transition-all whitespace-nowrap"
+            className="apple-primary px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-purple-500/20 transition-all whitespace-nowrap"
           >
             <Bot className="w-3.5 h-3.5" />
             <span>测试默认 AI 助手</span>
@@ -724,7 +724,7 @@ export default function PlatformSystemConfigPanel({
           <button
             type="button"
             onClick={handleResetToDefault}
-            className="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap"
+            className="apple-control px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap"
             title="重置为平台初始默认 AI 助手配置"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -734,7 +734,7 @@ export default function PlatformSystemConfigPanel({
       </div>
 
       {/* Unified Card: 默认 AI 助手配置 */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <div className="apple-panel bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
         {/* Assistant Identity Banner inside 默认AI助手配置 */}
         <div className="p-5 border-b border-slate-200/80 bg-gradient-to-r from-indigo-50/60 via-white to-purple-50/40">
           {assistantMetaEditing ? (
@@ -768,7 +768,7 @@ export default function PlatformSystemConfigPanel({
                     value={assistantNameDraft}
                     onChange={(e) => setAssistantNameDraft(e.target.value)}
                     placeholder="必填，1~40字符"
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-500"
+                    className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-500"
                   />
                 </div>
                 <div className="md:col-span-8">
@@ -779,7 +779,7 @@ export default function PlatformSystemConfigPanel({
                     value={welcomeMsgDraft}
                     onChange={(e) => setWelcomeMsgDraft(e.target.value)}
                     placeholder="选填，最多200字符"
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-500"
+                    className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-500"
                   />
                 </div>
               </div>
@@ -791,13 +791,13 @@ export default function PlatformSystemConfigPanel({
                     setWelcomeMsgDraft(config.welcomeMessage);
                     setAssistantMetaEditing(false);
                   }}
-                  className="px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600"
+                  className="apple-control px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold flex items-center gap-1.5"
+                  className="apple-primary px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold flex items-center gap-1.5"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>保存配置</span>
@@ -811,7 +811,7 @@ export default function PlatformSystemConfigPanel({
                   <Bot className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 space-y-1">
-                  <div className="font-extrabold text-slate-900 text-sm">
+                  <div className="font-semibold text-slate-900 text-sm">
                     {config.assistantName}
                   </div>
                   <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">
@@ -827,7 +827,7 @@ export default function PlatformSystemConfigPanel({
                   setWelcomeMsgDraft(config.welcomeMessage);
                   setAssistantMetaEditing(true);
                 }}
-                className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0 self-start md:self-center"
+                className="apple-control px-3.5 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0 self-start md:self-center"
               >
                 <Edit3 className="w-3.5 h-3.5" />
                 <span>编辑助手信息</span>
@@ -842,7 +842,7 @@ export default function PlatformSystemConfigPanel({
             type="button"
             onClick={() => setAssistantSubTab('kb')}
             className={cn(
-              'px-4 py-2.5 rounded-t-xl text-xs font-bold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap shrink-0',
+              'apple-control px-4 py-2.5 rounded-t-xl text-xs font-bold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap shrink-0',
               assistantSubTab === 'kb'
                 ? 'bg-white text-indigo-700 border-indigo-600 shadow-2xs'
                 : 'text-slate-500 hover:text-slate-800 border-transparent hover:bg-white/60'
@@ -866,7 +866,7 @@ export default function PlatformSystemConfigPanel({
             type="button"
             onClick={() => setAssistantSubTab('commands')}
             className={cn(
-              'px-4 py-2.5 rounded-t-xl text-xs font-bold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap shrink-0',
+              'apple-control px-4 py-2.5 rounded-t-xl text-xs font-bold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap shrink-0',
               assistantSubTab === 'commands'
                 ? 'bg-white text-indigo-700 border-indigo-600 shadow-2xs'
                 : 'text-slate-500 hover:text-slate-800 border-transparent hover:bg-white/60'
@@ -924,7 +924,7 @@ export default function PlatformSystemConfigPanel({
                         value={kbNameDraft}
                         onChange={(e) => setKbNameDraft(e.target.value)}
                         placeholder="必填，1~60字符"
-                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-500"
+                        className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-500"
                       />
                     </div>
                     <div className="md:col-span-7">
@@ -935,7 +935,7 @@ export default function PlatformSystemConfigPanel({
                         value={kbDescDraft}
                         onChange={(e) => setKbDescDraft(e.target.value)}
                         placeholder="选填，最多200字符"
-                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-500"
+                        className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-indigo-500"
                       />
                     </div>
                   </div>
@@ -948,13 +948,13 @@ export default function PlatformSystemConfigPanel({
                         setKbDescDraft(config.description);
                         setMetaEditing(false);
                       }}
-                      className="px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                      className="apple-control px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                     >
                       取消
                     </button>
                     <button
                       type="submit"
-                      className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold flex items-center gap-1.5"
+                      className="apple-primary px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold flex items-center gap-1.5"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>保存知识库信息</span>
@@ -977,7 +977,7 @@ export default function PlatformSystemConfigPanel({
                       setKbDescDraft(config.description);
                       setMetaEditing(true);
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0 self-start sm:self-center"
+                    className="apple-control px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0 self-start sm:self-center"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     <span>修改库信息</span>
@@ -996,7 +996,7 @@ export default function PlatformSystemConfigPanel({
                     value={docSearch}
                     onChange={(e) => setDocSearch(e.target.value)}
                     placeholder="搜索文件名或正文..."
-                    className="w-full h-8 pl-8 pr-7 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:border-indigo-500"
+                    className="apple-field w-full h-8 pl-8 pr-7 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:border-indigo-500"
                   />
                   {docSearch && (
                     <button
@@ -1014,7 +1014,7 @@ export default function PlatformSystemConfigPanel({
                   onChange={(e) =>
                     setFileTypeFilter(e.target.value as 'all' | AgentKnowledgeDoc['fileType'])
                   }
-                  className="h-8 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 focus:bg-white focus:outline-none focus:border-indigo-500"
+                  className="apple-field h-8 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 focus:bg-white focus:outline-none focus:border-indigo-500"
                 >
                   <option value="all">全部格式</option>
                   <option value="MD">Markdown (MD)</option>
@@ -1040,7 +1040,7 @@ export default function PlatformSystemConfigPanel({
                 <button
                   type="button"
                   onClick={handleOpenCreateDoc}
-                  className="h-8 px-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold flex items-center gap-1.5 shadow-2xs transition-colors whitespace-nowrap"
+                  className="apple-primary h-8 px-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold flex items-center gap-1.5 shadow-2xs transition-colors whitespace-nowrap"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>新建知识文件</span>
@@ -1049,7 +1049,7 @@ export default function PlatformSystemConfigPanel({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="h-8 px-3.5 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                  className="apple-control h-8 px-3.5 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap"
                 >
                   <Upload className="w-3.5 h-3.5" />
                   <span>上传本地文件</span>
@@ -1098,7 +1098,7 @@ export default function PlatformSystemConfigPanel({
             {/* Files Table */}
             <div className="rounded-2xl border border-slate-200/90 overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs text-slate-700">
+                <table className="apple-table w-full text-left text-xs text-slate-700">
                   <thead className="bg-slate-50/90 border-b border-slate-200/80 text-slate-500 font-semibold">
                     <tr>
                       <th className="py-3 px-4 whitespace-nowrap">文件名称</th>
@@ -1168,7 +1168,7 @@ export default function PlatformSystemConfigPanel({
                               <button
                                 type="button"
                                 onClick={() => handleOpenEditDocContent(doc)}
-                                className="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold transition-colors whitespace-nowrap flex items-center gap-1"
+                                className="apple-control px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold transition-colors whitespace-nowrap flex items-center gap-1"
                               >
                                 <Edit3 className="w-3 h-3" />
                                 <span>配置内容</span>
@@ -1180,7 +1180,7 @@ export default function PlatformSystemConfigPanel({
                                     `请根据默认知识库文件「${doc.name}」总结关键排查步骤`
                                   )
                                 }
-                                className="px-2 py-1 rounded-lg bg-slate-50 hover:bg-purple-50 text-slate-600 hover:text-purple-700 border border-slate-200 font-medium transition-colors whitespace-nowrap"
+                                className="apple-control px-2 py-1 rounded-lg bg-slate-50 hover:bg-purple-50 text-slate-600 hover:text-purple-700 border border-slate-200 font-medium transition-colors whitespace-nowrap"
                                 title="用默认 AI 助手试读此文件"
                               >
                                 <Eye className="w-3.5 h-3.5" />
@@ -1188,7 +1188,7 @@ export default function PlatformSystemConfigPanel({
                               <button
                                 type="button"
                                 onClick={() => handleDeleteDoc(doc)}
-                                className="px-2 py-1 rounded-lg bg-slate-50 hover:bg-rose-50 text-rose-600 border border-slate-200 hover:border-rose-200 font-medium transition-colors whitespace-nowrap"
+                                className="apple-control px-2 py-1 rounded-lg bg-slate-50 hover:bg-rose-50 text-rose-600 border border-slate-200 hover:border-rose-200 font-medium transition-colors whitespace-nowrap"
                                 title="删除文件"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -1243,7 +1243,7 @@ export default function PlatformSystemConfigPanel({
                   <button
                     type="button"
                     onClick={handleAddRootCategory}
-                    className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl font-semibold flex items-center gap-1"
+                    className="apple-control px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl font-semibold flex items-center gap-1"
                   >
                     <FolderPlus className="w-3.5 h-3.5" />
                     <span>新增一级分类</span>
@@ -1251,7 +1251,7 @@ export default function PlatformSystemConfigPanel({
                   <button
                     type="button"
                     onClick={handleAddRootDefaultCommand}
-                    className="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-xl font-semibold flex items-center gap-1"
+                    className="apple-control px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-xl font-semibold flex items-center gap-1"
                   >
                     <Star className="w-3.5 h-3.5" />
                     <span>新增默认指令</span>
@@ -1303,7 +1303,7 @@ export default function PlatformSystemConfigPanel({
                         setEditingCmdNode({ ...editingCmdNode, label: e.target.value })
                       }
                       placeholder="必填，1~40字符"
-                      className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500"
+                      className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500"
                     />
                   </div>
 
@@ -1333,7 +1333,7 @@ export default function PlatformSystemConfigPanel({
                             setEditingCmdNode({ ...editingCmdNode, prompt: e.target.value })
                           }
                           placeholder="输入提问内容"
-                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-indigo-500"
+                          className="apple-textarea w-full px-3 py-2 bg-white border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-indigo-500"
                         />
                       </div>
 
@@ -1348,7 +1348,7 @@ export default function PlatformSystemConfigPanel({
                             setEditingCmdNode({ ...editingCmdNode, commandCode: e.target.value })
                           }
                           placeholder="如：MCP_PROBE --check-uart"
-                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono focus:outline-none focus:border-indigo-500"
+                          className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono focus:outline-none focus:border-indigo-500"
                         />
                       </div>
 
@@ -1363,7 +1363,7 @@ export default function PlatformSystemConfigPanel({
                             setEditingCmdNode({ ...editingCmdNode, expectedReply: e.target.value })
                           }
                           placeholder="输入诊断步骤与建议"
-                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-indigo-500"
+                          className="apple-textarea w-full px-3 py-2 bg-white border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-indigo-500"
                         />
                       </div>
                     </>
@@ -1373,13 +1373,13 @@ export default function PlatformSystemConfigPanel({
                     <button
                       type="button"
                       onClick={() => setEditingCmdNode(null)}
-                      className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600"
+                      className="apple-control px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600"
                     >
                       取消
                     </button>
                     <button
                       type="submit"
-                      className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold"
+                      className="apple-primary px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold"
                     >
                       应用修改
                     </button>
@@ -1410,7 +1410,7 @@ export default function PlatformSystemConfigPanel({
                                 onClick={() =>
                                   handleTestDefaultAiAssistant(node.prompt || node.label)
                                 }
-                                className="px-2 py-0.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-[10px] font-semibold transition-colors"
+                                className="apple-control px-2 py-0.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-[10px] font-semibold transition-colors"
                               >
                                 试运行
                               </button>
@@ -1439,10 +1439,10 @@ export default function PlatformSystemConfigPanel({
 
       {/* Modal: 新建 / 配置知识库文件内容 */}
       {(isCreatingDoc || editingDoc) && (
-        <div className="fixed inset-0 z-[65] flex items-center justify-center p-3 sm:p-5 bg-slate-900/55 backdrop-blur-xs">
+        <div className="apple-scrim fixed inset-0 z-[65] flex items-center justify-center p-3 sm:p-5 bg-slate-900/55 backdrop-blur-xs">
           <form
             onSubmit={handleSaveDocContent}
-            className="bg-white rounded-2xl w-full max-w-3xl max-h-[88vh] shadow-2xl border border-slate-200 flex flex-col overflow-hidden text-xs"
+            className="apple-dialog bg-white rounded-2xl w-full max-w-3xl max-h-[88vh] shadow-2xl border border-slate-200 flex flex-col overflow-hidden text-xs"
           >
             {/* Header */}
             <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between shrink-0">
@@ -1488,7 +1488,7 @@ export default function PlatformSystemConfigPanel({
                     value={docNameInput}
                     onChange={(e) => setDocNameInput(e.target.value)}
                     placeholder="1~100字符"
-                    className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                    className="apple-field w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                   />
                 </div>
 
@@ -1499,7 +1499,7 @@ export default function PlatformSystemConfigPanel({
                     onChange={(e) =>
                       setDocTypeInput(e.target.value as AgentKnowledgeDoc['fileType'])
                     }
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                    className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                   >
                     <option value="MD">Markdown (MD)</option>
                     <option value="TXT">纯文本 (TXT)</option>
@@ -1523,7 +1523,7 @@ export default function PlatformSystemConfigPanel({
                   value={docContentInput}
                   onChange={(e) => setDocContentInput(e.target.value)}
                   placeholder="设备操作规范、通讯参数、错误码及排查步骤..."
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 leading-relaxed font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 resize-y"
+                  className="apple-textarea w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 leading-relaxed font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 resize-y"
                 />
               </div>
             </div>
@@ -1536,13 +1536,13 @@ export default function PlatformSystemConfigPanel({
                   setEditingDoc(null);
                   setIsCreatingDoc(false);
                 }}
-                className="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 font-medium"
+                className="apple-control px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 font-medium"
               >
                 取消
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold flex items-center gap-1.5 shadow-xs"
+                className="apple-primary px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold flex items-center gap-1.5 shadow-xs"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>保存文件</span>

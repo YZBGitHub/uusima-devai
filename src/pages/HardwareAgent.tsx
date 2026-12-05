@@ -2,9 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Search,
-  Play,
   Cpu,
-  User,
+  X,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -19,6 +18,7 @@ import {
 } from '../data/agents';
 import { getActiveTenant, TENANT_UPDATED_EVENT } from '../components/UserTenantMenu';
 import DeviceConnectPreModal from '../components/DeviceConnectPreModal';
+import DeviceAgentCard from '../components/DeviceAgentCard';
 
 const industries = ['全部', '物联网', '工业互联网', '人工智能', '智慧农业'];
 const PAGE_SIZE = 8;
@@ -98,94 +98,84 @@ export default function HardwareAgent() {
   };
 
   return (
-    <div className="flex-1 min-h-screen bg-gradient-to-b from-[#f0f6ff] via-[#f7faff] to-slate-50 p-6 sm:p-8">
-      <div className="max-w-7xl mx-auto space-y-6">
-        {/* Page Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                设备智能体大厅
-              </h1>
-            </div>
-          </div>
-
-        </div>
+    <div className="apple-page flex-1 px-5 pb-20 pt-10 sm:px-8 sm:pt-14 lg:px-10">
+      <div className="apple-container space-y-7 sm:space-y-9">
+        <header className="space-y-3 sm:space-y-4">
+          <p className="apple-eyebrow">发现 · 连接 · 协同</p>
+          <h1 className="apple-page-title">设备智能体大厅</h1>
+          <p className="apple-body max-w-2xl">
+            找到你的设备，让 AI 陪你完成每一次实训与探索。
+          </p>
+        </header>
 
         {/* Integrated Search & Filter Options Bar */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-blue-100/80 space-y-3">
-          {/* Top Filter Row: Segmented Source Type + Divider + Search Bar */}
-          <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200">
-                {[
-                  { key: 'all', label: '全部', count: allAgents.length },
-                  { key: 'system', label: '系统发布', count: INITIAL_SYSTEM_AGENTS.length },
-                  { key: 'custom', label: '用户发布', count: publishedCustomAgents.length },
-                ].map((item) => (
-                  <button
-                    key={item.key}
-                    onClick={() => setSourceType(item.key as 'all' | 'system' | 'custom')}
-                    className={cn(
-                      'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap',
-                      sourceType === item.key
-                        ? 'bg-white text-blue-600 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    )}
-                  >
-                    <span>{item.label}</span>
-                    <span
-                      className={cn(
-                        'text-[10px] px-1.5 py-0.2 rounded-full tabular-nums',
-                        sourceType === item.key
-                          ? 'bg-blue-100 text-blue-700'
-                          : 'bg-slate-200/80 text-slate-500'
-                      )}
-                    >
-                      {item.count}
-                    </span>
-                  </button>
-                ))}
-              </div>
-              <div className="h-5 w-px bg-slate-200 hidden md:block" />
+        <section aria-label="筛选设备智能体" className="apple-toolbar space-y-5 p-4 sm:p-5">
+          {/* Source selection and keyword search */}
+          <div className="flex flex-col items-stretch justify-between gap-4 lg:flex-row lg:items-center">
+            <div className="apple-segmented self-start" role="group" aria-label="智能体来源">
+              {[
+                { key: 'all', label: '全部', count: allAgents.length },
+                { key: 'system', label: '系统发布', count: INITIAL_SYSTEM_AGENTS.length },
+                { key: 'custom', label: '用户发布', count: publishedCustomAgents.length },
+              ].map((item) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  aria-pressed={sourceType === item.key}
+                  onClick={() => setSourceType(item.key as 'all' | 'system' | 'custom')}
+                  className={cn(
+                    'apple-segment inline-flex items-center justify-center gap-2 whitespace-nowrap',
+                    sourceType === item.key && 'is-selected'
+                  )}
+                >
+                  <span>{item.label}</span>
+                  <span className="rounded-md bg-black/5 px-1.5 py-0.5 text-[11px] tabular-nums">
+                    {item.count}
+                  </span>
+                </button>
+              ))}
             </div>
 
             {/* Keyword Search Input */}
-            <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <div className="apple-search flex min-w-0 items-center gap-2 pl-4 lg:w-[23rem]">
+              <Search className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
               <input
                 type="text"
+                aria-label="搜索设备智能体"
                 placeholder="搜索智能体名称、型号、发布者"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 placeholder:text-slate-400"
+                className="min-h-11 min-w-0 flex-1 bg-transparent py-2 text-base text-[#1d1d1f] outline-none placeholder:text-[#6e6e73]"
               />
               {searchQuery && (
                 <button
+                  type="button"
+                  aria-label="清空搜索"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"
+                  className="apple-icon-button shrink-0"
                 >
-                  ✕
+                  <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
+              {!searchQuery && <span className="w-3 shrink-0" aria-hidden="true" />}
             </div>
           </div>
 
           {/* Bottom Filter Row: Domain pills */}
-          <div className="flex items-center gap-2 pt-1">
-            <span className="text-xs text-slate-500 font-medium whitespace-nowrap">
-              领域:
+          <div className="flex items-start gap-3 border-t border-black/5 pt-4">
+            <span className="apple-muted inline-flex min-h-11 shrink-0 items-center text-sm">
+              应用领域
             </span>
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="应用领域">
               {industries.map((ind) => (
                 <button
                   key={ind}
+                  type="button"
+                  aria-pressed={selectedIndustry === ind}
                   onClick={() => setSelectedIndustry(ind)}
                   className={cn(
-                    'px-3.5 py-1 rounded-full text-xs transition-colors whitespace-nowrap',
-                    selectedIndustry === ind
-                      ? 'bg-blue-600 text-white font-semibold shadow-xs'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80'
+                    'apple-filter whitespace-nowrap',
+                    selectedIndustry === ind && 'is-selected'
                   )}
                 >
                   {ind}
@@ -193,131 +183,65 @@ export default function HardwareAgent() {
               ))}
             </div>
           </div>
-        </div>
+        </section>
 
         {/* Counter */}
-        <div className="flex items-center justify-between text-xs text-slate-600 font-medium">
-          <div>
-            共 <span className="font-bold text-slate-800 tabular-nums">{filteredAgents.length}</span> 个智能体
+        <div className="apple-muted flex items-center justify-between text-sm">
+          <div aria-live="polite" aria-atomic="true">
+            共 <span className="font-semibold text-[#1d1d1f] tabular-nums">{filteredAgents.length}</span> 个智能体
           </div>
           {filteredAgents.length > 0 && (
-            <div className="text-slate-400 tabular-nums">
+            <div className="tabular-nums">
               第 {safePage} / {totalPages} 页
             </div>
           )}
         </div>
 
         {/* Agent Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {paginatedAgents.map((agent) => (
-            <div
-              key={agent.id}
-              onClick={() => handleLaunchAgent(agent)}
-              className="bg-white rounded-2xl p-4 border border-blue-100 shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col justify-between group cursor-pointer"
-            >
-              <div>
-                {/* Image Container */}
-                <div className="aspect-[16/10] w-full rounded-xl bg-gradient-to-b from-[#eaf2fd] to-[#d8e8fa] p-3 flex items-center justify-center relative overflow-hidden mb-3">
-                  {/* Badge top-left */}
-                  <div className="absolute top-2.5 left-2.5 z-10">
-                    {agent.type === 'system' ? (
-                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/90 text-blue-700 shadow-2xs border border-blue-200/50">
-                        系统发布
-                      </span>
-                    ) : (
-                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-purple-100/90 text-purple-700 shadow-2xs border border-purple-200/50">
-                        用户发布
-                      </span>
-                    )}
-                  </div>
-
-                  <img
-                    src={agent.image}
-                    alt={agent.name}
-                    referrerPolicy="no-referrer"
-                    className="max-h-full max-w-full object-contain filter drop-shadow-sm group-hover:scale-105 transition-transform duration-200"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      if (agent.deviceImage && target.src !== agent.deviceImage) {
-                        target.src = agent.deviceImage;
-                      }
-                    }}
-                  />
-                </div>
-
-                {/* Agent Title & Description */}
-                <h3
-                  className="font-bold text-slate-900 text-sm leading-snug line-clamp-1 group-hover:text-blue-700 transition-colors"
-                  title={agent.name}
-                >
-                  {agent.name}
-                </h3>
-                <p className="text-xs text-slate-500 line-clamp-1 mt-1" title={agent.desc}>
-                  {agent.desc}
-                </p>
-              </div>
-
-              {/* Card Footer */}
-              <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs text-slate-500 min-w-0">
-                  <div className="flex items-center gap-1 text-slate-600 truncate">
-                    <span className="text-blue-500 text-xs">⬡</span>
-                    <span className="font-medium">{agent.industry}</span>
-                  </div>
-
-                  {agent.type === 'custom' && (
-                    <div className="flex items-center gap-1 text-[11px] text-slate-400 shrink-0">
-                      <User className="w-3 h-3 text-slate-400" />
-                      <span>{agent.author}</span>
-                    </div>
-                  )}
-                </div>
-
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleLaunchAgent(agent);
-                  }}
-                  className="shrink-0 px-3 py-1.5 rounded-xl bg-[#2563eb] hover:bg-blue-700 text-white text-xs font-semibold transition-all shadow-xs flex items-center gap-1 hover:shadow-sm active:scale-95 whitespace-nowrap"
-                >
-                  <Play className="w-3 h-3 fill-current" />
-                  <span>开启智能体</span>
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
+        {paginatedAgents.length > 0 && (
+          <section aria-label="设备智能体列表" className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {paginatedAgents.map((agent) => (
+              <React.Fragment key={agent.id}>
+                <DeviceAgentCard agent={agent} variant="catalog" onLaunch={handleLaunchAgent} />
+              </React.Fragment>
+            ))}
+          </section>
+        )}
 
         {/* Pagination Bar */}
         {filteredAgents.length > 0 && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white rounded-2xl border border-blue-100/80 px-5 py-3.5 shadow-2xs">
-            <div className="text-xs text-slate-500 tabular-nums">
-              显示第 <span className="font-semibold text-slate-800">{startIdx + 1}</span> -{' '}
-              <span className="font-semibold text-slate-800">
+          <div className="apple-pagination flex flex-col items-center justify-between gap-4 pt-1 sm:flex-row">
+            <div className="apple-muted text-sm tabular-nums">
+              显示第 <span className="font-medium text-[#1d1d1f]">{startIdx + 1}</span> -{' '}
+              <span className="font-medium text-[#1d1d1f]">
                 {Math.min(startIdx + PAGE_SIZE, filteredAgents.length)}
               </span>{' '}
-              条，共 <span className="font-semibold text-slate-800">{filteredAgents.length}</span> 个智能体
+              条，共 <span className="font-medium text-[#1d1d1f]">{filteredAgents.length}</span> 个智能体
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <nav aria-label="智能体分页" className="flex flex-wrap items-center justify-center gap-1.5">
               <button
+                type="button"
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 disabled={safePage === 1}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                className="apple-button-secondary inline-flex items-center gap-1 whitespace-nowrap"
               >
-                <ChevronLeft className="w-3.5 h-3.5" />
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 <span>上一页</span>
               </button>
 
               {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => (
                 <button
                   key={pageNum}
+                  type="button"
+                  aria-label={`第 ${pageNum} 页`}
+                  aria-current={safePage === pageNum ? 'page' : undefined}
                   onClick={() => setCurrentPage(pageNum)}
                   className={cn(
-                    'w-8 h-8 rounded-xl text-xs font-semibold transition-colors tabular-nums',
+                    'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-sm font-medium tabular-nums',
                     safePage === pageNum
-                      ? 'bg-blue-600 text-white shadow-xs'
-                      : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                      ? 'apple-button'
+                      : 'apple-button-secondary'
                   )}
                 >
                   {pageNum}
@@ -325,30 +249,34 @@ export default function HardwareAgent() {
               ))}
 
               <button
+                type="button"
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                 disabled={safePage === totalPages}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                className="apple-button-secondary inline-flex items-center gap-1 whitespace-nowrap"
               >
                 <span>下一页</span>
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
-            </div>
+            </nav>
           </div>
         )}
 
         {/* Empty State */}
         {filteredAgents.length === 0 && (
-          <div className="bg-white rounded-3xl p-12 text-center border border-blue-100 shadow-xs">
-            <Cpu className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-            <p className="text-sm text-slate-600 font-bold">未找到符合条件的设备智能体</p>
-            <p className="text-xs text-slate-400 mt-1">请尝试切换分类选项或更改搜索关键词</p>
+          <div className="apple-empty-state px-5 py-16 text-center sm:py-20">
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#f5f5f7] text-[#6e6e73]">
+              <Cpu className="h-7 w-7" aria-hidden="true" />
+            </div>
+            <h2 className="text-xl font-semibold tracking-tight text-[#1d1d1f]">未找到符合条件的设备智能体</h2>
+            <p className="apple-muted mt-2 text-sm">请尝试切换分类选项或更改搜索关键词</p>
             <button
+              type="button"
               onClick={() => {
                 setSourceType('all');
                 setSelectedIndustry('全部');
                 setSearchQuery('');
               }}
-              className="mt-4 px-4 py-1.5 bg-blue-50 text-blue-600 text-xs font-semibold rounded-xl hover:bg-blue-100 border border-blue-200 transition-colors"
+              className="apple-button-secondary mt-6"
             >
               重置所有搜索选项
             </button>

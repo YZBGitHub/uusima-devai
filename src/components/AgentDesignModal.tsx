@@ -908,7 +908,7 @@ export default function AgentDesignModal({
                   <button
                     type="button"
                     onClick={() => handleAddChildNode(node.id, 'category')}
-                    className="px-2 py-1 rounded-lg bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 text-[11px] font-medium flex items-center gap-1"
+                    className="apple-control px-2 py-1 rounded-lg bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 text-[11px] font-medium flex items-center gap-1"
                     title="添加子分类（支持多级）"
                   >
                     <FolderPlus className="w-3 h-3" />
@@ -917,7 +917,7 @@ export default function AgentDesignModal({
                   <button
                     type="button"
                     onClick={() => handleAddChildNode(node.id, 'command')}
-                    className="px-2 py-1 rounded-lg bg-slate-50 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 border border-slate-200 text-[11px] font-medium flex items-center gap-1"
+                    className="apple-control px-2 py-1 rounded-lg bg-slate-50 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 border border-slate-200 text-[11px] font-medium flex items-center gap-1"
                     title="添加子指令"
                   >
                     <Plus className="w-3 h-3" />
@@ -929,7 +929,7 @@ export default function AgentDesignModal({
                   type="button"
                   onClick={() => handleToggleDefaultCmd(node.id)}
                   className={cn(
-                    'px-2 py-1 rounded-lg border text-[11px] font-medium transition-colors flex items-center gap-1',
+                    'apple-control px-2 py-1 rounded-lg border text-[11px] font-medium transition-colors flex items-center gap-1',
                     node.isDefault
                       ? 'bg-amber-50 border-amber-200 text-amber-700'
                       : 'bg-white border-slate-200 text-slate-500 hover:text-amber-600'
@@ -1067,8 +1067,8 @@ export default function AgentDesignModal({
     : `${baseDisplayName}智能体配置`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/50 backdrop-blur-xs">
-      <div className="bg-white rounded-3xl w-[95vw] max-w-[1380px] h-[92vh] max-h-[900px] shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+    <div className="apple-scrim fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/50 backdrop-blur-xs">
+      <div role="dialog" aria-label={modalHeaderTitle} className="apple-dialog bg-white rounded-3xl w-[95vw] max-w-[1380px] h-[92vh] max-h-[900px] shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
         {/* Top Modal Header (Light Theme & Simplified Title) */}
         <div className="px-6 py-4 bg-slate-50/90 border-b border-slate-200 flex items-center justify-between gap-4 shrink-0">
           <h3 className="font-bold text-base text-slate-900 truncate">
@@ -1078,7 +1078,7 @@ export default function AgentDesignModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:text-slate-800 transition-colors shrink-0"
+            className="apple-close-button w-8 h-8 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:text-slate-800 transition-colors shrink-0"
             title="关闭"
           >
             <X className="w-4 h-4" />
@@ -1142,7 +1142,7 @@ export default function AgentDesignModal({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="1~50字符，例如：工业网关协议排错智能体"
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                      className="apple-field w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                     />
                   </div>
 
@@ -1159,7 +1159,7 @@ export default function AgentDesignModal({
                       value={hardwareModel}
                       onChange={(e) => setHardwareModel(e.target.value)}
                       placeholder="1~50字符，例如：ADVANTECH-ECU1251"
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                      className="apple-field w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                     />
                   </div>
                 </div>
@@ -1177,7 +1177,7 @@ export default function AgentDesignModal({
                     value={desc}
                     onChange={(e) => setDesc(e.target.value)}
                     placeholder="选填，最多200字，简述该硬件智能体的教学应用与排错场景..."
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none"
+                    className="apple-textarea w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none"
                   />
                 </div>
 
@@ -1198,7 +1198,7 @@ export default function AgentDesignModal({
                       <button
                         type="button"
                         onClick={onOpenKnowledgeManager}
-                        className="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold text-xs flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                        className="apple-control px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold text-xs flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
                       >
                         <Database className="w-3.5 h-3.5" />
                         <span>知识库管理</span>
@@ -1245,7 +1245,7 @@ export default function AgentDesignModal({
                         <button
                           type="button"
                           onClick={onOpenKnowledgeManager}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors"
+                          className="apple-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>立即新增知识库</span>
@@ -1273,7 +1273,7 @@ export default function AgentDesignModal({
                   <button
                     type="button"
                     onClick={() => coverFileInputRef.current?.click()}
-                    className="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-semibold flex items-center gap-1.5"
+                    className="apple-control px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-semibold flex items-center gap-1.5"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>上传本地图片</span>
@@ -1296,7 +1296,7 @@ export default function AgentDesignModal({
                     value={coverImage}
                     onChange={(e) => setCoverImage(e.target.value)}
                     placeholder="/assets/agents/ecu-1251.png"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono text-[11px] text-slate-700"
+                    className="apple-field w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono text-[11px] text-slate-700"
                   />
                 </div>
               </div>
@@ -1318,7 +1318,7 @@ export default function AgentDesignModal({
                   <button
                     type="button"
                     onClick={() => handleAddConnectionField()}
-                    className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold flex items-center gap-1.5 shadow-xs whitespace-nowrap shrink-0"
+                    className="apple-primary px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold flex items-center gap-1.5 shadow-xs whitespace-nowrap shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>新增表单项</span>
@@ -1340,7 +1340,7 @@ export default function AgentDesignModal({
                       key={preset.key}
                       type="button"
                       onClick={() => handleAddConnectionField(preset)}
-                      className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 text-[11px] font-medium transition-colors"
+                      className="apple-control px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 text-[11px] font-medium transition-colors"
                     >
                       + {preset.name}
                     </button>
@@ -1370,7 +1370,7 @@ export default function AgentDesignModal({
                               value={field.name}
                               onChange={(e) => handleUpdateConnectionField(field.id, { name: e.target.value })}
                               placeholder="如：IP地址、登录账号"
-                              className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                              className="apple-field w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                             />
                           </div>
 
@@ -1389,10 +1389,10 @@ export default function AgentDesignModal({
                               placeholder="如：ip, baudRate"
                               title="每个输入框的唯一英文标识（字母开头，可含字母/数字/_/-）"
                               className={cn(
-                                'w-full px-3 py-1.5 bg-white border rounded-xl font-mono text-xs focus:outline-none focus:ring-2',
+                                'apple-field w-full px-3 py-1.5 bg-white border rounded-xl font-mono text-xs focus:outline-none focus:ring-2',
                                 keyError
-                                  ? 'border-rose-400 text-rose-700 focus:ring-rose-500/20'
-                                  : 'border-slate-200 text-slate-800 focus:ring-blue-500/20 focus:border-blue-500'
+                                  ? 'apple-field border-rose-400 text-rose-700 focus:ring-rose-500/20'
+                                  : 'apple-field border-slate-200 text-slate-800 focus:ring-blue-500/20 focus:border-blue-500'
                               )}
                             />
                           </div>
@@ -1412,7 +1412,7 @@ export default function AgentDesignModal({
                                       : field.options,
                                 })
                               }
-                              className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                              className="apple-field w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                             >
                               <option value="input">输入框</option>
                               <option value="select">下拉框</option>
@@ -1480,7 +1480,7 @@ export default function AgentDesignModal({
                                       inputMode: e.target.value as 'text' | 'password' | 'number',
                                     })
                                   }
-                                  className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl"
+                                  className="apple-field w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl"
                                 >
                                   <option value="text">普通文本</option>
                                   <option value="password">密码掩码</option>
@@ -1496,7 +1496,7 @@ export default function AgentDesignModal({
                                     handleUpdateConnectionField(field.id, { placeholder: e.target.value })
                                   }
                                   placeholder="例如：请输入设备 IP"
-                                  className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl"
+                                  className="apple-field w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl"
                                 />
                               </div>
                             </>
@@ -1517,7 +1517,7 @@ export default function AgentDesignModal({
                                   })
                                 }
                                 placeholder="例如：9600, 19200, 115200"
-                                className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl font-mono"
+                                className="apple-field w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl font-mono"
                               />
                             </div>
                           )}
@@ -1528,7 +1528,7 @@ export default function AgentDesignModal({
                                 id={`connection-default-${field.id}`}
                                 value={field.defaultValue || ''}
                                 onChange={(event) => handleUpdateConnectionField(field.id, { defaultValue: event.target.value })}
-                                className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl"
+                                className="apple-field w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl"
                               >
                                 <option value="">未指定</option>
                                 {(field.options || []).map((option) => <option key={option} value={option}>{option}</option>)}
@@ -1540,7 +1540,7 @@ export default function AgentDesignModal({
                                 value={field.defaultValue || ''}
                                 onChange={(event) => handleUpdateConnectionField(field.id, { defaultValue: event.target.value })}
                                 placeholder="未指定"
-                                className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl"
+                                className="apple-field w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl"
                               />
                             )}
                           </div>
@@ -1590,7 +1590,7 @@ export default function AgentDesignModal({
                             name={f.key || f.id}
                             value={f.defaultValue || f.options?.[0] || ''}
                             disabled
-                            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-[11px] text-slate-700"
+                            className="apple-field w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-[11px] text-slate-700"
                           >
                             {(f.options && f.options.length > 0 ? f.options : ['默认选项']).map((opt) => (
                               <option key={opt} value={opt}>{opt}</option>
@@ -1603,7 +1603,7 @@ export default function AgentDesignModal({
                             value={f.defaultValue || ''}
                             readOnly
                             placeholder={f.placeholder || `请输入${f.name}`}
-                            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-[11px] text-slate-700"
+                            className="apple-field w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-[11px] text-slate-700"
                           />
                         )}
                       </div>
@@ -1611,7 +1611,7 @@ export default function AgentDesignModal({
 
                     <button
                       type="button"
-                      className="w-full py-2 bg-blue-600 text-white rounded-xl font-semibold text-xs mt-2 opacity-90 cursor-default"
+                      className="apple-primary w-full py-2 bg-blue-600 text-white rounded-xl font-semibold text-xs mt-2 opacity-90 cursor-default"
                     >
                       建立设备连接
                     </button>
@@ -1639,7 +1639,7 @@ export default function AgentDesignModal({
                     <button
                       type="button"
                       onClick={handleAddRootCategory}
-                      className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl font-semibold flex items-center gap-1"
+                      className="apple-control px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl font-semibold flex items-center gap-1"
                     >
                       <FolderPlus className="w-3.5 h-3.5" />
                       <span>新增一级分类</span>
@@ -1647,7 +1647,7 @@ export default function AgentDesignModal({
                     <button
                       type="button"
                       onClick={handleAddRootDefaultCommand}
-                      className="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-xl font-semibold flex items-center gap-1"
+                      className="apple-control px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-xl font-semibold flex items-center gap-1"
                     >
                       <Star className="w-3.5 h-3.5" />
                       <span>新增默认指令</span>
@@ -1697,7 +1697,7 @@ export default function AgentDesignModal({
                         required
                         value={editingCmdNode.label}
                         onChange={(e) => handleCommandLabelChange(e.target.value)}
-                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl"
+                        className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl"
                       />
                     </div>
 
@@ -1725,7 +1725,7 @@ export default function AgentDesignModal({
                             value={editingCmdNode.prompt || ''}
                             onChange={(e) => setEditingCmdNode({ ...editingCmdNode, prompt: e.target.value })}
                             placeholder={editingCmdNode.label}
-                            className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl resize-none"
+                            className="apple-textarea w-full px-3 py-2 bg-white border border-slate-200 rounded-xl resize-none"
                           />
                         </div>
                       </>
@@ -1735,13 +1735,13 @@ export default function AgentDesignModal({
                       <button
                         type="button"
                         onClick={() => setEditingCmdNode(null)}
-                        className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600"
+                        className="apple-control px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600"
                       >
                         取消
                       </button>
                       <button
                         type="submit"
-                        className="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold"
+                        className="apple-primary px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold"
                       >
                         应用修改
                       </button>
@@ -1828,12 +1828,12 @@ export default function AgentDesignModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 text-xs font-medium"
+              className="apple-control px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 text-xs font-medium"
             >
               取消
             </button>
             {currentStep > 0 && (
-              <button type="button" onClick={() => navigateToStep(currentStep - 1)} className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100">
+              <button type="button" onClick={() => navigateToStep(currentStep - 1)} className="apple-control flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100">
                 <ChevronLeft className="h-3.5 w-3.5" />上一步
               </button>
             )}
@@ -1842,7 +1842,7 @@ export default function AgentDesignModal({
               onClick={activeTab === 'preview' ? handleConfirmSaveAll : () => navigateToStep(currentStep + 1)}
               disabled={(activeTab === 'tools' || activeTab === 'preview') && hasPendingTools}
               title={(activeTab === 'tools' || activeTab === 'preview') && hasPendingTools ? '请先确认应用或取消工具建议' : undefined}
-              className="flex items-center gap-1.5 px-6 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40 text-white text-xs font-bold shadow-sm transition-colors"
+              className="apple-primary flex items-center gap-1.5 px-6 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40 text-white text-xs font-bold shadow-sm transition-colors"
             >
               {activeTab === 'preview'
                 ? <><Check className="h-3.5 w-3.5" />完成修改</>

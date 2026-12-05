@@ -273,9 +273,9 @@ export default function AgentKnowledgeModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-5 bg-slate-900/50 backdrop-blur-xs">
+    <div className="apple-scrim fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-5 bg-slate-900/50 backdrop-blur-xs">
       {/* ================= 截图1：知识库管理主列表弹窗 ================= */}
-      <div className="bg-white rounded-3xl w-[94vw] max-w-6xl max-h-[86vh] shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+      <div role="dialog" aria-label={`知识库管理 · ${agentName}`} className="apple-dialog bg-white rounded-3xl w-[94vw] max-w-6xl max-h-[86vh] shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
         {/* 弹窗头部 */}
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -289,7 +289,7 @@ export default function AgentKnowledgeModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-xl hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors"
+            className="apple-close-button w-8 h-8 rounded-xl hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors"
             title="关闭"
           >
             <X className="w-4 h-4" />
@@ -305,14 +305,14 @@ export default function AgentKnowledgeModal({
               value={kbSearch}
               onChange={(e) => setKbSearch(e.target.value)}
               placeholder="输入名称或描述查找知识库..."
-              className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+              className="apple-field w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
             />
           </div>
 
           <button
             type="button"
             onClick={handleOpenCreateKb}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-colors shrink-0 self-end sm:self-auto"
+            className="apple-primary px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-colors shrink-0 self-end sm:self-auto"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>新增知识库</span>
@@ -321,8 +321,8 @@ export default function AgentKnowledgeModal({
 
         {/* 知识库列表表格 (对齐截图1) */}
         <div className="px-6 pb-6 flex-1 min-h-0 overflow-y-auto">
-          <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
-            <table className="w-full text-left text-xs">
+          <div className="apple-panel bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+            <table className="apple-table w-full text-left text-xs">
               <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-600 font-semibold">
                 <tr>
                   <th className="py-3.5 px-5">知识库名称与简介</th>
@@ -403,8 +403,8 @@ export default function AgentKnowledgeModal({
 
       {/* ================= 截图2：新增 / 编辑知识库弹窗 ================= */}
       {kbFormOpen && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl border border-slate-200 space-y-5">
+        <div className="apple-scrim fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+          <div className="apple-dialog bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl border border-slate-200 space-y-5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
               <h4 className="font-bold text-slate-900 text-base">
                 {editingKb ? '编辑知识库' : '新增知识库'}
@@ -430,7 +430,7 @@ export default function AgentKnowledgeModal({
                   value={kbFormName}
                   onChange={(e) => setKbFormName(e.target.value)}
                   placeholder="必填，1~60字符，如：智能制造与工业互联网知识库"
-                  className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="apple-field w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                 />
               </div>
 
@@ -444,7 +444,7 @@ export default function AgentKnowledgeModal({
                   value={kbFormDesc}
                   onChange={(e) => setKbFormDesc(e.target.value)}
                   placeholder="选填，最多200字，请输入该知识库收录的教学资料范围..."
-                  className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none"
+                  className="apple-textarea w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none"
                 />
               </div>
 
@@ -465,7 +465,7 @@ export default function AgentKnowledgeModal({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-xs shadow-xs transition-colors"
+                  className="apple-primary px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-xs shadow-xs transition-colors"
                 >
                   确定
                 </button>
@@ -483,8 +483,8 @@ export default function AgentKnowledgeModal({
         });
 
         return (
-          <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5 bg-slate-900/45 backdrop-blur-xs">
-            <div className="bg-white rounded-3xl w-[92vw] max-w-4xl max-h-[86vh] shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+          <div className="apple-scrim fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5 bg-slate-900/45 backdrop-blur-xs">
+            <div className="apple-dialog bg-white rounded-3xl w-[92vw] max-w-4xl max-h-[86vh] shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
               {/* 顶部标题区 (对齐截图3) */}
               <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0">
                 <div className="flex items-center gap-3 min-w-0">
@@ -524,7 +524,7 @@ export default function AgentKnowledgeModal({
                     value={docSearch}
                     onChange={(e) => setDocSearch(e.target.value)}
                     placeholder="搜索文档名称..."
-                    className="w-full pl-9 pr-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="apple-field w-full pl-9 pr-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                   />
                 </div>
 
@@ -542,7 +542,7 @@ export default function AgentKnowledgeModal({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-colors shrink-0 self-end sm:self-auto"
+                  className="apple-primary px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-colors shrink-0 self-end sm:self-auto"
                 >
                   <Upload className="w-3.5 h-3.5" />
                   <span>上传新文件</span>
@@ -591,8 +591,8 @@ export default function AgentKnowledgeModal({
 
               {/* 文档表格 */}
               <div className="px-6 flex-1 min-h-0 overflow-y-auto pb-4">
-                <div className="rounded-2xl border border-slate-200/90 overflow-hidden bg-white">
-                  <table className="w-full text-left text-xs">
+                <div className="apple-panel rounded-2xl border border-slate-200/90 overflow-hidden bg-white">
+                  <table className="apple-table w-full text-left text-xs">
                     <thead className="bg-slate-50/90 border-b border-slate-200/80 text-slate-600 font-semibold">
                       <tr>
                         <th className="py-3 px-4">文档名称</th>
@@ -678,7 +678,7 @@ export default function AgentKnowledgeModal({
                 <button
                   type="button"
                   onClick={() => setConfiguringKbId(null)}
-                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs transition-colors"
+                  className="apple-primary px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs transition-colors"
                 >
                   完成
                 </button>
@@ -690,8 +690,8 @@ export default function AgentKnowledgeModal({
 
       {/* 删除确认弹窗 */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl border border-slate-200 space-y-4">
+        <div className="apple-scrim fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+          <div className="apple-dialog bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl border border-slate-200 space-y-4">
             <h4 className="font-bold text-slate-900 text-sm">
               {deleteTarget.type === 'kb' ? '确认删除知识库' : '确认删除文档'}
             </h4>
@@ -704,7 +704,7 @@ export default function AgentKnowledgeModal({
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                className="apple-control px-4 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50"
               >
                 取消
               </button>

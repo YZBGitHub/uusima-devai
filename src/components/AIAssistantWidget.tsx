@@ -207,7 +207,7 @@ export default function AIAssistantWidget() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth' });
   };
 
   useEffect(() => {
@@ -608,7 +608,7 @@ export default function AIAssistantWidget() {
               if (mode !== 'general') setMode('general');
               setDockSide('right');
             }}
-            className="p-1.5 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+            className="apple-close-button p-1.5 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
             title="关闭"
           >
             <X className="w-4 h-4" />
@@ -627,7 +627,7 @@ export default function AIAssistantWidget() {
             key={idx}
             type="button"
             onClick={() => submitQuery(chip.q)}
-            className="text-[11px] px-2.5 py-1 rounded-full bg-white text-slate-700 hover:text-indigo-700 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 shrink-0 transition-colors whitespace-nowrap font-medium"
+            className="apple-control text-[11px] px-2.5 py-1 rounded-full bg-white text-slate-700 hover:text-indigo-700 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 shrink-0 transition-colors whitespace-nowrap font-medium"
           >
             {chip.label}
           </button>
@@ -657,7 +657,7 @@ export default function AIAssistantWidget() {
                 {msg.content}
               </div>
             ) : (
-              <div className="bg-white border border-slate-200/90 rounded-2xl rounded-tl-xs p-3.5 text-xs shadow-xs text-slate-800 space-y-2.5 w-full">
+              <div className="apple-panel bg-white border border-slate-200/90 rounded-2xl rounded-tl-xs p-3.5 text-xs shadow-xs text-slate-800 space-y-2.5 w-full">
                 <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
                   <div className="flex items-center gap-1.5 text-indigo-700 font-bold">
                     <Cpu className="w-3.5 h-3.5 text-indigo-600" />
@@ -718,7 +718,7 @@ export default function AIAssistantWidget() {
                             'replace'
                           )
                         }
-                        className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-[11px] flex items-center gap-1 transition-colors"
+                        className="apple-primary px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-[11px] flex items-center gap-1 transition-colors"
                       >
                         <Check className="w-3.5 h-3.5" />
                         <span>
@@ -737,7 +737,7 @@ export default function AIAssistantWidget() {
                             'append'
                           )
                         }
-                        className="px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold text-[11px] flex items-center gap-1 transition-colors"
+                        className="apple-control px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold text-[11px] flex items-center gap-1 transition-colors"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>
@@ -777,7 +777,7 @@ export default function AIAssistantWidget() {
                       <button
                         type="button"
                         onClick={() => handleConfirmCreateAgent(msg.id, msg.generatedAgent!, true)}
-                        className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-[11px] flex items-center gap-1.5 transition-colors shadow-2xs"
+                        className="apple-primary px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-[11px] flex items-center gap-1.5 transition-colors shadow-2xs"
                       >
                         <span>确认创建并进入设计</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -785,7 +785,7 @@ export default function AIAssistantWidget() {
                       <button
                         type="button"
                         onClick={() => handleConfirmCreateAgent(msg.id, msg.generatedAgent!, false)}
-                        className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-[11px] flex items-center gap-1 transition-colors"
+                        className="apple-control px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-[11px] flex items-center gap-1 transition-colors"
                       >
                         <Check className="w-3.5 h-3.5 text-emerald-600" />
                         <span>直接创建到列表</span>
@@ -847,7 +847,7 @@ export default function AIAssistantWidget() {
         ))}
 
         {isTyping && (
-          <div className="flex items-center gap-2 p-3 bg-white rounded-2xl border border-slate-200/80 text-xs text-slate-500 w-fit shadow-xs">
+          <div className="apple-panel flex items-center gap-2 p-3 bg-white rounded-2xl border border-slate-200/80 text-xs text-slate-500 w-fit shadow-xs">
             <RefreshCw className="w-3.5 h-3.5 animate-spin text-indigo-600" />
             <span>
               {mode === 'mcp_config'
@@ -876,12 +876,12 @@ export default function AIAssistantWidget() {
                   ? '输入硬件型号、协议类型与功能场景（如：MQTT 温湿度监控）...'
                   : '输入硬件问题、寄存器、波特率或排错指令...'
             }
-            className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
+            className="apple-field flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
           />
           <button
             type="submit"
             disabled={!inputValue.trim()}
-            className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-1.5 shadow-xs shrink-0"
+            className="apple-primary px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-1.5 shadow-xs shrink-0"
           >
             <Send className="w-3.5 h-3.5" />
             <span>发送</span>
@@ -897,8 +897,8 @@ export default function AIAssistantWidget() {
       {!(isOpen && dockSide === 'left') && (
         <div className="fixed bottom-6 right-6 z-40">
           <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => {
               if (!isOpen) {
                 setMode('general');
@@ -910,12 +910,13 @@ export default function AIAssistantWidget() {
               }
             }}
             className={cn(
-              'relative flex items-center gap-2.5 px-4 py-3 rounded-full text-white shadow-xl transition-all duration-200 font-medium text-xs sm:text-sm',
+              'apple-assistant-trigger relative flex items-center gap-2.5 px-4 py-3 rounded-full text-white shadow-xl transition-all duration-200 font-medium text-xs sm:text-sm',
               isOpen
                 ? 'bg-slate-900 shadow-slate-900/30'
                 : 'bg-gradient-to-r from-purple-600 via-indigo-600 to-violet-600 shadow-purple-600/30 hover:shadow-purple-600/40 ring-2 ring-white/80'
             )}
             title="AI 硬件智能助手"
+            aria-expanded={isOpen}
           >
             <div className="relative flex items-center justify-center">
               {isOpen ? (
@@ -936,13 +937,13 @@ export default function AIAssistantWidget() {
       <AnimatePresence>
         {isOpen &&
           (isCentered ? (
-            <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-sm">
+            <div className="apple-scrim fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-sm">
               <motion.div
                 initial={{ opacity: 0, scale: 0.92, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.92, y: 20 }}
-                transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-                className="w-full max-w-3xl h-[680px] max-h-[88vh] bg-white rounded-3xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden"
+                transition={{ type: 'spring', bounce: 0, duration: 0.3 }}
+                className="apple-dialog w-full max-w-3xl h-[680px] max-h-[88vh] bg-white rounded-3xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden"
               >
                 {renderChatContent()}
               </motion.div>
@@ -952,8 +953,8 @@ export default function AIAssistantWidget() {
               initial={{ opacity: 0, y: 24, x: -16, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
               exit={{ opacity: 0, y: 24, x: -16, scale: 0.94 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed bottom-5 left-5 z-[60] w-[92vw] sm:w-[440px] h-[560px] max-h-[82vh] bg-white rounded-3xl shadow-2xl border border-indigo-200 flex flex-col overflow-hidden"
+              transition={{ type: 'spring', bounce: 0, duration: 0.3 }}
+              className="apple-assistant-window apple-dialog fixed bottom-5 left-5 z-[60] w-[92vw] sm:w-[440px] h-[560px] max-h-[82vh] bg-white rounded-3xl shadow-2xl border border-indigo-200 flex flex-col overflow-hidden"
             >
               {renderChatContent()}
             </motion.div>
@@ -962,8 +963,8 @@ export default function AIAssistantWidget() {
               initial={{ opacity: 0, y: 30, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 30, scale: 0.94 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed bottom-22 right-4 sm:right-6 z-[60] w-[92vw] sm:w-[460px] h-[600px] max-h-[calc(100vh-7rem)] bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden"
+              transition={{ type: 'spring', bounce: 0, duration: 0.3 }}
+              className="apple-assistant-window apple-dialog fixed bottom-22 right-4 sm:right-6 z-[60] w-[92vw] sm:w-[460px] h-[600px] max-h-[calc(100vh-7rem)] bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden"
             >
               {renderChatContent()}
             </motion.div>

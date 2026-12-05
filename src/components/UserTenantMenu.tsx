@@ -233,11 +233,11 @@ export default function UserTenantMenu() {
 
         {/* Dropdown Popover Card (Reference: image_dc173e7f.png) */}
         {isOpen && (
-          <div className="absolute right-0 top-[calc(100%+10px)] w-[310px] sm:w-[324px] rounded-2xl bg-[#f8fafc] border border-slate-200/90 shadow-xl p-3.5 z-50">
+          <div className="apple-tenant-menu apple-popover absolute right-0 top-[calc(100%+10px)] w-[310px] sm:w-[324px] rounded-2xl bg-[#f8fafc] border border-slate-200/90 shadow-xl p-3.5 z-50">
             {viewMode === 'main' ? (
               <div className="space-y-2.5">
                 {/* Top Blue Gradient User Banner Card */}
-                <div className="rounded-xl bg-gradient-to-br from-[#62a7ff] via-[#458af9] to-[#2d72f2] text-white p-4 relative overflow-hidden shadow-xs">
+                <div className="apple-tenant-banner rounded-xl text-white p-4 relative overflow-hidden shadow-xs">
                   {/* Decorative 3D-style profile card SVG on right side */}
                   <svg
                     viewBox="0 0 120 96"
@@ -322,7 +322,7 @@ export default function UserTenantMenu() {
                   <button
                     type="button"
                     onClick={handleOpenSettings}
-                    className="w-full rounded-xl bg-white border border-slate-200/80 hover:border-blue-300 hover:bg-blue-50/40 px-3.5 py-2.5 flex items-center justify-between transition-colors"
+                    className="apple-control w-full rounded-xl bg-white border border-slate-200/80 hover:border-blue-300 hover:bg-blue-50/40 px-3.5 py-2.5 flex items-center justify-between transition-colors"
                   >
                     <span className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
                       <User className="w-4 h-4 text-sky-500" />
@@ -334,7 +334,7 @@ export default function UserTenantMenu() {
                   <button
                     type="button"
                     onClick={() => handleGoConsole('system')}
-                    className="w-full rounded-xl bg-white border border-slate-200/80 hover:border-blue-300 hover:bg-blue-50/40 px-3.5 py-2.5 flex items-center justify-between transition-colors"
+                    className="apple-control w-full rounded-xl bg-white border border-slate-200/80 hover:border-blue-300 hover:bg-blue-50/40 px-3.5 py-2.5 flex items-center justify-between transition-colors"
                   >
                     <span className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
                       <Settings className="w-4 h-4 text-blue-600" />
@@ -346,7 +346,7 @@ export default function UserTenantMenu() {
                   <button
                     type="button"
                     onClick={() => handleGoConsole('platform')}
-                    className="w-full rounded-xl bg-white border border-slate-200/80 hover:border-blue-300 hover:bg-blue-50/40 px-3.5 py-2.5 flex items-center justify-between transition-colors"
+                    className="apple-control w-full rounded-xl bg-white border border-slate-200/80 hover:border-blue-300 hover:bg-blue-50/40 px-3.5 py-2.5 flex items-center justify-between transition-colors"
                   >
                     <span className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
                       <Activity className="w-4 h-4 text-sky-500" />
@@ -358,7 +358,7 @@ export default function UserTenantMenu() {
                   <button
                     type="button"
                     onClick={handleLogoutClick}
-                    className="w-full rounded-xl bg-white border border-slate-200/80 hover:border-rose-200 hover:bg-rose-50/40 px-3.5 py-2.5 flex items-center justify-between transition-colors"
+                    className="apple-control w-full rounded-xl bg-white border border-slate-200/80 hover:border-rose-200 hover:bg-rose-50/40 px-3.5 py-2.5 flex items-center justify-between transition-colors"
                   >
                     <span className="flex items-center gap-2.5 text-sm font-medium text-rose-500">
                       <LogOut className="w-4 h-4 text-rose-500" />
@@ -374,7 +374,7 @@ export default function UserTenantMenu() {
                   <button
                     type="button"
                     onClick={() => setViewMode('tenant')}
-                    className="w-full rounded-xl bg-white border border-slate-200/80 hover:border-blue-300 px-3 py-2.5 flex items-center justify-between gap-2 transition-colors text-left"
+                    className="apple-control w-full rounded-xl bg-white border border-slate-200/80 hover:border-blue-300 px-3 py-2.5 flex items-center justify-between gap-2 transition-colors text-left"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span
@@ -425,7 +425,7 @@ export default function UserTenantMenu() {
                         type="button"
                         onClick={() => handleSelectTenant(tenant)}
                         className={cn(
-                          'w-full rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2.5 text-left transition-colors',
+                          'apple-control w-full rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2.5 text-left transition-colors',
                           isSelected
                             ? 'bg-blue-50/70 border-blue-300'
                             : 'bg-white border-slate-200/80 hover:border-blue-200 hover:bg-slate-50'
@@ -470,8 +470,8 @@ export default function UserTenantMenu() {
 
       {/* Personal Settings Modal */}
       {isSettingsOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full overflow-hidden">
+        <div className="apple-scrim fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+          <div className="apple-dialog bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <User className="w-4 h-4 text-blue-600" />
@@ -496,7 +496,7 @@ export default function UserTenantMenu() {
                   onChange={(e) =>
                     setSettingsForm({ ...settingsForm, name: e.target.value })
                   }
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900"
+                  className="apple-field w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900"
                 />
               </div>
 
@@ -508,7 +508,7 @@ export default function UserTenantMenu() {
                   onChange={(e) =>
                     setSettingsForm({ ...settingsForm, phone: e.target.value })
                   }
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900 tabular-nums"
+                  className="apple-field w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900 tabular-nums"
                 />
               </div>
 
@@ -518,7 +518,7 @@ export default function UserTenantMenu() {
                   type="text"
                   disabled
                   value={activeTenant.name}
-                  className="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-slate-500"
+                  className="apple-field w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-slate-500"
                 />
               </div>
 
@@ -526,13 +526,13 @@ export default function UserTenantMenu() {
                 <button
                   type="button"
                   onClick={() => setIsSettingsOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-medium"
+                  className="apple-control px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-medium"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold"
+                  className="apple-primary px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold"
                 >
                   保存设置
                 </button>
@@ -544,8 +544,8 @@ export default function UserTenantMenu() {
 
       {/* Logout Confirmation Modal */}
       {isLoggedOutNotice && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-sm w-full p-6 space-y-4">
+        <div className="apple-scrim fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+          <div className="apple-dialog bg-white rounded-2xl border border-slate-200 shadow-xl max-w-sm w-full p-6 space-y-4">
             <div className="flex items-center gap-2.5 text-slate-900">
               <div className="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                 <LogOut className="w-4 h-4" />
@@ -564,7 +564,7 @@ export default function UserTenantMenu() {
               <button
                 type="button"
                 onClick={() => setIsLoggedOutNotice(false)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                className="apple-control px-4 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50"
               >
                 取消
               </button>

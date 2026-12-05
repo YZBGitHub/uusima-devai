@@ -690,9 +690,9 @@ export default function PlatformSystemToolsPanel({
   return (
     <div className="space-y-4">
       {/* Header Card */}
-      <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="apple-section-header apple-panel bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h3 className="font-extrabold text-slate-900 text-base flex items-center gap-2 flex-wrap">
+          <h3 className="font-semibold text-slate-900 text-base flex items-center gap-2 flex-wrap">
             <Wrench className="w-4 h-4 text-indigo-600" />
             <span>平台运营 · 系统工具</span>
           </h3>
@@ -728,7 +728,7 @@ export default function PlatformSystemToolsPanel({
           <button
             type="button"
             onClick={startAddTool}
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap"
+            className="apple-primary px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>手动新增</span>
@@ -737,7 +737,7 @@ export default function PlatformSystemToolsPanel({
           <button
             type="button"
             onClick={handleAiOneClickGenerate}
-            className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-purple-500/20 transition-all hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap"
+            className="apple-primary px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-purple-500/20 transition-all hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>AI 生成</span>
@@ -746,7 +746,7 @@ export default function PlatformSystemToolsPanel({
       </div>
 
       {/* Search, Filter & Batch Action Bar */}
-      <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs space-y-2.5 text-xs">
+      <div className="apple-panel bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs space-y-2.5 text-xs">
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
             {/* Search */}
@@ -760,7 +760,7 @@ export default function PlatformSystemToolsPanel({
                   setPage(1);
                 }}
                 placeholder="搜索工具名称、地址、备注..."
-                className="w-full h-8 pl-8 pr-6 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-500"
+                className="apple-field w-full h-8 pl-8 pr-6 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-500"
               />
               {searchQuery && (
                 <button
@@ -783,7 +783,7 @@ export default function PlatformSystemToolsPanel({
                 setProtocolFilter(e.target.value);
                 setPage(1);
               }}
-              className="h-8 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-700 focus:bg-white focus:outline-none focus:border-indigo-500"
+              className="apple-field h-8 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-700 focus:bg-white focus:outline-none focus:border-indigo-500"
             >
               <option value="all">全部协议</option>
               {availableProtocolFilters.map((protoOpt) => (
@@ -800,7 +800,7 @@ export default function PlatformSystemToolsPanel({
                 setTypeFilter(e.target.value as 'all' | McpToolType);
                 setPage(1);
               }}
-              className="h-8 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:bg-white focus:outline-none focus:border-indigo-500"
+              className="apple-field h-8 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:bg-white focus:outline-none focus:border-indigo-500"
             >
               <option value="all">全部类型</option>
               <option value="系统内置">系统内置</option>
@@ -814,7 +814,7 @@ export default function PlatformSystemToolsPanel({
                 setStatusFilter(e.target.value as 'all' | 'enabled' | 'disabled');
                 setPage(1);
               }}
-              className="h-8 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:bg-white focus:outline-none focus:border-indigo-500"
+              className="apple-field h-8 px-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:bg-white focus:outline-none focus:border-indigo-500"
             >
               <option value="all">全部状态</option>
               <option value="enabled">已启用</option>
@@ -856,7 +856,7 @@ export default function PlatformSystemToolsPanel({
               type="button"
               disabled={selectedToolIds.length === 0}
               onClick={() => handleBatchToggleEnabled(true)}
-              className="h-8 px-2.5 rounded-xl bg-white hover:bg-emerald-50 disabled:bg-slate-100 disabled:text-slate-400 text-emerald-700 border border-slate-200 hover:border-emerald-200 font-medium transition-colors whitespace-nowrap shrink-0"
+              className="apple-control h-8 px-2.5 rounded-xl bg-white hover:bg-emerald-50 disabled:bg-slate-100 disabled:text-slate-400 text-emerald-700 border border-slate-200 hover:border-emerald-200 font-medium transition-colors whitespace-nowrap shrink-0"
             >
               批量启用
             </button>
@@ -865,7 +865,7 @@ export default function PlatformSystemToolsPanel({
               type="button"
               disabled={selectedToolIds.length === 0}
               onClick={() => handleBatchToggleEnabled(false)}
-              className="h-8 px-2.5 rounded-xl bg-white hover:bg-amber-50 disabled:bg-slate-100 disabled:text-slate-400 text-amber-700 border border-slate-200 hover:border-amber-200 font-medium transition-colors whitespace-nowrap shrink-0"
+              className="apple-control h-8 px-2.5 rounded-xl bg-white hover:bg-amber-50 disabled:bg-slate-100 disabled:text-slate-400 text-amber-700 border border-slate-200 hover:border-amber-200 font-medium transition-colors whitespace-nowrap shrink-0"
             >
               批量停用
             </button>
@@ -874,7 +874,7 @@ export default function PlatformSystemToolsPanel({
               type="button"
               disabled={selectedToolIds.length === 0}
               onClick={handleBatchDeleteTools}
-              className="h-8 px-2.5 rounded-xl bg-white hover:bg-rose-50 disabled:bg-slate-100 disabled:text-slate-400 text-rose-600 border border-slate-200 hover:border-rose-200 font-medium transition-colors whitespace-nowrap shrink-0"
+              className="apple-control h-8 px-2.5 rounded-xl bg-white hover:bg-rose-50 disabled:bg-slate-100 disabled:text-slate-400 text-rose-600 border border-slate-200 hover:border-rose-200 font-medium transition-colors whitespace-nowrap shrink-0"
             >
               批量删除
             </button>
@@ -890,7 +890,7 @@ export default function PlatformSystemToolsPanel({
             <button
               type="button"
               onClick={() => setAiFileStatus(null)}
-              className="text-emerald-600 hover:text-emerald-800 shrink-0"
+              className="apple-close-button text-emerald-600 hover:text-emerald-800 shrink-0"
               title="关闭提示"
             >
               <X className="w-3.5 h-3.5" />
@@ -900,9 +900,9 @@ export default function PlatformSystemToolsPanel({
       </div>
 
       {/* Paginated System MCP Tools Table */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs">
+      <div className="apple-panel bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-700">
+          <table className="apple-table w-full text-left text-xs text-slate-700">
             <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold">
               <tr>
                 <th className="p-3.5 pl-4 w-10 text-center">
@@ -1015,7 +1015,7 @@ export default function PlatformSystemToolsPanel({
                         <button
                           type="button"
                           onClick={() => startEditTool(tool)}
-                          className="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 font-medium transition-colors whitespace-nowrap"
+                          className="apple-control px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 font-medium transition-colors whitespace-nowrap"
                         >
                           编辑
                         </button>
@@ -1023,7 +1023,7 @@ export default function PlatformSystemToolsPanel({
                           type="button"
                           onClick={() => toggleToolEnabled(tool)}
                           className={cn(
-                            'px-2.5 py-1 rounded-lg border font-medium transition-colors whitespace-nowrap',
+                            'apple-control px-2.5 py-1 rounded-lg border font-medium transition-colors whitespace-nowrap',
                             isEnabled
                               ? 'bg-amber-50/70 hover:bg-amber-100 text-amber-700 border-amber-200'
                               : 'bg-emerald-50/70 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
@@ -1034,7 +1034,7 @@ export default function PlatformSystemToolsPanel({
                         <button
                           type="button"
                           onClick={() => handleDeleteTool(tool)}
-                          className="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-rose-50 text-rose-600 border border-slate-200 hover:border-rose-200 font-medium transition-colors whitespace-nowrap"
+                          className="apple-control px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-rose-50 text-rose-600 border border-slate-200 hover:border-rose-200 font-medium transition-colors whitespace-nowrap"
                         >
                           删除
                         </button>
@@ -1093,7 +1093,7 @@ export default function PlatformSystemToolsPanel({
                     setPageSize(Number(e.target.value));
                     setPage(1);
                   }}
-                  className="px-2 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-medium"
+                  className="apple-field px-2 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-medium"
                 >
                   <option value={5}>5 条</option>
                   <option value={10}>10 条</option>
@@ -1107,7 +1107,7 @@ export default function PlatformSystemToolsPanel({
                 type="button"
                 disabled={safePage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
+                className="apple-control inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span>上一页</span>
@@ -1121,7 +1121,7 @@ export default function PlatformSystemToolsPanel({
                   className={cn(
                     'w-7 h-7 rounded-lg text-xs font-semibold tabular-nums transition-colors',
                     safePage === pageNum
-                      ? 'bg-indigo-600 text-white shadow-2xs'
+                      ? 'apple-primary bg-indigo-600 text-white shadow-2xs'
                       : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
                   )}
                 >
@@ -1133,7 +1133,7 @@ export default function PlatformSystemToolsPanel({
                 type="button"
                 disabled={safePage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
+                className="apple-control inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
               >
                 <span>下一页</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -1160,10 +1160,10 @@ export default function PlatformSystemToolsPanel({
 
       {/* Sub-modal: 批量设置系统工具 */}
       {batchModalOpen && (
-        <div className="fixed inset-0 z-[65] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div className="apple-scrim fixed inset-0 z-[65] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
           <form
             onSubmit={handleApplyBatchSettings}
-            className="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200 overflow-hidden text-xs"
+            className="apple-dialog bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200 overflow-hidden text-xs"
           >
             <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -1202,7 +1202,7 @@ export default function PlatformSystemToolsPanel({
                     onChange={(e) =>
                       setBatchEnabledAction(e.target.value as 'keep' | 'enable' | 'disable')
                     }
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl"
+                    className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl"
                   >
                     <option value="keep">保持不变</option>
                     <option value="enable">启用</option>
@@ -1215,7 +1215,7 @@ export default function PlatformSystemToolsPanel({
                   <select
                     value={batchProtocolAction}
                     onChange={(e) => setBatchProtocolAction(e.target.value)}
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono"
+                    className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono"
                   >
                     <option value="keep">保持不变</option>
                     {MCP_PROTOCOL_OPTIONS.map((opt) => (
@@ -1232,7 +1232,7 @@ export default function PlatformSystemToolsPanel({
                 <select
                   value={batchTypeAction}
                   onChange={(e) => setBatchTypeAction(e.target.value as 'keep' | McpToolType)}
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl"
+                  className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl"
                 >
                   <option value="keep">保持不变</option>
                   <option value="系统内置">系统内置</option>
@@ -1247,7 +1247,7 @@ export default function PlatformSystemToolsPanel({
                   onChange={(e) =>
                     setBatchRemarkMode(e.target.value as 'keep' | 'replace' | 'append')
                   }
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl"
+                  className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl"
                 >
                   <option value="keep">保持不变</option>
                   <option value="replace">替换</option>
@@ -1259,7 +1259,7 @@ export default function PlatformSystemToolsPanel({
                     value={batchRemarkText}
                     onChange={(e) => setBatchRemarkText(e.target.value)}
                     placeholder="输入备注内容"
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl"
+                    className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl"
                   />
                 )}
               </div>
@@ -1269,13 +1269,13 @@ export default function PlatformSystemToolsPanel({
               <button
                 type="button"
                 onClick={() => setBatchModalOpen(false)}
-                className="px-4 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
+                className="apple-control px-4 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
               >
                 取消
               </button>
               <button
                 type="submit"
-                className="px-5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold"
+                className="apple-primary px-5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold"
               >
                 应用批量设置
               </button>

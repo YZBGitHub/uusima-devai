@@ -104,11 +104,11 @@ export default function DeviceConnectPreModal({
 
   return (
     <div
-      className="fixed inset-0 z-[75] flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-[2px]"
+      className="apple-scrim fixed inset-0 z-[75] flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-[2px]"
       onClick={onCancel}
     >
       <div
-        className="relative w-full max-w-[440px] rounded-2xl bg-white shadow-2xl border border-slate-200/80 overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+        className="apple-dialog relative w-full max-w-[440px] rounded-2xl bg-white shadow-2xl border border-slate-200/80 overflow-hidden animate-in fade-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top subtle periwinkle-blue gradient wash */}
@@ -119,7 +119,7 @@ export default function DeviceConnectPreModal({
           type="button"
           onClick={onCancel}
           aria-label="关闭"
-          className="absolute top-3.5 right-3.5 z-10 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200/50 transition-colors"
+          className="apple-close-button absolute top-3.5 right-3.5 z-10 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200/50 transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
@@ -174,7 +174,7 @@ export default function DeviceConnectPreModal({
                           onChange={(e) =>
                             setValues((prev) => ({ ...prev, [fieldKey]: e.target.value }))
                           }
-                          className="w-full h-9 pl-3 pr-8 rounded-lg border border-slate-200 bg-white text-[13px] text-slate-800 appearance-none focus:outline-none focus:border-[#1677ff] focus:ring-2 focus:ring-[#1677ff]/15 transition-all disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 disabled:opacity-100"
+                          className="apple-field w-full h-9 pl-3 pr-8 rounded-lg border border-slate-200 bg-white text-[13px] text-slate-800 appearance-none focus:outline-none focus:border-[#1677ff] focus:ring-2 focus:ring-[#1677ff]/15 transition-all disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 disabled:opacity-100"
                         >
                           {options.map((opt) => (
                             <option key={opt || '__empty__'} value={opt}>
@@ -197,7 +197,7 @@ export default function DeviceConnectPreModal({
                             setValues((prev) => ({ ...prev, [fieldKey]: e.target.value }))
                           }
                           placeholder={field.placeholder || ''}
-                          className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#1677ff] focus:ring-2 focus:ring-[#1677ff]/15 transition-all disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 disabled:opacity-100"
+                          className="apple-field w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#1677ff] focus:ring-2 focus:ring-[#1677ff]/15 transition-all disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 disabled:opacity-100"
                         />
                       </div>
                     )}
@@ -213,14 +213,14 @@ export default function DeviceConnectPreModal({
               <button
                 type="button"
                 onClick={onCancel}
-                className="h-9 px-4 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[13px] text-slate-700 transition-colors whitespace-nowrap"
+                className="apple-control h-9 px-4 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[13px] text-slate-700 transition-colors whitespace-nowrap"
               >
                 取 消
               </button>
               <button
                 type="button"
                 onClick={onSkipConnect}
-                className="h-9 px-4 rounded-lg bg-[#1677ff] hover:bg-blue-600 text-white text-[13px] font-medium shadow-xs transition-colors whitespace-nowrap"
+                className="apple-primary h-9 px-4 rounded-lg bg-[#1677ff] hover:bg-blue-600 text-white text-[13px] font-medium shadow-xs transition-colors whitespace-nowrap"
               >
                 暂不连接，直接进入对话
               </button>
@@ -243,13 +243,13 @@ export default function DeviceConnectPreModal({
                 <button
                   type="button"
                   onClick={onCancel}
-                  className="h-8 px-4 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[13px] text-slate-700 transition-colors whitespace-nowrap shrink-0"
+                  className="apple-control h-8 px-4 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[13px] text-slate-700 transition-colors whitespace-nowrap shrink-0"
                 >
                   取 消
                 </button>
                 <button
                   type="submit"
-                  className="h-8 px-4 rounded-lg bg-[#1677ff] hover:bg-blue-600 text-white text-[13px] font-medium shadow-xs transition-colors whitespace-nowrap shrink-0"
+                  className="apple-primary h-8 px-4 rounded-lg bg-[#1677ff] hover:bg-blue-600 text-white text-[13px] font-medium shadow-xs transition-colors whitespace-nowrap shrink-0"
                 >
                   {primaryLabel}
                 </button>

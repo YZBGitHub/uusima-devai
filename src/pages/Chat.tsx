@@ -155,20 +155,20 @@ function ChatWorkspace({ tenantId }: { tenantId: string }) {
   };
 
   return (
-    <div className="relative flex h-[calc(100dvh-4rem)] min-h-0 overflow-hidden bg-white">
+    <div className="apple-workspace apple-chat relative flex h-[calc(100dvh-4rem)] min-h-0 overflow-hidden bg-white">
       {sidebarOpen && (
         <button
           type="button"
           aria-label="关闭历史会话遮罩"
           onClick={() => setSidebarOpen(false)}
-          className="absolute inset-0 z-20 bg-slate-900/30 backdrop-blur-[2px] md:hidden"
+          className="apple-close-button absolute inset-0 z-20 bg-slate-900/30 backdrop-blur-[2px] md:hidden"
         />
       )}
       <aside
         id="assistant-history"
         aria-label="历史会话"
         className={cn(
-          'absolute inset-y-0 left-0 z-30 flex w-72 max-w-[85vw] shrink-0 flex-col border-r border-slate-200 bg-slate-50 transition-transform md:static md:w-64 md:translate-x-0 lg:w-72',
+          'apple-chat-history absolute inset-y-0 left-0 z-30 flex w-72 max-w-[85vw] shrink-0 flex-col transition-transform md:static md:w-64 md:translate-x-0 lg:w-72',
           sidebarOpen ? 'visible translate-x-0' : 'invisible -translate-x-full md:visible'
         )}
       >
@@ -177,16 +177,16 @@ function ChatWorkspace({ tenantId }: { tenantId: string }) {
             <Link to="/" aria-label="返回首页" className="inline-flex items-center gap-2 rounded-lg py-1 text-sm text-slate-600 transition-colors hover:text-purple-700">
               <ArrowLeft className="h-4 w-4" />返回首页
             </Link>
-            <button type="button" aria-label="关闭历史会话" onClick={() => setSidebarOpen(false)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-200 md:hidden">
+            <button type="button" aria-label="关闭历史会话" onClick={() => setSidebarOpen(false)} className="apple-close-button rounded-lg p-2 text-slate-500 hover:bg-slate-200 md:hidden">
               <ChevronLeft className="h-4 w-4" />
             </button>
           </div>
-          <button type="button" onClick={startNewConversation} className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-purple-700">
+          <button type="button" onClick={startNewConversation} className="apple-button flex w-full items-center justify-center gap-2">
             <Plus className="h-4 w-4" />新建会话
           </button>
           <label className="mt-4 flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 focus-within:border-purple-400 focus-within:ring-2 focus-within:ring-purple-100">
             <Search className="h-4 w-4 shrink-0 text-slate-400" />
-            <input aria-label="搜索历史会话" value={historySearch} onChange={(event) => setHistorySearch(event.target.value)} placeholder="搜索历史会话" className="min-w-0 w-full bg-transparent text-sm outline-none placeholder:text-slate-400" />
+            <input aria-label="搜索历史会话" value={historySearch} onChange={(event) => setHistorySearch(event.target.value)} placeholder="搜索历史会话" className="apple-field min-w-0 w-full bg-transparent text-sm outline-none placeholder:text-slate-400" />
           </label>
         </div>
         <div className="flex items-center gap-2 px-5 pb-2 text-sm font-medium text-slate-500">
@@ -200,7 +200,7 @@ function ChatWorkspace({ tenantId }: { tenantId: string }) {
               to={`/chat/${item.id}`}
               onClick={() => setSidebarOpen(false)}
               aria-current={item.id === conversationId ? 'page' : undefined}
-              className={cn('flex items-start gap-2.5 rounded-xl px-3 py-3 transition-colors', item.id === conversationId ? 'bg-purple-100/80 text-purple-800' : 'text-slate-600 hover:bg-slate-200/60')}
+              className={cn('apple-history-item flex items-start gap-2.5 rounded-xl px-3 py-3 transition-colors', item.id === conversationId ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:bg-slate-200/60')}
             >
               <MessageSquare className="mt-0.5 h-4 w-4 shrink-0" />
               <div className="min-w-0 flex-1">
@@ -217,12 +217,12 @@ function ChatWorkspace({ tenantId }: { tenantId: string }) {
       </aside>
 
       <section aria-label="AI 聊天界面" className="flex min-w-0 flex-1 flex-col">
-        <header className="flex min-h-20 shrink-0 items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6 lg:px-8">
+        <header className="apple-workspace-toolbar flex min-h-20 shrink-0 items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button type="button" aria-label="打开历史会话" aria-controls="assistant-history" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(true)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 md:hidden">
               <Menu className="h-5 w-5" />
             </button>
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-purple-50 text-purple-600"><Sparkles className="h-5 w-5" /></div>
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600"><Sparkles className="h-5 w-5" /></div>
             <div className="min-w-0">
               <h1 className="truncate text-base font-semibold text-slate-900">{config.assistantName || 'AI 硬件智能助手'}</h1>
               <p className="mt-0.5 truncate text-xs text-slate-500">{activeConversation.messages.length ? activeConversation.title : '硬件排错、参数配置与知识问答'}</p>
@@ -238,15 +238,15 @@ function ChatWorkspace({ tenantId }: { tenantId: string }) {
         <div ref={messagesRef} role="log" aria-label="聊天消息" aria-live="polite" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6 sm:px-6 lg:px-8">
           <div className="mx-auto w-full max-w-3xl">
             {activeConversation.messages.length === 0 ? (
-              <div className="mx-auto flex max-w-xl flex-col items-center py-10 text-center sm:py-16">
-                <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-purple-100 to-indigo-50 text-purple-600"><Bot className="h-8 w-8" /></div>
-                <h2 className="text-2xl font-semibold tracking-tight text-slate-900">有什么可以帮您？</h2>
+              <div className="apple-chat-welcome mx-auto flex max-w-xl flex-col items-center py-10 text-center sm:py-16">
+                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-[22px] bg-blue-50 text-blue-600"><Bot className="h-8 w-8" /></div>
+                <h2 className="text-3xl font-semibold tracking-tight text-slate-900">有什么可以帮您？</h2>
                 <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-500">{config.welcomeMessage}</p>
                 {quickCommands.length > 0 && (
                   <div className="mt-7 grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
                     {quickCommands.map(({ node }) => (
-                      <button key={node.id} type="button" onClick={() => sendQuery(node.prompt || node.label)} className="flex items-start gap-2 rounded-2xl border border-slate-200 px-4 py-4 text-left text-sm leading-6 text-slate-600 transition-colors hover:border-purple-300 hover:bg-purple-50 hover:text-purple-700">
-                        <MessageSquare className="mt-1 h-4 w-4 shrink-0 text-purple-400" />{node.label}
+                      <button key={node.id} type="button" onClick={() => sendQuery(node.prompt || node.label)} className="apple-chat-suggestion flex items-start gap-3 rounded-2xl px-4 py-4 text-left text-sm leading-6">
+                        <MessageSquare className="mt-1 h-4 w-4 shrink-0 text-blue-500" />{node.label}
                       </button>
                     ))}
                   </div>
@@ -254,11 +254,11 @@ function ChatWorkspace({ tenantId }: { tenantId: string }) {
               </div>
             ) : activeConversation.messages.map((message) => (
               <article key={message.id} aria-label={message.sender === 'user' ? '我的提问' : '助手回复'} className={cn('mb-7 flex gap-3 sm:gap-4', message.sender === 'user' && 'flex-row-reverse')}>
-                <div className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-xl', message.sender === 'user' ? 'bg-slate-100 text-slate-500' : 'bg-purple-100 text-purple-600')}>
+                <div className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-xl', message.sender === 'user' ? 'bg-slate-100 text-slate-500' : 'bg-blue-50 text-blue-600')}>
                   {message.sender === 'user' ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
                 </div>
                 <div className={cn('min-w-0 max-w-[88%]', message.sender === 'user' ? 'max-w-[82%]' : 'flex-1')}>
-                  <div className={cn('whitespace-pre-wrap break-words text-sm leading-7 sm:text-base', message.sender === 'user' ? 'rounded-2xl rounded-tr-sm bg-purple-600 px-4 py-3 text-white' : 'pt-0.5 text-slate-700')}>
+                  <div className={cn('whitespace-pre-wrap break-words text-sm leading-7 sm:text-base', message.sender === 'user' ? 'apple-user-message rounded-2xl px-4 py-3' : 'pt-0.5 text-slate-700')}>
                     <p>{message.content}</p>
                     {!!message.steps?.length && (
                       <ol className="mt-4 list-decimal space-y-3 pl-5">
@@ -287,7 +287,7 @@ function ChatWorkspace({ tenantId }: { tenantId: string }) {
         <div className="shrink-0 px-4 pb-4 pt-2 sm:px-6 sm:pb-5 lg:px-8">
           <div className="mx-auto max-w-3xl">
             {saveFailed && <p role="status" className="mb-2 text-sm text-amber-700">浏览器暂时无法保存历史，离开页面后会话可能丢失。</p>}
-            <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 bg-white p-3 shadow-lg shadow-slate-200/30 transition-shadow focus-within:border-purple-400 focus-within:ring-4 focus-within:ring-purple-50">
+            <form onSubmit={handleSubmit} className="apple-chat-composer rounded-3xl bg-white p-4">
               <textarea
                 ref={inputRef}
                 aria-label="输入聊天内容"
@@ -296,11 +296,11 @@ function ChatWorkspace({ tenantId }: { tenantId: string }) {
                 onKeyDown={handleInputKeyDown}
                 rows={2}
                 placeholder="继续提问，或描述您遇到的硬件问题…"
-                className="max-h-36 min-h-14 w-full resize-none bg-transparent px-1 text-base leading-7 text-slate-900 outline-none placeholder:text-slate-400"
+                className="apple-textarea max-h-36 min-h-14 w-full resize-none bg-transparent px-1 text-base leading-7 text-slate-900 outline-none placeholder:text-slate-400"
               />
               <div className="flex items-center justify-between gap-2">
                 <span className="px-1 text-xs text-slate-400">Enter 发送 · Shift + Enter 换行</span>
-                <button type="submit" disabled={!input.trim()} className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-40">
+                <button type="submit" disabled={!input.trim()} className="apple-button inline-flex items-center gap-2">
                   <Send className="h-4 w-4" />发送
                 </button>
               </div>

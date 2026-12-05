@@ -76,7 +76,7 @@ export default function AssetTreeFilter({ nodes, selectedNames, onChange }: Asse
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         className={cn(
-          'flex items-center gap-2 whitespace-nowrap rounded-xl border px-3 py-2 text-xs font-semibold shadow-2xs transition-all',
+          'apple-control flex items-center gap-2 whitespace-nowrap rounded-xl border px-3 py-2 text-xs font-semibold shadow-2xs transition-all',
           selectedNames.length > 0 ? 'border-amber-300 bg-amber-50 text-amber-900 ring-2 ring-amber-200' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-white'
         )}
       >
@@ -87,9 +87,9 @@ export default function AssetTreeFilter({ nodes, selectedNames, onChange }: Asse
       </button>
 
       {open && (
-        <div className="absolute left-0 z-40 mt-2 w-[380px] max-w-[calc(100vw-4rem)] space-y-2.5 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl animate-in fade-in zoom-in-95">
+        <div className="apple-dialog absolute left-0 z-40 mt-2 w-[380px] max-w-[calc(100vw-4rem)] space-y-2.5 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl animate-in fade-in zoom-in-95">
           <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-            <span className="flex items-center gap-1.5 text-xs font-extrabold text-slate-800"><Building className="h-3.5 w-3.5 text-amber-600" />按照资产检索 (多选)</span>
+            <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-800"><Building className="h-3.5 w-3.5 text-amber-600" />按照资产检索 (多选)</span>
             <div className="flex items-center gap-2 text-[11px]">
               <button type="button" onClick={() => onChange(allNames)} className="font-semibold text-blue-600 hover:text-blue-800">全选</button>
               <span className="text-slate-300">|</span>
@@ -104,7 +104,7 @@ export default function AssetTreeFilter({ nodes, selectedNames, onChange }: Asse
               onChange={(event) => setKeyword(event.target.value)}
               aria-label="搜索筛选资产"
               placeholder="输入关键词过滤资产..."
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-7 pr-6 text-xs text-slate-800 focus:bg-white focus:outline-hidden"
+              className="apple-field w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-7 pr-6 text-xs text-slate-800 focus:bg-white focus:outline-hidden"
             />
             {keyword && <button type="button" onClick={() => setKeyword('')} aria-label="清空资产搜索" className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"><X className="h-3 w-3" /></button>}
           </div>

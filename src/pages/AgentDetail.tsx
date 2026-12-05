@@ -241,19 +241,19 @@ export default function AgentDetail() {
   const activeSession = sessions.find((s) => s.id === activeSessionId) || sessions[0];
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth' });
   }, [activeSession?.messages.length, isTyping]);
 
   if (!agent) {
     return (
       <div className="flex-1 min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center bg-slate-50 p-6">
-        <div className="bg-white rounded-2xl border border-slate-200 p-8 max-w-md w-full text-center space-y-4 shadow-xs">
+        <div className="apple-panel bg-white rounded-2xl border border-slate-200 p-8 max-w-md w-full text-center space-y-4 shadow-xs">
           <Cpu className="w-12 h-12 text-slate-300 mx-auto" />
           <h2 className="text-lg font-bold text-slate-900">未找到对应的设备智能体</h2>
           <p className="text-sm text-slate-500">该设备智能体可能已被移除或链接地址无效。</p>
           <Link
             to="/agents"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600 text-white text-sm font-semibold hover:bg-purple-700 transition-colors"
+            className="apple-button inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>返回设备智能体大厅</span>
@@ -452,21 +452,21 @@ export default function AgentDetail() {
   const groups: Array<'今天' | '7天内' | '更早之前'> = ['今天', '7天内', '更早之前'];
 
   return (
-    <div className="flex-1 min-h-[calc(100vh-4rem)] lg:h-[calc(100vh-4rem)] flex flex-col lg:flex-row bg-slate-50 overflow-hidden">
+    <div className="apple-workspace apple-device-workspace flex-1 min-h-[calc(100svh-4rem)] lg:h-[calc(100svh-4rem)] flex flex-col lg:flex-row bg-slate-50 overflow-hidden">
       {/* Left Column: Device Info + Command Library + Return to Lobby */}
-      <aside className="w-full lg:w-[272px] shrink-0 bg-gradient-to-b from-[#f3f2ff] via-[#f5f6ff] to-[#f8f9fc] border-b lg:border-b-0 lg:border-r border-slate-200/80 p-3.5 flex flex-col gap-3 overflow-y-auto">
+      <aside aria-label="设备与指令" className="apple-device-sidebar w-full lg:w-[288px] shrink-0 border-b lg:border-b-0 lg:border-r border-slate-200/80 p-4 flex flex-col gap-4 overflow-y-auto">
         {/* Top Return Link + Agent Title */}
         <div className="space-y-2.5">
           <button
             onClick={() => navigate('/agents')}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-700 hover:text-purple-900 bg-white/80 hover:bg-white border border-purple-200/70 px-2.5 py-1.5 rounded-lg transition-colors shadow-2xs"
+            className="apple-control inline-flex items-center gap-1.5 text-xs font-semibold text-purple-700 hover:text-purple-900 bg-white/80 hover:bg-white border border-purple-200/70 px-2.5 py-1.5 rounded-lg transition-colors shadow-2xs"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>返回设备大厅</span>
           </button>
 
           <div className="flex items-start gap-2.5 px-1">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
+            <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 mt-0.5">
               <Cpu className="w-4 h-4" />
             </div>
             <div className="min-w-0">
@@ -482,7 +482,7 @@ export default function AgentDetail() {
         </div>
 
         {/* Device Info Card (设备信息) */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-2xs space-y-3">
+        <div className="apple-panel bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-2xs space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
@@ -540,7 +540,7 @@ export default function AgentDetail() {
                 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 shadow-xs whitespace-nowrap',
                 connectionState === 'connected'
                   ? 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
-                  : 'bg-blue-600 hover:bg-blue-700 text-white'
+                  : 'apple-primary bg-blue-600 hover:bg-blue-700 text-white'
               )}
             >
               {connectionState === 'connected' ? '断开设备' : '连接设备'}
@@ -549,8 +549,8 @@ export default function AgentDetail() {
         </div>
 
         {/* Device Command Library Card (默认指令与设备指令库) */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs flex-1 min-h-[210px] flex flex-col overflow-hidden">
-          <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-bold py-2.5 px-4 text-center tracking-wide shrink-0">
+        <div className="apple-panel bg-white rounded-2xl border border-slate-200/80 shadow-2xs flex-1 min-h-[210px] flex flex-col overflow-hidden">
+          <div className="apple-command-header text-xs font-semibold py-3.5 px-4 shrink-0">
             默认指令与指令库
           </div>
 
@@ -566,7 +566,7 @@ export default function AgentDetail() {
                     <button
                       key={`def-${cmd.id}`}
                       onClick={() => handleSendQuery(cmd.prompt, cmd.response, cmd.codeHint)}
-                      className="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-amber-200/70 transition-colors leading-snug flex items-center justify-between gap-1.5"
+                      className="apple-control w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-amber-200/70 transition-colors leading-snug flex items-center justify-between gap-1.5"
                     >
                       <span className="truncate">{cmd.label}</span>
                       <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-500 shrink-0" />
@@ -710,7 +710,7 @@ export default function AgentDetail() {
         {/* Bottom Return to Lobby CTA (matches screenshot bottom button position) */}
         <button
           onClick={() => navigate('/agents')}
-          className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition-all shrink-0"
+          className="apple-button w-full flex items-center justify-center gap-2 shrink-0"
         >
           <HomeIcon className="w-3.5 h-3.5" />
           <span>返回大厅</span>
@@ -719,19 +719,19 @@ export default function AgentDetail() {
 
       {/* Middle Column: Collapsible Conversation History Sidebar */}
       {!sidebarCollapsed && (
-        <aside className="hidden md:flex w-[228px] shrink-0 bg-white border-r border-slate-200/80 flex-col">
+        <aside aria-label="设备对话历史" className="apple-device-history hidden md:flex w-[228px] shrink-0 border-r border-slate-200/80 flex-col">
           {/* Top Action Row: 新建对话 & 收起 */}
           <div className="p-3 border-b border-slate-100 flex items-center gap-2">
             <button
               onClick={handleNewChat}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-500/80 text-blue-600 hover:bg-blue-50 text-xs font-semibold transition-colors whitespace-nowrap"
+              className="apple-control flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-500/80 text-blue-600 hover:bg-blue-50 text-xs font-semibold transition-colors whitespace-nowrap"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>新建对话</span>
             </button>
             <button
               onClick={() => setSidebarCollapsed(true)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-medium transition-colors whitespace-nowrap"
+              className="apple-control inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-medium transition-colors whitespace-nowrap"
               title="收起对话栏"
             >
               <PanelLeftClose className="w-3.5 h-3.5" />
@@ -806,14 +806,14 @@ export default function AgentDetail() {
       )}
 
       {/* Right Main Area: Chat & Diagnostic Workspace */}
-      <section className="flex-1 flex flex-col bg-white min-w-0">
+      <section aria-label="设备对话工作区" className="apple-device-chat flex-1 flex flex-col bg-white min-w-0">
         {/* Top Utility Strip */}
-        <div className="h-11 px-4 sm:px-6 border-b border-slate-100 flex items-center justify-between shrink-0 bg-white">
+        <div className="apple-workspace-toolbar min-h-14 px-4 sm:px-6 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
             {sidebarCollapsed && (
               <button
                 onClick={() => setSidebarCollapsed(false)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-medium transition-colors mr-1"
+                className="apple-control inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-medium transition-colors mr-1"
               >
                 <PanelLeftOpen className="w-3.5 h-3.5" />
                 <span>展开对话</span>
@@ -821,7 +821,7 @@ export default function AgentDetail() {
             )}
             <button
               onClick={handleNewChat}
-              className="md:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-blue-200 text-blue-600 text-xs font-semibold"
+              className="apple-control md:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-blue-200 text-blue-600 text-xs font-semibold"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>新对话</span>
@@ -856,7 +856,7 @@ export default function AgentDetail() {
               <div key={msg.id} className="space-y-2">
                 {msg.sender === 'user' ? (
                   <div className="flex justify-end">
-                    <div className="max-w-[85%] bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl rounded-tr-xs px-4 py-3 text-sm leading-relaxed shadow-xs">
+                    <div className="apple-user-message max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed">
                       {msg.attachmentName && (
                         <div className="text-[11px] bg-white/15 rounded-lg px-2.5 py-1 mb-1.5 inline-flex items-center gap-1.5">
                           <Paperclip className="w-3 h-3" />
@@ -869,7 +869,7 @@ export default function AgentDetail() {
                 ) : msg.type === 'welcome' ? (
                   /* Structured Welcome Guide Card matching the screenshot */
                   <div className="space-y-2">
-                    <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-2xs space-y-6">
+                    <div className="apple-panel bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-2xs space-y-6">
                       {/* Hardware Showcase Image */}
                       <div className="flex justify-center">
                         <img
@@ -930,7 +930,7 @@ export default function AgentDetail() {
                                   onClick={() =>
                                     handleSendQuery(cmd.prompt, cmd.response, cmd.codeHint)
                                   }
-                                  className="px-3 py-1.5 rounded-xl bg-amber-50/80 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-medium transition-colors"
+                                  className="apple-control px-3 py-1.5 rounded-xl bg-amber-50/80 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-medium transition-colors"
                                 >
                                   {cmd.label}
                                 </button>
@@ -972,7 +972,7 @@ export default function AgentDetail() {
                 ) : (
                   /* Normal Assistant Diagnostic Reply */
                   <div className="space-y-2">
-                    <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-3 text-sm text-slate-700 leading-relaxed">
+                    <div className="apple-panel bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-3 text-sm text-slate-700 leading-relaxed">
                       <div className="whitespace-pre-wrap">{msg.content}</div>
                       {msg.codeHint && (
                         <div className="bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl p-3.5 overflow-x-auto">
@@ -1050,7 +1050,7 @@ export default function AgentDetail() {
               </div>
             )}
 
-            <div className="rounded-2xl border border-slate-200 bg-white shadow-xs focus-within:border-indigo-400 focus-within:ring-4 focus-within:ring-indigo-500/10 transition-all p-3">
+            <div className="apple-chat-composer rounded-3xl bg-white p-4">
               <textarea
                 rows={2}
                 value={inputValue}
@@ -1062,7 +1062,7 @@ export default function AgentDetail() {
                   }
                 }}
                 placeholder="点击这里开始提问"
-                className="w-full resize-none text-sm text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none leading-relaxed"
+                className="apple-textarea w-full resize-none text-sm text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none leading-relaxed"
               />
 
               <div className="flex items-center justify-between pt-2">
@@ -1116,7 +1116,7 @@ export default function AgentDetail() {
                     type="button"
                     onClick={() => handleSendQuery(inputValue)}
                     disabled={!inputValue.trim() && !stagedAttachment}
-                    className="w-8 h-8 rounded-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white flex items-center justify-center transition-colors shadow-xs ml-1"
+                    className="apple-primary w-8 h-8 rounded-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white flex items-center justify-center transition-colors shadow-xs ml-1"
                     title="发送"
                   >
                     <ArrowUp className="w-4 h-4" />

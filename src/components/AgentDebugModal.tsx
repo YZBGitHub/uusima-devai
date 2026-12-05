@@ -287,11 +287,11 @@ export default function AgentDebugModal({
     if (isPreview) {
       const viewport = messagesViewportRef.current;
       if (viewport && ((activeSession?.messages.length || 0) > 1 || isTyping)) {
-        viewport.scrollTo({ top: viewport.scrollHeight, behavior: 'smooth' });
+        viewport.scrollTo({ top: viewport.scrollHeight, behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth' });
       }
       return;
     }
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth' });
   }, [activeSessionId, activeSession?.messages.length, isTyping, isPreview]);
 
   useEffect(() => {
@@ -506,22 +506,22 @@ export default function AgentDebugModal({
   const groups: Array<'今天' | '7天内' | '更早之前'> = ['今天', '7天内', '更早之前'];
 
   return (
-    <div className={isPreview ? 'h-full min-h-0 overflow-x-auto rounded-2xl' : 'fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/60 backdrop-blur-xs'}>
-      <div className={isPreview ? 'w-full min-w-[960px] h-full min-h-[520px] rounded-2xl bg-slate-50 border border-slate-200 flex flex-row overflow-hidden' : 'w-[96vw] max-w-7xl h-[90vh] max-h-[860px] rounded-3xl bg-slate-50 border border-slate-200 shadow-2xl flex flex-col lg:flex-row overflow-hidden'}>
+    <div className={isPreview ? 'apple-workspace h-full min-h-0 overflow-x-auto rounded-2xl' : 'apple-workspace apple-scrim fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/60 backdrop-blur-xs'}>
+      <div className={isPreview ? 'apple-device-workspace w-full min-w-[960px] h-full min-h-[520px] rounded-2xl bg-slate-50 border border-slate-200 flex flex-row overflow-hidden' : 'apple-device-workspace apple-dialog w-[96vw] max-w-7xl h-[90vh] max-h-[860px] rounded-3xl bg-slate-50 border border-slate-200 shadow-2xl flex flex-col lg:flex-row overflow-hidden'}>
         {/* Left Column: Device Info + Command Library + Close Debug (完全参考设备智能体大厅开启界面) */}
-        <aside className={cn('shrink-0 bg-gradient-to-b from-[#f3f2ff] via-[#f5f6ff] to-[#f8f9fc] border-slate-200/80 p-3.5 flex flex-col gap-3 overflow-y-auto', isPreview ? 'w-[272px] border-r' : 'w-full lg:w-[272px] border-b lg:border-b-0 lg:border-r')}>
+        <aside className={cn('apple-device-sidebar shrink-0 border-slate-200/80 p-3.5 flex flex-col gap-3 overflow-y-auto', isPreview ? 'w-[272px] border-r' : 'w-full lg:w-[272px] border-b lg:border-b-0 lg:border-r')}>
           <div className="space-y-2.5">
             {!isPreview && <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-700 hover:text-purple-900 bg-white/80 hover:bg-white border border-purple-200/70 px-2.5 py-1.5 rounded-lg transition-colors shadow-2xs"
+              className="apple-control inline-flex items-center gap-1.5 text-xs font-semibold text-purple-700 hover:text-purple-900 bg-white/80 hover:bg-white border border-purple-200/70 px-2.5 py-1.5 rounded-lg transition-colors shadow-2xs"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>返回智能体管理</span>
             </button>}
 
             <div className="flex items-start gap-2.5 px-1">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
+              <div className="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
                 <Cpu className="w-4 h-4" />
               </div>
               <div className="min-w-0">
@@ -536,7 +536,7 @@ export default function AgentDebugModal({
           </div>
 
           {/* Device Info Card (设备信息) */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-2xs space-y-3">
+          <div className="apple-panel bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-2xs space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="w-6 h-6 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
@@ -596,7 +596,7 @@ export default function AgentDebugModal({
                   isPreview && 'disabled:cursor-not-allowed disabled:opacity-50',
                   connectionState === 'connected'
                     ? 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
-                    : 'bg-blue-600 hover:bg-blue-700 text-white'
+                    : 'apple-primary bg-blue-600 hover:bg-blue-700 text-white'
                 )}
               >
                 {connectionState === 'connected' ? '断开设备' : '连接设备'}
@@ -605,8 +605,8 @@ export default function AgentDebugModal({
           </div>
 
           {/* Device Command Library Card (默认指令与指令库) */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs flex-1 min-h-[200px] flex flex-col overflow-hidden">
-            <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-bold py-2.5 px-4 text-center tracking-wide shrink-0">
+          <div className="apple-panel bg-white rounded-2xl border border-slate-200/80 shadow-2xs flex-1 min-h-[200px] flex flex-col overflow-hidden">
+            <div className="apple-command-header text-xs font-semibold py-3.5 px-4 shrink-0">
               默认指令与指令库
             </div>
 
@@ -632,7 +632,7 @@ export default function AgentDebugModal({
                             cmd.codeHint
                           )
                         }
-                        className="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-amber-200/70 transition-colors leading-snug flex items-center justify-between gap-1.5 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="apple-control w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-amber-200/70 transition-colors leading-snug flex items-center justify-between gap-1.5 disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         <span className="truncate">{cmd.label}</span>
                         <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-500 shrink-0" />
@@ -783,7 +783,7 @@ export default function AgentDebugModal({
           {!isPreview && <button
             type="button"
             onClick={onClose}
-            className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition-all shrink-0"
+            className="w-full py-2.5 px-4 rounded-xl apple-primary bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition-all shrink-0"
           >
             <X className="w-3.5 h-3.5" />
             <span>退出调试</span>
@@ -799,7 +799,7 @@ export default function AgentDebugModal({
                 onClick={handleNewChat}
                 disabled={isPreview}
                 aria-label="新建调试对话"
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-500/80 text-blue-600 hover:bg-blue-50 text-xs font-semibold transition-colors whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50"
+                className="apple-control flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-500/80 text-blue-600 hover:bg-blue-50 text-xs font-semibold transition-colors whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>新建对话</span>
@@ -807,7 +807,7 @@ export default function AgentDebugModal({
               <button
                 type="button"
                 onClick={() => setSidebarCollapsed(true)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-medium transition-colors whitespace-nowrap"
+                className="apple-control inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-medium transition-colors whitespace-nowrap"
                 title="收起对话栏"
               >
                 <PanelLeftClose className="w-3.5 h-3.5" />
@@ -894,7 +894,7 @@ export default function AgentDebugModal({
                 <button
                   type="button"
                   onClick={() => setSidebarCollapsed(false)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-medium transition-colors mr-1"
+                  className="apple-control inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-medium transition-colors mr-1"
                 >
                   <PanelLeftOpen className="w-3.5 h-3.5" />
                   <span>展开对话</span>
@@ -905,7 +905,7 @@ export default function AgentDebugModal({
                 onClick={handleNewChat}
                 disabled={isPreview}
                 aria-label="新建调试对话"
-                className="md:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-blue-200 text-blue-600 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+                className="apple-control md:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-blue-200 text-blue-600 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>新对话</span>
@@ -944,7 +944,7 @@ export default function AgentDebugModal({
               {!isPreview && <button
                 type="button"
                 onClick={onClose}
-                className="w-7 h-7 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors"
+                className="apple-close-button w-7 h-7 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors"
                 title="关闭调试窗口"
               >
                 <X className="w-4 h-4" />
@@ -959,7 +959,7 @@ export default function AgentDebugModal({
                 <div key={msg.id} className="space-y-2">
                   {msg.sender === 'user' ? (
                     <div className="flex justify-end">
-                      <div className="max-w-[85%] bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl rounded-tr-xs px-4 py-3 text-sm leading-relaxed shadow-xs">
+                      <div className="apple-user-message max-w-[85%] rounded-2xl rounded-tr-xs px-4 py-3 text-sm leading-relaxed shadow-xs">
                         {msg.attachmentName && (
                           <div className="text-[11px] bg-white/15 rounded-lg px-2.5 py-1 mb-1.5 inline-flex items-center gap-1.5">
                             <Paperclip className="w-3 h-3" />
@@ -972,7 +972,7 @@ export default function AgentDebugModal({
                   ) : msg.type === 'welcome' ? (
                     /* Structured Welcome Guide Card matching AgentDetail.tsx */
                     <div className="space-y-2">
-                      <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-2xs space-y-6">
+                      <div className="apple-panel bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-2xs space-y-6">
                         <div className="flex justify-center">
                           <img
                             src={agent.coverImage}
@@ -1028,7 +1028,7 @@ export default function AgentDebugModal({
                                         cmd.codeHint
                                       )
                                     }
-                                    className="px-3 py-1.5 rounded-xl bg-amber-50/80 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+                                    className="apple-control px-3 py-1.5 rounded-xl bg-amber-50/80 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60"
                                   >
                                     {cmd.label}
                                   </button>
@@ -1073,7 +1073,7 @@ export default function AgentDebugModal({
                   ) : (
                     /* Normal Assistant Diagnostic Reply */
                     <div className="space-y-2">
-                      <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-3 text-sm text-slate-700 leading-relaxed">
+                      <div className="apple-panel bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-3 text-sm text-slate-700 leading-relaxed">
                         <div className="whitespace-pre-wrap">{msg.content}</div>
                         {msg.kbCitations && msg.kbCitations.length > 0 && (
                           <div className="flex flex-wrap items-center gap-1.5 pt-1">
@@ -1172,7 +1172,7 @@ export default function AgentDebugModal({
                 </div>
               )}
 
-              <div className="rounded-2xl border border-slate-200 bg-white shadow-xs focus-within:border-indigo-400 focus-within:ring-4 focus-within:ring-indigo-500/10 transition-all p-3">
+              <div className="apple-panel apple-chat-composer rounded-3xl bg-white p-4">
                 <textarea
                   rows={2}
                   aria-label="调试消息输入"
@@ -1188,7 +1188,7 @@ export default function AgentDebugModal({
                     }
                   }}
                   placeholder={isPreview ? '仅预览，无法输入或发送消息' : '点击这里开始提问'}
-                  className="w-full resize-none text-sm text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none leading-relaxed disabled:cursor-default"
+                  className="apple-textarea w-full resize-none text-sm text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none leading-relaxed disabled:cursor-default"
                 />
 
                 <div className="flex items-center justify-between pt-2">
@@ -1249,7 +1249,7 @@ export default function AgentDebugModal({
                       onClick={() => handleSendQuery(inputValue)}
                       disabled={isPreview || (!inputValue.trim() && !stagedAttachment)}
                       aria-label="发送调试消息"
-                      className="w-8 h-8 rounded-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white flex items-center justify-center transition-colors shadow-xs ml-1"
+                      className="apple-primary w-8 h-8 rounded-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white flex items-center justify-center transition-colors shadow-xs ml-1"
                       title="发送"
                     >
                       <ArrowUp className="w-4 h-4" />

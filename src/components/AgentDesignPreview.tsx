@@ -112,7 +112,7 @@ export default function AgentDesignPreview({
             aria-expanded={toolsOpen}
             aria-controls={toolsPanelId}
             onClick={() => { setToolsOpen((open) => !open); setEditMenuOpen(false); }}
-            className={toolsOpen ? 'flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700' : 'flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-indigo-200 hover:text-indigo-600'}
+            className={toolsOpen ? 'apple-control flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700' : 'apple-control flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-indigo-200 hover:text-indigo-600'}
           >
             <Wrench className="h-3.5 w-3.5" />{toolsOpen ? '收起工具' : '查看工具'}<span className="font-mono text-[10px] opacity-70">{tools.length}</span>
           </button>
@@ -129,7 +129,7 @@ export default function AgentDesignPreview({
         />
 
         {toolsOpen && (
-          <aside id={toolsPanelId} aria-label="Agent 工具列表" className="absolute inset-y-0 right-0 z-20 flex w-full max-w-[360px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+          <aside id={toolsPanelId} aria-label="Agent 工具列表" className="apple-dialog absolute inset-y-0 right-0 z-20 flex w-full max-w-[360px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
             <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
               <div className="min-w-0">
                 <h4 className="text-sm font-bold text-slate-900">Agent 工具</h4>
@@ -137,7 +137,7 @@ export default function AgentDesignPreview({
               </div>
               <div className="flex items-center gap-1">
                 <button type="button" onClick={() => onEditStep('tools')} aria-label="返回修改Agent 工具配置" title="修改工具" className="rounded-lg p-1.5 text-slate-400 hover:bg-indigo-50 hover:text-indigo-600"><Settings2 className="h-4 w-4" /></button>
-                <button type="button" onClick={() => setToolsOpen(false)} aria-label="关闭工具列表" className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><X className="h-4 w-4" /></button>
+                <button type="button" onClick={() => setToolsOpen(false)} aria-label="关闭工具列表" className="apple-close-button rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><X className="h-4 w-4" /></button>
               </div>
             </div>
             <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-3">
