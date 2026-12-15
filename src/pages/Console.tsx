@@ -3,13 +3,13 @@ import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Search, Filter, Plus, Trash2, Edit, Play, FileText, CheckCircle, 
-  XCircle, Zap, Cpu, Server, Check, ExternalLink,
+  Zap, Cpu, Server, Check, ExternalLink,
   Shield, School, Globe, Layers, Settings, RefreshCw, BarChart2,
-  Terminal, Sliders, Database, Eye, ArrowUpCircle, UserCheck,
-  MapPin, Clock, Tag, Wifi, WifiOff, MoreHorizontal, Download, Wrench,
-  ChevronRight, ChevronDown, ChevronLeft, LayoutDashboard, Menu, X, User, Users, AlertTriangle, Building,
+  Terminal, Database, Eye, ArrowUpCircle, UserCheck,
+  MapPin, Clock, Tag, Wifi, WifiOff, Download, Wrench,
+  ChevronRight, ChevronDown, ChevronLeft, LayoutDashboard, Menu, X, User, AlertTriangle, Building,
   Activity, CheckCircle2, Folder, FolderPlus, FolderOpen, Link2, Unlink,
-  Calendar, BarChart3, MessageSquare, Copy, Upload, FileUp, FileArchive, Package,
+  Calendar, BarChart3, Copy, Upload, FileUp, FileArchive, Package,
   LayoutGrid, List, Sparkles
 } from 'lucide-react';
 import { cn } from '../lib/utils';
@@ -22,6 +22,7 @@ import {
   saveStoredDesignConfigsMap,
   type HardwareAgentItem,
 } from '../data/agents';
+import CustomAgentCard from '../components/CustomAgentCard';
 import OverviewDashboard from '../components/OverviewDashboard';
 import AssetTreeFilter from '../components/AssetTreeFilter';
 import { buildAssetFilterTree } from '../lib/assetFilterTree';
@@ -3935,7 +3936,7 @@ export default function Console() {
                           ? "bg-white text-blue-700 shadow-xs"
                           : "text-slate-500 hover:text-slate-800"
                       )}
-                      title="图文展示（每行4个）"
+                      title="图文展示（每行最多4个）"
                     >
                       <LayoutGrid className="w-3.5 h-3.5" />
                       <span>图文</span>
@@ -3960,232 +3961,32 @@ export default function Console() {
 
               {/* Custom Agents Grid / List View */}
               {paginatedCustomAgents.length > 0 ? (
-                agentViewMode === 'grid' ? (
-                  /* 图文视图：每行显示4个 */
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="@container">
+                  <ul className={cn(
+                    'grid grid-cols-1',
+                    agentViewMode === 'grid'
+                      ? 'gap-4 @min-[30rem]:grid-cols-2 @min-[45rem]:grid-cols-3 @min-[60rem]:grid-cols-4'
+                      : 'gap-3'
+                  )}>
                     {paginatedCustomAgents.map((agent) => {
                       const kbs = agentKnowledgeBasesMap[agent.id] || [];
-                      const docCount = kbs.reduce((acc, kb) => acc + kb.docs.length, 0);
                       return (
-                        <div
-                          key={agent.id}
-                          className="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
-                        >
-                          <div>
-                            {/* 智能体封面图 */}
-                            <div className="relative h-36 bg-slate-100 overflow-hidden border-b border-slate-100">
-                              <img
-                                src={agent.coverImage}
-                                alt={agent.name}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                              />
-                              <span
-                                className={cn(
-                                  "absolute top-2.5 right-2.5 text-[11px] px-2 py-0.5 rounded-md font-semibold backdrop-blur-xs shadow-2xs",
-                                  agent.status === 'published'
-                                    ? "bg-emerald-50/95 text-emerald-700 border border-emerald-200"
-                                    : "bg-white/95 text-slate-600 border border-slate-200"
-                                )}
-                              >
-                                {agent.status === 'published' ? '已发布' : '未发布'}
-                              </span>
-                            </div>
-
-                            {/* 智能体信息 */}
-                            <div className="p-4 space-y-2">
-                              <h4 className="font-bold text-slate-900 text-sm group-hover:text-blue-700 transition-colors line-clamp-1" title={agent.name}>
-                                {agent.name}
-                              </h4>
-
-                              <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed min-h-[2.25rem]">
-                                {agent.desc}
-                              </p>
-
-                              <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
-                                <span className="flex items-center gap-1">
-                                  <Users className="w-3.5 h-3.5 text-slate-400" />
-                                  <span>使用人数: <b className="text-slate-700 font-semibold">{agent.userCount}</b> 人</span>
-                                </span>
-                                <span className="text-[11px] text-slate-400">
-                                  知识库 {kbs.length} 个 · {docCount} 篇
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* 操作按钮: 调试、设计、发布/取消发布、删除 */}
-                          <div className="px-4 pb-4 pt-2.5 border-t border-slate-100 space-y-1.5">
-                            <div className="grid grid-cols-2 gap-1.5">
-                              <button
-                                type="button"
-                                onClick={() => handleOpenDebugChat(agent)}
-                                className="px-2.5 py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-xl text-[11px] font-semibold border border-emerald-200 transition-colors flex items-center justify-center gap-1"
-                              >
-                                <MessageSquare className="w-3 h-3" />
-                                <span>调试</span>
-                              </button>
-
-                              <button
-                                type="button"
-                                onClick={() => handleOpenDesignModal(agent)}
-                                className="px-2.5 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-xl text-[11px] font-semibold border border-blue-200 transition-colors flex items-center justify-center gap-1"
-                              >
-                                <Sliders className="w-3 h-3" />
-                                <span>设计</span>
-                              </button>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-1.5">
-                              <button
-                                type="button"
-                                onClick={() => handleTogglePublishAgent(agent)}
-                                className={cn(
-                                  "px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-colors flex items-center justify-center gap-1",
-                                  agent.status === 'published'
-                                    ? "bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-200"
-                                    : "bg-teal-50 hover:bg-teal-100 text-teal-700 border-teal-200"
-                                )}
-                              >
-                                {agent.status === 'published' ? (
-                                  <>
-                                    <XCircle className="w-3 h-3" />
-                                    <span>取消发布</span>
-                                  </>
-                                ) : (
-                                  <>
-                                    <ArrowUpCircle className="w-3 h-3" />
-                                    <span>发布</span>
-                                  </>
-                                )}
-                              </button>
-
-                              <button
-                                type="button"
-                                onClick={() => handleDeleteAgent(agent.id)}
-                                className="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-xl text-[11px] font-semibold transition-colors flex items-center justify-center gap-1"
-                              >
-                                <Trash2 className="w-3 h-3" />
-                                <span>删除</span>
-                              </button>
-                            </div>
-                          </div>
-                        </div>
+                        <li key={agent.id} className="min-w-0">
+                          <CustomAgentCard
+                            agent={agent}
+                            viewMode={agentViewMode}
+                            knowledgeCount={kbs.length}
+                            docCount={kbs.reduce((acc, kb) => acc + kb.docs.length, 0)}
+                            onDesign={handleOpenDesignModal}
+                            onDebug={handleOpenDebugChat}
+                            onTogglePublish={handleTogglePublishAgent}
+                            onDelete={handleDeleteAgent}
+                          />
+                        </li>
                       );
                     })}
-                  </div>
-                ) : (
-                  /* 列表视图 */
-                  <div className="space-y-3">
-                    {paginatedCustomAgents.map((agent) => {
-                      const kbs = agentKnowledgeBasesMap[agent.id] || [];
-                      const docCount = kbs.reduce((acc, kb) => acc + kb.docs.length, 0);
-                      return (
-                        <div
-                          key={agent.id}
-                          className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
-                        >
-                          <div className="flex items-start sm:items-center gap-4 min-w-0 flex-1">
-                            {/* 智能体封面图 */}
-                            <div className="w-24 h-18 sm:w-32 sm:h-20 rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shrink-0">
-                              <img
-                                src={agent.coverImage}
-                                alt={agent.name}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                              />
-                            </div>
-
-                            {/* 文案信息: 智能体名称、发布状态、简短描述、使用人数 */}
-                            <div className="min-w-0 flex-1 space-y-1.5">
-                              <div className="flex items-center gap-2.5 flex-wrap">
-                                <h4 className="font-bold text-slate-900 text-sm group-hover:text-blue-700 transition-colors truncate">
-                                  {agent.name}
-                                </h4>
-                                <span
-                                  className={cn(
-                                    "text-[11px] px-2 py-0.5 rounded-md font-semibold shrink-0",
-                                    agent.status === 'published'
-                                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                      : "bg-slate-100 text-slate-600 border border-slate-200"
-                                  )}
-                                >
-                                  {agent.status === 'published' ? '已发布' : '未发布'}
-                                </span>
-                              </div>
-
-                              <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
-                                {agent.desc}
-                              </p>
-
-                              <div className="flex items-center gap-4 text-xs text-slate-500">
-                                <span className="flex items-center gap-1.5">
-                                  <Users className="w-3.5 h-3.5 text-slate-400" />
-                                  <span>使用人数: <b className="text-slate-700 font-semibold">{agent.userCount}</b> 人</span>
-                                </span>
-                                <span className="flex items-center gap-1 text-slate-400">
-                                  <Database className="w-3.5 h-3.5" />
-                                  <span>知识库: <b className="text-slate-600 font-semibold">{kbs.length}</b> 个 ({docCount} 篇)</span>
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* 操作按钮: 调试、设计、发布/取消发布、删除 */}
-                          <div className="flex items-center gap-2 flex-wrap shrink-0 self-end sm:self-center">
-                            <button
-                              type="button"
-                              onClick={() => handleOpenDebugChat(agent)}
-                              className="px-3 py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-xl text-xs font-semibold border border-emerald-200 transition-colors flex items-center gap-1.5"
-                            >
-                              <MessageSquare className="w-3.5 h-3.5" />
-                              <span>调试</span>
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() => handleOpenDesignModal(agent)}
-                              className="px-3 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-xl text-xs font-semibold border border-blue-200 transition-colors flex items-center gap-1.5"
-                            >
-                              <Sliders className="w-3.5 h-3.5" />
-                              <span>设计</span>
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() => handleTogglePublishAgent(agent)}
-                              className={cn(
-                                "px-3 py-2 rounded-xl text-xs font-semibold border transition-colors flex items-center gap-1.5",
-                                agent.status === 'published'
-                                  ? "bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-200"
-                                  : "bg-teal-50 hover:bg-teal-100 text-teal-700 border-teal-200"
-                              )}
-                            >
-                              {agent.status === 'published' ? (
-                                <>
-                                  <XCircle className="w-3.5 h-3.5" />
-                                  <span>取消发布</span>
-                                </>
-                              ) : (
-                                <>
-                                  <ArrowUpCircle className="w-3.5 h-3.5" />
-                                  <span>发布</span>
-                                </>
-                              )}
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteAgent(agent.id)}
-                              className="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                              <span>删除</span>
-                            </button>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )
+                  </ul>
+                </div>
               ) : (
                 <div className="bg-white rounded-2xl border border-slate-200/90 p-12 text-center text-slate-400 text-xs">
                   暂无符合条件的自定义智能体
