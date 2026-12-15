@@ -775,12 +775,10 @@ export default function McpToolFormModal({
   const scriptLines = scriptCode.split('\n');
 
   return (
-    <div className="apple-scrim fixed inset-0 z-[65] flex items-center justify-center p-2 sm:p-4 bg-slate-900/55 backdrop-blur-xs">
+    <div className="fixed inset-0 z-[65] flex items-center justify-center p-2 sm:p-4 bg-slate-900/55 backdrop-blur-xs">
       <form
-        role="dialog"
-        aria-label={isNew ? `新增 ${toolLabel}` : `编辑 ${toolLabel}`}
         onSubmit={validateAndSubmit}
-        className="apple-dialog bg-white rounded-2xl w-full max-w-5xl h-[84vh] max-h-[820px] shadow-2xl border border-slate-200 flex flex-col overflow-hidden text-xs"
+        className="bg-white rounded-2xl w-full max-w-5xl h-[84vh] max-h-[820px] shadow-2xl border border-slate-200 flex flex-col overflow-hidden text-xs"
       >
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between shrink-0">
@@ -801,7 +799,7 @@ export default function McpToolFormModal({
           <button
             type="button"
             onClick={onCancel}
-            className="apple-close-button p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 rounded-lg transition-colors"
+            className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 rounded-lg transition-colors"
             title="关闭"
           >
             <X className="w-4 h-4" />
@@ -827,7 +825,7 @@ export default function McpToolFormModal({
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  'apple-control px-4 py-2.5 rounded-t-xl text-xs font-bold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap shrink-0 relative',
+                  'px-4 py-2.5 rounded-t-xl text-xs font-bold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap shrink-0 relative',
                   isActive
                     ? 'bg-white text-blue-700 border-blue-600 shadow-2xs'
                     : 'text-slate-500 hover:text-slate-800 border-transparent hover:bg-white/60'
@@ -885,7 +883,7 @@ export default function McpToolFormModal({
                 <select
                   value={toolType}
                   onChange={(e) => setToolType(e.target.value as McpToolType)}
-                  className="apple-field px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-[11px] font-medium text-slate-700"
+                  className="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-[11px] font-medium text-slate-700"
                 >
                   <option value="用户自定义">用户自定义</option>
                   <option value="系统内置">系统内置</option>
@@ -906,10 +904,10 @@ export default function McpToolFormModal({
                   onChange={(e) => setName(e.target.value.replace(/\s+/g, ''))}
                   placeholder="例如：mqtt_publish_message"
                   className={cn(
-                    'apple-field w-full px-3 py-2 bg-white border rounded-xl font-mono text-xs focus:outline-none focus:ring-2',
+                    'w-full px-3 py-2 bg-white border rounded-xl font-mono text-xs focus:outline-none focus:ring-2',
                     trimmedName && (!isNameFormatValid || isNameDuplicate)
-                      ? 'apple-field border-rose-400 text-rose-700 focus:ring-rose-500/20'
-                      : 'apple-field border-slate-200 text-slate-900 focus:ring-blue-500/20 focus:border-blue-500'
+                      ? 'border-rose-400 text-rose-700 focus:ring-rose-500/20'
+                      : 'border-slate-200 text-slate-900 focus:ring-blue-500/20 focus:border-blue-500'
                   )}
                 />
                 <p className="mt-1 text-[11px]">
@@ -940,7 +938,7 @@ export default function McpToolFormModal({
                     onFocus={() => setProtoDropdownOpen(true)}
                     onChange={(e) => handleProtocolChange(e.target.value)}
                     placeholder="选择或输入自定义协议"
-                    className="apple-field w-full pl-3 pr-8 py-2 bg-white border border-slate-200 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="w-full pl-3 pr-8 py-2 bg-white border border-slate-200 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                   />
                   <button
                     type="button"
@@ -997,7 +995,7 @@ export default function McpToolFormModal({
                       setCategory(e.target.value);
                     }}
                     placeholder={protocol || 'mqtt'}
-                    className="apple-field w-full pl-3 pr-7 py-2 bg-white border border-slate-200 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="w-full pl-3 pr-7 py-2 bg-white border border-slate-200 rounded-xl font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                   />
                   <button
                     type="button"
@@ -1020,9 +1018,9 @@ export default function McpToolFormModal({
                               setCatDropdownOpen(false);
                             }}
                             className={cn(
-                              'apple-control px-2 py-1 rounded-lg text-[11px] font-mono border transition-colors',
+                              'px-2 py-1 rounded-lg text-[11px] font-mono border transition-colors',
                               category === tag
-                                ? 'apple-primary bg-blue-600 text-white border-blue-600'
+                                ? 'bg-blue-600 text-white border-blue-600'
                                 : 'bg-slate-50 hover:bg-blue-50 text-slate-700 border-slate-200'
                             )}
                           >
@@ -1063,7 +1061,7 @@ export default function McpToolFormModal({
                       disabled={versionLocked}
                       value={version}
                       onChange={(e) => setVersion(Math.max(1, parseInt(e.target.value || '1', 10)))}
-                      className="apple-field w-full px-3 py-2 bg-white disabled:bg-slate-100 disabled:text-slate-500 border border-slate-200 rounded-xl font-mono tabular-nums text-xs"
+                      className="w-full px-3 py-2 bg-white disabled:bg-slate-100 disabled:text-slate-500 border border-slate-200 rounded-xl font-mono tabular-nums text-xs"
                     />
                     {isNew && (
                       <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 flex items-center gap-0.5">
@@ -1100,7 +1098,7 @@ export default function McpToolFormModal({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="请写明工具用途、关键参数来源（如前置工具返回值）以及成功/失败时的返回特征..."
-                  className="apple-textarea w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-y"
+                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-y"
                 />
               </div>
 
@@ -1170,7 +1168,7 @@ export default function McpToolFormModal({
                     const val = parseInt(e.target.value || '10', 10);
                     setTimeoutSeconds(Number.isNaN(val) ? 10 : Math.min(300, Math.max(1, val)));
                   }}
-                  className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono tabular-nums text-xs"
+                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono tabular-nums text-xs"
                 />
                 <p className="mt-1 text-[11px] text-slate-400">单次执行最长等待 1 ~ 300 秒</p>
               </div>
@@ -1356,7 +1354,7 @@ export default function McpToolFormModal({
                   <button
                     type="button"
                     onClick={handleAddParamRow}
-                    className="apple-primary px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold flex items-center gap-1.5 shadow-2xs whitespace-nowrap shrink-0"
+                    className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold flex items-center gap-1.5 shadow-2xs whitespace-nowrap shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>添加参数行</span>
@@ -1405,10 +1403,10 @@ export default function McpToolFormModal({
                                 }
                                 placeholder="如：connection_id"
                                 className={cn(
-                                  'apple-field w-full px-2.5 py-1.5 bg-white border rounded-lg font-mono text-xs',
+                                  'w-full px-2.5 py-1.5 bg-white border rounded-lg font-mono text-xs',
                                   dupParam || (row.name.trim() && !PARAM_NAME_REGEX.test(row.name.trim()))
-                                    ? 'apple-field border-rose-400 text-rose-700'
-                                    : 'apple-field border-slate-200 text-slate-800'
+                                    ? 'border-rose-400 text-rose-700'
+                                    : 'border-slate-200 text-slate-800'
                                 )}
                               />
                             </div>
@@ -1423,7 +1421,7 @@ export default function McpToolFormModal({
                                 onClick={() =>
                                   setOpenTypeDropdownRowId(isTypeOpen ? null : row.id)
                                 }
-                                className="apple-control w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-mono text-xs text-slate-800 flex items-center justify-between gap-1.5 hover:border-blue-400"
+                                className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-mono text-xs text-slate-800 flex items-center justify-between gap-1.5 hover:border-blue-400"
                               >
                                 <span className="truncate">{typeLabel}</span>
                                 <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -1491,7 +1489,7 @@ export default function McpToolFormModal({
                                   )
                                 }
                                 placeholder="说明参数含义、格式或来源"
-                                className="apple-field w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700"
+                                className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700"
                               />
                             </div>
 
@@ -1536,7 +1534,7 @@ export default function McpToolFormModal({
                     }
                   }}
                   spellCheck={false}
-                  className="apple-textarea w-full px-4 py-3 bg-slate-900 text-emerald-300 border border-slate-700 rounded-xl font-mono text-xs leading-relaxed focus:outline-none focus:border-blue-500 resize-y"
+                  className="w-full px-4 py-3 bg-slate-900 text-emerald-300 border border-slate-700 rounded-xl font-mono text-xs leading-relaxed focus:outline-none focus:border-blue-500 resize-y"
                 />
                 {jsonSourceError ? (
                   <div className="text-[11px] text-rose-600 font-medium">{jsonSourceError}</div>
@@ -1581,7 +1579,7 @@ export default function McpToolFormModal({
                     setTestPanelOpen((v) => !v);
                   }}
                   className={cn(
-                    'apple-control px-3 py-1.5 rounded-xl border font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap',
+                    'px-3 py-1.5 rounded-xl border font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap',
                     testPanelOpen
                       ? 'bg-emerald-600 text-white border-emerald-600'
                       : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
@@ -1594,7 +1592,7 @@ export default function McpToolFormModal({
                 <button
                   type="button"
                   onClick={() => setIsCodeFullscreen((v) => !v)}
-                  className="apple-control px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-medium flex items-center gap-1 whitespace-nowrap"
+                  className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-medium flex items-center gap-1 whitespace-nowrap"
                 >
                   {isCodeFullscreen ? (
                     <>
@@ -1623,7 +1621,7 @@ export default function McpToolFormModal({
                 <select
                   value={scriptLanguage}
                   onChange={(e) => handleLanguageChange(e.target.value as McpScriptLanguage)}
-                  className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono font-semibold text-xs text-slate-900"
+                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono font-semibold text-xs text-slate-900"
                 >
                   {MCP_SCRIPT_LANGUAGE_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -1649,7 +1647,7 @@ export default function McpToolFormModal({
                       ? 'Bash 可留空或填 main（通过 $1 / stdin 接收 JSON 参数）'
                       : `默认入口函数名：${MCP_DEFAULT_ENTRYPOINTS[scriptLanguage]}`
                   }
-                  className="apple-field w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono text-xs text-slate-900"
+                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono text-xs text-slate-900"
                 />
               </div>
             </div>
@@ -1678,7 +1676,7 @@ export default function McpToolFormModal({
                   <button
                     type="button"
                     onClick={() => setPendingLangTemplatePrompt(null)}
-                    className="apple-control px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-amber-800 text-[11px]"
+                    className="px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-amber-800 text-[11px]"
                   >
                     保留当前代码
                   </button>
@@ -1751,7 +1749,7 @@ export default function McpToolFormModal({
                     autoCapitalize="off"
                     autoComplete="off"
                     autoCorrect="off"
-                    className="apple-textarea relative z-10 w-full h-full p-3 bg-transparent text-transparent caret-white selection:bg-blue-500/35 resize-none focus:outline-none whitespace-pre overflow-auto font-mono text-xs leading-6"
+                    className="relative z-10 w-full h-full p-3 bg-transparent text-transparent caret-white selection:bg-blue-500/35 resize-none focus:outline-none whitespace-pre overflow-auto font-mono text-xs leading-6"
                   />
                 </div>
               </div>
@@ -1785,7 +1783,7 @@ export default function McpToolFormModal({
                       value={testInputJson}
                       onChange={(e) => setTestInputJson(e.target.value)}
                       spellCheck={false}
-                      className="apple-textarea w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono text-[11px] text-slate-800 resize-y"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono text-[11px] text-slate-800 resize-y"
                     />
                   </div>
 
@@ -1840,13 +1838,13 @@ export default function McpToolFormModal({
             <button
               type="button"
               onClick={onCancel}
-              className="apple-control px-4 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
+              className="px-4 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
             >
               取消
             </button>
             <button
               type="submit"
-              className="apple-primary px-5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold flex items-center gap-1.5 shadow-2xs"
+              className="px-5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold flex items-center gap-1.5 shadow-2xs"
             >
               <Check className="w-3.5 h-3.5" />
               <span>{isNew ? '保存新增工具' : '保存修改'}</span>
